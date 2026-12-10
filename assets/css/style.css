@@ -128,6 +128,9 @@ a:hover {
 .home .contact {
   margin: 1rem 0 0;
 }
+.home-contact {
+  text-align: right;
+}
 .home .interests {
   margin: 1.5rem 0 0;
 }
@@ -195,6 +198,15 @@ a:hover {
   margin: 0;
   text-align: right;
   font-size: 0.95rem;
+  line-height: 1.5;
+}
+.about .cv-header .cv-name-block .avatar {
+  height: 1.35em;
+  width: 1.35em;
+  object-fit: cover;
+  border-radius: 50%;
+  vertical-align: -0.25em;
+  margin-right: 0.5rem;
 }
 .about .cv-header .cv-name-block h1 {
   margin: 0;
@@ -202,6 +214,7 @@ a:hover {
 .about .cv-header .contact-email {
   display: block;
   font-size: 0.95rem;
+  line-height: 1.5;
   margin-top: 0.15rem;
 }
 .github-link {
