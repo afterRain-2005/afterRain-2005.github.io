@@ -128,8 +128,15 @@ a:hover {
 .home .contact {
   margin: 1rem 0 0;
 }
-.home-contact {
-  text-align: right;
+.home-links {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.home-links a {
+  writing-mode: vertical-rl;
 }
 .home .interests {
   margin: 1.5rem 0 0;
@@ -195,10 +202,27 @@ a:hover {
   margin-bottom: 1.75rem;
 }
 .about .cv-header .contact {
-  margin: 0;
+  display: inline-grid;
+  grid-template-columns: 16px auto;
+  column-gap: 0.4rem;
+  row-gap: 0.25rem;
+  align-items: center;
+  justify-content: end;
   text-align: right;
+  margin: 0;
   font-size: 0.95rem;
   line-height: 1.5;
+}
+.about .cv-header .contact .contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+}
+.about .cv-header .contact .contact-text {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 .about .cv-header .cv-name-block .avatar {
   height: 1.35em;
@@ -216,6 +240,8 @@ a:hover {
   font-size: 0.95rem;
   line-height: 1.5;
   margin-top: 0.15rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .github-link {
   display: inline-flex;
@@ -265,9 +291,91 @@ a:hover {
   gap: 1rem;
 }
 .entry-org { font-weight: 700; }
+.prize-row .entry-org { font-weight: 400; }
 .entry-loc { text-align: right; margin-left: auto; }
 .entry-date { font-style: italic; text-align: right; white-space: nowrap; }
+.gh-link {
+  margin-left: 0.3rem;
+}
+.video-link {
+  margin-left: 0.3rem;
+}
+.video-link svg {
+  vertical-align: -2px;
+}
+.video-link:hover svg {
+  opacity: 0.6;
+}
+.gh-link svg {
+  vertical-align: -2px;
+}
+.gh-link:hover svg {
+  opacity: 0.6;
+}
+.cert-link {
+  margin-left: 0.3rem;
+}
+.cert-link svg {
+  vertical-align: -2px;
+}
+.cert-link:hover svg {
+  opacity: 0.6;
+}
+.arrow-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.6em;
+  vertical-align: 0.18em;
+}
+.arrow-link:hover {
+  color: var(--ink);
+}
+.swap-text {
+  position: relative;
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: default;
+}
+.swap-base {
+  transition: opacity 0.3s ease;
+}
+.swap-hover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+}
+.swap-text:hover .swap-base {
+  opacity: 0;
+}
+.swap-text:hover .swap-hover {
+  opacity: 1;
+}
 .entry-sub { margin: 0.15rem 0 0; }
+.dcase-cols {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+.dcase-cols > * {
+  min-width: 0;
+  margin: 0;
+}
+.dcase-cols .dcase-left {
+  flex: 6;
+}
+.dcase-cols ul {
+  flex: 4;
+}
+.cv-entry .entry-img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 0.6rem;
+}
 .cv-entry p { margin: 0.4rem 0; }
 .cv-entry ul { margin: 0.4rem 0; padding-left: 1.4rem; }
 .cv-entry li { margin: 0.3rem 0; }
