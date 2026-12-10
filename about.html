@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Yiwei Liu</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav>
+      <span class="nav-links">
+        <a href="index.html">home</a>
+        <a href="about.html">about</a>
+      </span>
+    </nav>
+  </header>
+  <main>
+    <div class="about">
+
+      <div class="cv-header">
+        <div class="cv-name-block">
+          <h1>Yiwei Liu<img src="assets/img/logo.png" alt="" class="name-logo"></h1>
+          <span class="contact-email">afterrainnn@outlook.com</span>
+        </div>
+        <p class="contact">
+          <a href="https://github.com/afterRain-2005" class="github-link">
+            <img src="assets/img/cursor-handpointing.svg" alt="" class="cursor-img">
+            <svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+        </p>
+      </div>
+
+      <p class="interests">Interests: Audio Generation, Embodied AI, Embedded System,<br>ML Sys, Agentic System.</p>
+
+      <div class="cv-section">
+        <div class="cv-title">Education</div>
+        <div class="cv-body">
+          <div class="cv-entry">
+            <div class="entry-head">
+              <span class="entry-org">Wuhan University</span>
+              <span class="entry-loc">Wuhan, China</span>
+            </div>
+            <p class="entry-sub">Electronic Information School<br>B.Eng. candidate in Telecommunications Engineering <span class="entry-date">2024 &ndash; present</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-title">Research</div>
+        <div class="cv-body">
+
+          <details class="entry cv-entry">
+            <summary>
+              <div class="entry-head">
+                <span class="entry-org">ICASSP XACLE Challenge 2026</span>
+                <span class="entry-loc">Result pending</span>
+              </div>
+              <div class="entry-head">
+                <span class="entry-role">Text-to-Audio Alignment</span>
+                <span class="entry-date">Sep 2026 &ndash; Dec 2026</span>
+              </div>
+            </summary>
+            <p>Advisor: Prof. Gongping Huang</p>
+            <p>Project: MOS regression for the speech&ndash;text alignment of generated speech.</p>
+            <ul>
+              <li>Independently reproduced the Expert4 component of the MoESCORE architecture (Rank 1 of XACLE 2025) and introduced R-Drop to improve training (single-model val SRCC 0.5808 &rarr; 0.5947).</li>
+              <li>Improved and tuned Expert3 with teammates; participated in introducing and implementing AuroLA, which orthogonalizes the base-encoder outputs of the MoE experts to improve ensemble performance (single-model test SRCC 0.6257 &rarr; 0.6597).</li>
+              <li>Independently completed the MLLM prompt improvement (single-model SRCC 0.6597 &rarr; 0.7033).</li>
+              <li>Completed the MoE gated fusion with teammates; the final test SRCC reached 0.73, a significant improvement over the selected baseline (MoESCORE, val 0.6680). The work achieved a global ranking in the ICASSP XACLE Challenge 2026.</li>
+            </ul>
+          </details>
+
+          <details class="entry cv-entry">
+            <summary>
+              <div class="entry-head">
+                <span class="entry-org">IEEE DCASE Challenge 2026, Task 6</span>
+                <span class="entry-loc">Rank 13</span>
+              </div>
+              <div class="entry-head">
+                <span class="entry-role">Audio Moment Retrieval</span>
+                <span class="entry-date">Apr 2026 &ndash; Jun 2026</span>
+              </div>
+            </summary>
+            <ul>
+              <li>Participated in data augmentation of the raw data (artificial Gaussian white noise and manual cut-and-splice to improve model robustness).</li>
+              <li>Independently produced the Clotho-Moment-Long dataset.</li>
+              <li>Adjusted the CIM module of the baseline UVCOM and several contrastive-learning settings; introduced the BMRW module with a bidirectional random-walk training strategy, raising Recall1@0.7 from 13.56% to 27.68%.</li>
+            </ul>
+            <p>Technical report: <a href="https://dcase.community/documents/challenge2026/technical_reports/DCASE2026_Huang_79_t6.pdf">Quality-and Boundary-Aware Cross-Modal Refinement for Long-Audio Moment Retrieval</a>.</p>
+          </details>
+
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-title">Competitions</div>
+        <div class="cv-body">
+
+          <details class="entry cv-entry">
+            <summary>
+              <div class="entry-head">
+                <span class="entry-org">National College Student Embedded System and Chip Design Competition</span>
+                <span class="entry-date">Nov 2026</span>
+              </div>
+              <div class="entry-head">
+                <span class="entry-role">National Third Prize &middot; Team Leader</span>
+                <span class="entry-loc">FPGA Design, PCB Layout</span>
+              </div>
+            </summary>
+            <p>Project: <em>Real-Time Multi-Timbre Music Synthesis System</em> &mdash; a real-time electronic instrument built around a Gowin Tang Mega 60K FPGA, implemented from PCB design and soldering to structural design and 3D printing, with three input paths: 32 Hall-effect velocity-sensitive keys, a 12-key USB drum machine, and external MIDI. The entire audio path is synthesized sample-by-sample in HDL at 48.828&nbsp;kHz/16-bit, with a median playing-response latency of 1.22&nbsp;ms and a maximum of 1.77&nbsp;ms.</p>
+            <ul>
+              <li>Designed the 32-channel acquisition state machine over the SS49E sensors, the ADG732 and the on-board SAR ADC, using dual-threshold hysteresis and baseline calibration for velocity detection.</li>
+              <li>Implemented real-time DDS wavetable and ADSR synthesis for 32 melody voices and 12 drum voices; the piano uses 32-partial modal synthesis.</li>
+              <li>Unified scheduling at 50&nbsp;MHz with 1024 taps per frame; fixed-point pipelines for Schroeder reverb, delay and chorus, with a full-load frame taking 11.54&nbsp;&mu;s.</li>
+              <li>Independently completed the Hall-sensor PCB design and fabrication, the 3D-printed body, the HDMI menu, and Bluetooth ADPCM recording and playback.</li>
+            </ul>
+            <p>Tech stack: Verilog/HDL, Tang Mega 60K, DDS, modal synthesis, ADSR, fixed-point pipeline, SAR ADC, ADG732, I2S, HDMI, Schroeder reverb, USB Host, UART/Bluetooth.</p>
+            <p>Open source: <a href="https://github.com/Lonelyrockroll/qiansai">Lonelyrockroll/qiansai</a> &mdash; Tang Synth: FPGA real-time multi-timbre electronic instrument, 32 voices / additive piano / DIN MIDI / USB HID / HDMI UI / Bluetooth Android app.</p>
+          </details>
+
+          <details class="entry cv-entry">
+            <summary>
+              <div class="entry-head">
+                <span class="entry-org">Hubei Provincial College Student Electronic Design Contest, Problem B</span>
+                <span class="entry-date">Aug 2026</span>
+              </div>
+              <div class="entry-head">
+                <span class="entry-role">Provincial Third Prize &middot; Team Leader</span>
+                <span class="entry-loc">Hardware Design</span>
+              </div>
+            </summary>
+            <p>Project: <em>Passive Ammeter Design</em>. A current transformer provides power and measurement simultaneously &mdash; the secondary induced energy powers the whole device while the primary RMS current is measured; 0.08&nbsp;A low-current startup, 0.5% measurement accuracy, accuracy range 0.1&ndash;2&nbsp;A (overload tested to 2.5&nbsp;A).</p>
+            <p>Core work:</p>
+            <ul>
+              <li><strong>Transformer analysis and selection:</strong> derived that the excitation current grows under no load, causing magnetic saturation and waveform distortion, while under heavy load the ampere-turn balance is approximately satisfied; hence the design principle of measuring under heavy load and harvesting under light load. Hand-wound the transformer.</li>
+              <li><strong>Charge/measure switching circuit:</strong> the rectifier bridge charges a 1&nbsp;mF/100&nbsp;V capacitor through a 100&nbsp;&Omega; resistor and a diode; when the NMOS turns on, the sampling resistor is connected and the diode becomes reverse-biased, isolating the storage capacitor from the measurement branch and decoupling harvesting from measurement. The NMOS is placed at the low side (source grounded) to prevent high voltage from breaking into the conditioning circuit at turn-off; the sampling side has a 3V3/GND bidirectional diode clamp.</li>
+              <li><strong>Low-power startup and power management:</strong> an SY8303 synchronous buck converts the capacitor's high voltage to 5&nbsp;V, with an EN divider network setting a 1.2&nbsp;V startup / 0.9&nbsp;V shutdown threshold; the MCU clock is reduced to 2.25&nbsp;MHz, switching between STOP2 and RUN to lower total power.</li>
+              <li><strong>Sampling and metering:</strong> after the MOS turns on, wait 400&nbsp;ms for transients to settle; ADC+DMA continuously samples 10 power-line cycles &times; 40 points, with the CPU sleeping during the 0.2&nbsp;s DMA transfer; the on-chip OPA is configured with programmable gain to amplify weak signals; the 12-bit ADC covers the current dynamic range.</li>
+            </ul>
+            <p>Tech stack: MSPM0G3507 &middot; C &middot; current transformer &middot; synchronous buck (SY8303) &middot; NMOS switch &middot; ADC+DMA &middot; on-chip OPA &middot; low-power design.</p>
+          </details>
+
+          <div class="cv-entry">
+            <div class="entry-head">
+              <span class="entry-org">National College Student Optoelectronic Design Competition (Creative Track)</span>
+              <span class="entry-date">May 2026</span>
+            </div>
+            <div class="entry-head">
+              <span class="entry-role">Central Division Second Prize</span>
+              <span class="entry-loc">Data Analysis</span>
+            </div>
+          </div>
+
+          <details class="entry cv-entry">
+            <summary>
+              <div class="entry-head">
+                <span class="entry-org">National College Student Mathematical Contest in Modeling</span>
+                <span class="entry-date">Nov 2025</span>
+              </div>
+              <div class="entry-head">
+                <span class="entry-role">Hubei Provincial Second Prize &middot; Team Leader</span>
+                <span class="entry-loc">Modeler, Programmer</span>
+              </div>
+            </summary>
+            <p>Project: <em>Epitaxial layer thickness calculation based on infrared interferometry</em>.</p>
+            <p>Used MATLAB for data visualization, FFT spectral analysis, and genetic-algorithm optimization. Modeled with the Sellmeier dispersion equation and the Drude&ndash;Lorentz model, applied Savitzky&ndash;Golay filtering for fitting analysis, and finally obtained a numerical solution for the epitaxial layer thickness from the given interference data via the genetic algorithm.</p>
+          </details>
+
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-title">Projects</div>
+        <div class="cv-body">
+
+          <details class="entry cv-entry marker-block">
+            <summary>
+              <div class="entry-head">
+                <span class="entry-org">Multimodal Voice Agent</span>
+                <span class="entry-date">Oct 2026</span>
+              </div>
+              <div class="entry-head">
+                <span class="entry-loc">Sole Contributor</span>
+              </div>
+            </summary>
+            <ul>
+              <li>Deployed GPT-SoVITS locally, integrated the open-source DeepSeek Harness framework in the backend, and built a real-time interactive voice agent with a Live2D Python frontend: real-time voice calls with an LLM (latency under 2&nbsp;s), reading papers, browsing forums, playing games and chatting together with the agent, in Chinese, Japanese and English.</li>
+              <li>Cloned multiple anime voice-actor voices. Using Kurisu Makise audio as an example, trained on open-source pretrained weights and 489 reverse-extracted valid audio&ndash;text pairs (SoVITS to epoch 12, GPT to epoch 80) and added emotion packs, keeping the agent's emotional output consistent across the Live2D character's motion and voice.</li>
+              <li>Provided a cloud version based on Aliyun TTS for devices with insufficient local compute.</li>
+            </ul>
+            <p>Open source: <a href="https://github.com/afterRain-2005/Amadeus">afterRain-2005/Amadeus</a>.</p>
+          </details>
+
+          <details class="entry cv-entry">
+            <summary>
+              <div class="entry-head">
+                <span class="entry-org">Three-Phase SPWM Inverter Based on STM32F103ZET6</span>
+                <span class="entry-date">Sep 2026</span>
+              </div>
+              <div class="entry-head">
+                <span class="entry-loc">MCU Programming</span>
+              </div>
+            </summary>
+            <p>A three-phase inverter power supply with the STM32F103ZET6 as the controller, generating three-phase SPWM in software to drive the power bridge, with the output frequency adjustable online from 30&ndash;80&nbsp;Hz and the modulation ratio from 0&ndash;91%, plus a TFT local HMI, voltage/current acquisition, and power-off parameter retention.</p>
+            <ul>
+              <li><strong>Three-phase SPWM generation:</strong> TIM3's three channels output a ~50&nbsp;kHz carrier (ARR&nbsp;=&nbsp;2240); a TIM5 interrupt refreshes the duty cycles every 360 points per fundamental cycle, with the three phases offset by 0&deg;/120&deg;/240&deg; on the same sine table to guarantee strict 120&deg; separation.</li>
+              <li><strong>Frequency and voltage regulation:</strong> frequency is recomputed in real time as ARR&nbsp;=&nbsp;112&nbsp;MHz/(360&middot;f)&nbsp;&minus;&nbsp;1; the constant step count keeps the waveform undistorted during frequency changes; the modulation ratio Amp/100 scales the sine amplitude for linear control of the output fundamental amplitude, with ~9% margin to avoid overmodulation.</li>
+              <li><strong>Sampling and measurement:</strong> ADC1 four-channel scan + DMA1 circular transfer; TIM3 hardware-triggers a conversion every PWM period; RMS is computed inside the TIM5 interrupt; median and moving-average filtering, with the sampling resistor (Rs&nbsp;=&nbsp;0.221&nbsp;&Omega;) and calibration coefficients for engineering-unit conversion.</li>
+              <li><strong>HMI and parameter management:</strong> SSD1963 TFT driver with Chinese/English font libraries and a boot screen; IR remote decoding + table-driven menu engine (name/pointer/decimals/range/callback); parameters written to on-chip Flash (510&nbsp;KB offset) with power-off retention and automatic reload at boot.</li>
+            </ul>
+            <p>Open source: <a href="https://github.com/issacalouis/single_rectifier">issacalouis/single_rectifier</a>.</p>
+          </details>
+
+          <details class="entry cv-entry">
+            <summary>
+              <div class="entry-head">
+                <span class="entry-org">Digital Oscilloscope Based on Intel Cyclone IV and MSPM0</span>
+                <span class="entry-date">Jul 2026</span>
+              </div>
+              <div class="entry-head">
+                <span class="entry-loc">Sole Contributor</span>
+              </div>
+            </summary>
+            <p>A dual-chip architecture of EP4CE6F17C8 FPGA + MSPM0G3519, achieving equal-precision frequency measurement from 0.1&nbsp;Hz to 1&nbsp;MHz, 12-bit waveform acquisition, and a 7-inch LCD display; the analog front end provides 0.1&times;, 2&times; and 100&times; ranges.</p>
+            <ul>
+              <li>Designed three conditioning channels with TLV2462 and OPA2365, a TLV3501 comparator, an ADS805 (12-bit, 20&nbsp;MSPS) and a TS12A4514 sample-and-hold front end.</li>
+              <li>FPGA side (Verilog): equal-precision frequency counter, 20&nbsp;MHz real-time sampling control, 5&nbsp;ns-step equivalent-time sampling (200&nbsp;MSa/s) driven by a 200&nbsp;MHz PLL, a 1024-point dual-port RAM, edge triggering, and peak/RMS/period calculation.</li>
+              <li>Defined a UART protocol with AA55/BB55 frame headers and XOR checksum; the MCU side drives the SSD1963 (800&times;480) via GPIO-simulated 8080 timing, implementing waveform drawing, a 4&times;4 keypad menu, and AUTO range and timebase algorithms.</li>
+              <li>Completed full-chain integration from analog conditioning and FPGA acquisition/processing to MCU display/interaction; frequency range 0.1&nbsp;Hz&ndash;1&nbsp;MHz, equivalent sampling rate 200&nbsp;MSa/s.</li>
+            </ul>
+            <p>Tech stack: Verilog, Quartus, Cyclone IV, MSPM0G3519, C, ADS805, TLV3501, SSD1963, 8080 parallel interface, UART, equal-precision frequency measurement, equivalent-time sampling.</p>
+            <p>Open source: <a href="https://github.com/afterRain-2005/shiboqi">afterRain-2005/shiboqi</a>.</p>
+          </details>
+
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-title">Other Prizes</div>
+        <div class="cv-body">
+          <div class="prize-row">
+            <span class="entry-org">Wuhan University Outstanding Student Scholarship, Third Class</span>
+            <span class="entry-date">Oct 2026</span>
+          </div>
+          <div class="prize-row">
+            <span class="entry-org">Wuhan University Outstanding Student Scholarship, Third Class</span>
+            <span class="entry-date">Oct 2025</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+  <footer class="site-footer">
+    <img src="assets/img/coda.png" alt="coda" class="coda-img">
+  </footer>
+  <img src="assets/img/bottom.png" alt="" class="corner-img">
+</body>
+</html>

@@ -1,0 +1,338 @@
+/* Heldane Text webfonts */
+@font-face {
+  font-family: "Heldane Text";
+  src: url("../fonts/HeldaneTextRegular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Heldane Text";
+  src: url("../fonts/HeldaneTextRegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Heldane Text";
+  src: url("../fonts/HeldaneTextMedium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Heldane Text";
+  src: url("../fonts/HeldaneTextMediumItalic.otf") format("opentype");
+  font-weight: 500;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Heldane Text";
+  src: url("../fonts/HeldaneTextBold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Heldane Text";
+  src: url("../fonts/HeldaneTextBoldItalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+:root {
+  --paper: #ffffff;
+  --ink: #000000;
+  --muted: #555555;
+  --accent: #000000;
+  --rule: #dddddd;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 17px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Heldane Text", Georgia, "Times New Roman", serif;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  position: relative;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+a:hover {
+  color: var(--muted);
+}
+
+/* Header */
+.site-header nav {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+}
+.nav-links a {
+  color: var(--muted);
+  margin-left: 1.25rem;
+  text-decoration: none;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+}
+.coda-img {
+  width: 320px;
+  max-width: 70%;
+  margin: 1.5rem auto 2rem;
+}
+.corner-img {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  width: 70px;
+  pointer-events: none;
+}
+.name-logo {
+  height: 1.02em;
+  vertical-align: -0.22em;
+  margin-left: 0.4rem;
+}
+
+/* Home */
+.home h1 {
+  font-weight: 700;
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+.home .affiliation {
+  margin: 0;
+  color: var(--muted);
+}
+.home .contact {
+  margin: 1rem 0 0;
+}
+.home .interests {
+  margin: 1.5rem 0 0;
+}
+.interests {
+  display: flex;
+}
+.interests-label {
+  white-space: nowrap;
+  margin-right: 0.35em;
+}
+.about .interests {
+  display: block;
+  text-align: right;
+}
+.about .interests-label {
+  margin-right: 0;
+}
+.home section.writing {
+  margin-top: 3rem;
+}
+.home h2 {
+  font-weight: 500;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.4rem;
+}
+.home h3.year {
+  font-weight: 500;
+  color: var(--muted);
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+}
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.post-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.25rem 0;
+}
+.post-list .post-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* About page (CV layout) */
+.about h1 {
+  font-weight: 700;
+  font-size: 2rem;
+  margin: 0;
+}
+.about .cv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+.about .cv-header .contact {
+  margin: 0;
+  text-align: right;
+  font-size: 0.95rem;
+}
+.about .cv-header .cv-name-block h1 {
+  margin: 0;
+}
+.about .cv-header .contact-email {
+  display: block;
+  font-size: 0.95rem;
+  margin-top: 0.15rem;
+}
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  position: relative;
+  z-index: 1;
+}
+.github-link .cursor-img {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  z-index: 2;
+  pointer-events: none;
+}
+.github-link .octicon {
+  fill: currentColor;
+}
+
+.cv-section {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  column-gap: 2rem;
+  margin: 1.75rem 0;
+}
+.cv-title {
+  font-family: "Cronos Pro", "Candara", "Segoe UI Light", "Segoe UI", sans-serif;
+  font-weight: 300;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+.cv-title::first-letter {
+  font-size: 1.2rem;
+}
+.cv-body { min-width: 0; }
+
+.cv-entry { margin: 0 0 1.4rem; }
+.cv-entry:last-child { margin-bottom: 0; }
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.entry-org { font-weight: 700; }
+.entry-loc { text-align: right; margin-left: auto; }
+.entry-date { font-style: italic; text-align: right; white-space: nowrap; }
+.entry-sub { margin: 0.15rem 0 0; }
+.cv-entry p { margin: 0.4rem 0; }
+.cv-entry ul { margin: 0.4rem 0; padding-left: 1.4rem; }
+.cv-entry li { margin: 0.3rem 0; }
+
+.prize-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0.3rem 0;
+}
+
+@media (max-width: 600px) {
+  .cv-section { grid-template-columns: 1fr; column-gap: 0; }
+  .cv-title { margin-bottom: 0.5rem; }
+  .entry-head { flex-direction: column; align-items: flex-start; gap: 0; }
+  .entry-loc, .entry-date { text-align: left; white-space: normal; }
+}
+
+/* Collapsible entries */
+details.entry { margin: 0 0 1.4rem; }
+details.entry summary {
+  cursor: pointer;
+  list-style: none;
+}
+details.entry summary::-webkit-details-marker { display: none; }
+details.entry summary .entry-org::after {
+  content: "＋";
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+}
+details.entry[open] summary .entry-org::after {
+  content: "−";
+}
+details.marker-block summary .entry-org::after {
+  display: block;
+}
+details.entry[open] summary {
+  margin-bottom: 0.25rem;
+}
+
+/* Post page */
+.post .post-title {
+  font-weight: 700;
+  font-size: 1.9rem;
+  margin: 0 0 0.4rem;
+}
+.post .post-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 2rem;
+}
+.post h2 {
+  font-weight: 500;
+  margin: 2rem 0 0.75rem;
+}
+.post blockquote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--muted);
+}
+.post code {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 0.85em;
+  background: #f5f5f5;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+.post pre {
+  background: #f5f5f5;
+  padding: 1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+.post pre code {
+  background: none;
+  padding: 0;
+}
