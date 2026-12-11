@@ -316,6 +316,12 @@ a:hover {
 .entry-loc { text-align: right; margin-left: auto; }
 .entry-date { font-style: italic; text-align: right; white-space: nowrap; }
 .entry-date.desc { font-style: normal; }
+.entry-date-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
 .bangumi-link {
   text-decoration: none;
   color: var(--ink);
@@ -440,12 +446,30 @@ a:hover {
   gap: 1rem;
   margin: 0.3rem 0;
 }
+.cv-body > .prize-row:first-child { margin-top: 0; }
+.round-img {
+  float: left;
+  height: 3.44em;
+  width: 3.44em;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 0.4rem;
+}
+.whu-emblem {
+  float: left;
+  height: 3.44em;
+  width: 3.44em;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 0.4rem;
+}
 
 @media (max-width: 600px) {
   .cv-section { grid-template-columns: 1fr; column-gap: 0; }
   .cv-title { margin-bottom: 0.5rem; }
   .entry-head { flex-direction: column; align-items: flex-start; gap: 0; }
   .entry-loc, .entry-date { text-align: left; white-space: normal; }
+  .entry-date-col { align-items: flex-start; text-align: left; }
 }
 
 /* Collapsible entries */
