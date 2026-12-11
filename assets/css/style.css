@@ -96,11 +96,12 @@ a:hover {
 /* Footer */
 .site-footer {
   text-align: center;
+  margin-top: 3.5rem;
 }
 .coda-img {
   width: 320px;
   max-width: 70%;
-  margin: 1.5rem auto 2rem;
+  margin: 2rem auto 2.5rem;
 }
 .corner-img {
   position: absolute;
@@ -263,6 +264,25 @@ a:hover {
 .github-link .octicon {
   fill: currentColor;
 }
+
+.links-toggle-input { display: none; }
+.links-title {
+  cursor: pointer;
+  user-select: none;
+  width: fit-content;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--muted);
+  transition: text-decoration-color 0.15s ease;
+}
+.links-title:hover,
+.links-toggle-input:checked ~ .links-title {
+  text-decoration-color: currentColor;
+}
+/* 高度始终按展开态占位，折叠只隐藏内容，不推动页脚 */
+.links-body { visibility: hidden; }
+.links-toggle-input:checked ~ .links-body { visibility: visible; }
 
 .cv-section {
   display: grid;
