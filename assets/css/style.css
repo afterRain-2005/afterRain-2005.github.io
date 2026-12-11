@@ -294,6 +294,18 @@ a:hover {
 .prize-row .entry-org { font-weight: 400; }
 .entry-loc { text-align: right; margin-left: auto; }
 .entry-date { font-style: italic; text-align: right; white-space: nowrap; }
+.entry-date.desc { font-style: normal; }
+.bangumi-link {
+  text-decoration: none;
+  color: var(--ink);
+}
+.bangumi-icon {
+  height: 0.9em;
+  width: 0.9em;
+  vertical-align: -0.08em;
+  margin-right: 0.25rem;
+  border-radius: 3px;
+}
 .gh-link {
   margin-left: 0.3rem;
 }
