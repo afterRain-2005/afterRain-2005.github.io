@@ -148,9 +148,10 @@ a:hover {
   white-space: nowrap;
   margin-right: 0.35em;
 }
-.about .interests {
+.about .interests-line {
   display: block;
   text-align: right;
+  margin: 0;
 }
 .about .interests-label {
   margin-right: 0;
@@ -367,6 +368,18 @@ a:hover {
   opacity: 1;
 }
 .entry-sub { margin: 0.15rem 0 0; }
+.intro::first-letter {
+  font-size: 3.3em;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.08em;
+}
+.intro::first-letter {
+  font-size: 3.3em;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.08em;
+}
 .dcase-cols {
   display: flex;
   gap: 0.6rem;
