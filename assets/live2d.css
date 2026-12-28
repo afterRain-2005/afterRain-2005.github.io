@@ -1,13 +1,13 @@
-/* Live2D widget — ported from the old site, mirrored to the bottom-left corner. */
+/* Live2D widget — anchored to the bottom-right corner. */
 
 .live2d-widget {
   position: fixed;
   bottom: -40px;
-  left: 0;
+  right: 0;
   z-index: 200;
   pointer-events: auto;
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
   align-items: flex-end;
   gap: 0;
 }
@@ -90,7 +90,7 @@
 .live2d-switcher {
   position: absolute;
   bottom: 100%;
-  left: 0;
+  right: 0;
   margin-bottom: 8px;
   background: rgba(255, 255, 255, 0.96);
   border-radius: 8px;
@@ -162,10 +162,10 @@
 .live2d-toggle {
   position: fixed;
   bottom: 20px;
-  left: 0;
+  right: 0;
   z-index: 200;
   padding: 8px 16px;
-  border-radius: 0 20px 20px 0;
+  border-radius: 20px 0 0 20px;
   background: #111;
   color: #fff;
   font-size: 13px;

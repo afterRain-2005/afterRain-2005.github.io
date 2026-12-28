@@ -1,0 +1,4578 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8c1515">
+  <title>Digital Signal Processing — Yiwei Liu</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="note-page layout-frame">
+  <aside class="sidebar">
+    <h1 class="rail-name">Yiwei Liu</h1>
+    <div class="rail-search">
+      <input type="search" placeholder="Search notes…" autocomplete="off" spellcheck="false" aria-label="Search notes">
+    </div>
+    <p class="rail-affiliation">
+      Electronic Information School, Wuhan University<br>
+      B.Eng. candidate in Telecommunications Engineering, Class of 2024
+    </p>
+    <div class="side-foot">
+      <a href="https://www.zhihu.com/people/afterrainnn" title="Zhihu" aria-label="Zhihu" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.685 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></svg>
+      </a>
+      <a href="https://github.com/afterRain-2005" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </aside>
+  <div class="divider"></div>
+
+  <div class="topbar">
+    <h1 class="page-title">Digital Signal Processing</h1>
+  </div>
+  <div class="navband">
+  <nav class="top-nav">
+      <a href="../index.html">home</a>
+      <a class="on" href="../index.html#blog">blog</a>
+      <a href="../about.html">about</a>
+    </nav>
+  </div>
+
+  <main class="note-main">
+    <article class="note">
+      <div class="note-body">
+<h1 id="第一部分离散时间信号与系统">第一部分离散时间信号与系统</h1>
+<h2 id="离散时间系统特性">离散时间系统特性</h2>
+<p><strong>定义 .（离散时间系统的性质）</strong></p>
+<p>设离散时间系统 <span class="math inline">\(T\)</span> 为 <span
+class="math inline">\(y[n]=T(x[n])\)</span>。</p>
+<ul>
+<li><p><strong>线性性</strong>： <span
+class="math display">\[T(ax_1[n]+bx_2[n])=ay_1[n]+by_2[n]\]</span>
+特点：零输入产生零输出。</p></li>
+<li><p><strong>增量线性系统</strong>： <span
+class="math display">\[T(x_1[n])-T(x_2[n])=\alpha\,(x_1[n]-x_2[n])\]</span>
+例如 <span class="math inline">\(y[n]=3x[n]+2\)</span>。</p></li>
+<li><p><strong>移不变系统</strong>： <span
+class="math display">\[T(x[n])=y[n]\ \Rightarrow\
+T(x[n-m])=y[n-m]\]</span> 例如 <span
+class="math inline">\(y[n]=nx[n]\)</span>、<span
+class="math inline">\(y[n]=x[Dn]\)</span> 不是移不变系统。</p></li>
+<li><p><strong>因果系统</strong>：系统的输出不发生在输入之前，即 <span
+class="math inline">\(y[n_0]\)</span> 只取决于 <span
+class="math inline">\(x[n],\,n\le n_0\)</span>。例如 <span
+class="math inline">\(y[n]=x[n]-(n+4)x[n-3]\)</span> 是因果系统。</p>
+<p>对线性移不变系统，因果的时域判据为 <span
+class="math display">\[h[n]=0,\qquad n&lt;0.\]</span></p></li>
+<li><p><strong>稳定系统</strong>：有界输入产生有界输出（BIBO）。对线性移不变系统，
+<span class="math display">\[\sum_{n=-\infty}^{\infty}\lvert
+h[n]\rvert&lt;\infty.\]</span></p></li>
+</ul>
+<p>例如系统 <span class="math inline">\(y[n]=x[n-1]+3x[n-2]\)</span>
+是线性、时不变、因果系统。</p>
+<h2 id="数字信号处理系统">数字信号处理系统</h2>
+<p><strong>定义 .（数字信号处理系统的基本单元）</strong></p>
+<p>数字信号处理系统的基本单元为加法器、乘法器与延时单元。在初始条件归零的条件下，讨论递归结构的输入输出关系。</p>
+<h2 id="离散时间信号">离散时间信号</h2>
+<p><strong>定义 .（离散时间信号及其分类）</strong></p>
+<p><strong>离散时间信号</strong>是一个复数值的序列，即 <span
+class="math inline">\(x[n]\in\mathbb{C},\
+n\in\mathbb{Z}\)</span>，可以由模拟信号 <span
+class="math inline">\(x_a(t)\)</span> 采样得到： <span
+class="math display">\[x[n]=x_a(t)\big|_{t=nT}=x_a(nT),\qquad
+n\in\mathbb{Z}.\]</span></p>
+<p><strong>离散时间信号的分类</strong>如下：</p>
+<ul>
+<li><p>有限长度：<span class="math inline">\(x[n],\
+n=0,1,2,\cdots,N-1\)</span>。</p></li>
+<li><p>无限长度：<span class="math inline">\(x[n],\
+n\in\mathbb{Z}\)</span>。</p>
+<ul>
+<li><p>周期信号 <span
+class="math inline">\(\tilde{x}[n]\)</span>，包含有限信息，却有无限长度：
+<span class="math display">\[\tilde{x}[n]=\tilde{x}[n+kN],\qquad
+n,k,N\in\mathbb{Z}.\]</span></p></li>
+<li><p>有限支持信号 <span
+class="math inline">\(\overline{x}[n]\)</span>，包含有限信息，却有无限长度：
+<span class="math display">\[\overline{x}[n]=0,\qquad \text{当 } n&lt;M
+\text{ 或 } n&gt;M+N-1.\]</span></p></li>
+</ul></li>
+</ul>
+<blockquote>
+<p>无限长信号可以包含有限信息；模拟信号也可以包含有限信息。</p>
+</blockquote>
+<p><strong>离散时间信号的运算</strong>如下：</p>
+<ul>
+<li><p>基于幅度的运算：加法、乘法、累加、能量、功率；</p></li>
+<li><p>基于变量的运算：移位、翻折、时间尺度变换——抽取和插值。</p></li>
+<li><p>同时对幅度与变量运算：差分、卷积和、相关。</p></li>
+</ul>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_f630b937ffe1d5836817b71374e8eca9.png"
+style="width:34.0%" alt="image" /></p>
+</div>
+<p><strong>卷积和的定义</strong>： <span
+class="math display">\[y[n]=\sum_{m=-\infty}^{\infty}x[m]h[n-m]=x[n]*h[n].\]</span></p>
+<p><strong>相关的定义</strong>： <span
+class="math display">\[r_{xh}[m]=\sum_{n=-\infty}^{\infty}x[n]h[n-m]=x[m]*h[-m].\]</span></p>
+<p>卷积和满足交换律，相关不满足交换律。</p>
+<h3 id="线性卷积的列表法">线性卷积的列表法</h3>
+<p><strong>例 .（线性卷积的列表法）</strong></p>
+<p>把每一个 <span class="math inline">\(h[k]\)</span> 与整段 <span
+class="math inline">\(x[n]\)</span>
+相乘，再把结果按移位逐行错开相加。</p>
+<p>设 <span
+class="math display">\[x[n]=\{1,\underset{\uparrow}{2},0,1\},\qquad
+h[n]=\{2,\underset{\uparrow}{2},1,1\},\]</span> 两序列长度均为 <span
+class="math inline">\(4\)</span>，卷积结果长度为 <span
+class="math inline">\(4+4-1=7\)</span>，对应 <span
+class="math inline">\(n=0,1,\cdots,6\)</span>。</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span
+class="math inline">\(n\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(h[0]x[n]\)</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(h[1]x[n-1]\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(h[2]x[n-2]\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(h[3]x[n-3]\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(y[n]\)</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>所以 <span
+class="math display">\[y[n]=\{2,\underset{\uparrow}{6},5,5,4,1,1\}.\]</span></p>
+<p>这与多项式乘法是同一件事：<span class="math inline">\(x\)</span> 与
+<span class="math inline">\(h\)</span>
+的系数多项式相乘，所得系数即为卷积结果。圆周卷积的列表法见第二部分。</p>
+<p><strong>典型离散信号</strong></p>
+<ul>
+<li><p>单位脉冲序列 <span
+class="math inline">\(\delta[n]\)</span>；</p></li>
+<li><p>单位阶跃序列 <span class="math inline">\(u[n]\)</span>；</p></li>
+<li><p>矩形序列 <span class="math inline">\(R_N[n]\)</span>；</p></li>
+<li><p>单边指数序列 <span
+class="math inline">\(x[n]=a^{n}u[n]\)</span>；</p></li>
+<li><p>复指数序列 <span
+class="math inline">\(x[n]=e^{(j\omega_0+\sigma)n}\)</span>；</p></li>
+<li><p>正弦序列 <span class="math inline">\(x[n]=A\sin(\omega_0
+n+\theta)\)</span>。</p></li>
+</ul>
+<p><strong>模拟频率与数字频率的对比</strong></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;">数字频率</th>
+<th style="text-align: center;">模拟频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">符号</td>
+<td style="text-align: center;"><span
+class="math inline">\(\omega_0\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(f_0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">单位</td>
+<td style="text-align: center;">rad</td>
+<td style="text-align: center;">Hz</td>
+</tr>
+<tr>
+<td style="text-align: center;">周期性</td>
+<td style="text-align: center;"><span
+class="math inline">\(2\pi\)</span> 周期性</td>
+<td style="text-align: center;">无</td>
+</tr>
+<tr>
+<td style="text-align: center;">取值范围</td>
+<td style="text-align: center;"><span
+class="math inline">\(\omega_0\in[0,2\pi)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(f_0\in\mathbb{R}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>解释 <span class="math inline">\(2\pi\)</span> 周期性： <span
+class="math display">\[x[n]=e^{(j\omega_0+\sigma)n}=e^{\big(j(\omega_0+2\pi)+\sigma\big)n},\]</span>
+<span class="math display">\[x[n]=A\sin(\omega_0
+n+\theta)=A\sin\big((\omega_0+2\pi)n+\theta\big).\]</span>
+经过采样后，无法分辨 <span class="math inline">\(\omega_0\)</span> 和
+<span class="math inline">\(\omega_0+2\pi\)</span>。当 <span
+class="math inline">\(\omega_0\)</span> 取 <span
+class="math inline">\(\pi\)</span> 时，序列变化最快。</p>
+<p><strong>周期信号</strong> <span
+class="math display">\[\tilde{x}[n]=\tilde{x}[n+N],\qquad
+n,N\in\mathbb{Z}.\]</span> 对周期性模拟正弦序列 <span
+class="math inline">\(\cos(\omega_0 t+\varphi)\)</span>
+抽样得到的正弦序列 <span class="math inline">\(x[n]=\cos(\omega_0
+n+\varphi)\)</span> 不一定是周期性的，需要满足 <span
+class="math inline">\(2\pi/\omega_0=N/M\)</span> 为有理数。</p>
+<h2 id="能量信号功率信号与可和性">能量信号、功率信号与可和性</h2>
+<p><strong>性质 .（能量、功率与可和性）</strong></p>
+<p>序列 <span class="math inline">\(x[n]\in\mathbb{C}\)</span>
+的能量定义为 <span
+class="math display">\[E_x\triangleq\sum_{n=-\infty}^{\infty}x[n]x^*[n]=\sum_{n=-\infty}^{\infty}\lvert
+x[n]\rvert^2.\]</span></p>
+<p>平均功率定义为 <span class="math display">\[P_x\triangleq
+\begin{cases}
+\displaystyle\lim_{K\to\infty}\frac{1}{2K+1}\sum_{n=-K}^{K}\lvert
+x[n]\rvert^2, &amp; x[n]\text{ 为非周期信号},\\[3mm]
+\displaystyle\frac{1}{N}\sum_{n=0}^{N-1}x[n]x^*[n], &amp; x[n]\text{
+为周期信号}.
+\end{cases}\]</span></p>
+<p><strong>三类信号</strong></p>
+<ul>
+<li><p><strong>能量信号</strong>：<span
+class="math inline">\(E_x&lt;\infty\)</span>，此时 <span
+class="math inline">\(P_x=0\)</span>。例如有限长序列、总能量有限的无限长序列。</p></li>
+<li><p><strong>功率信号</strong>：<span
+class="math inline">\(0&lt;P_x&lt;\infty\)</span>，此时 <span
+class="math inline">\(E_x=\infty\)</span>。例如周期序列、具有非零有限平均功率的非周期序列。</p></li>
+<li><p><strong>既非能量信号也非功率信号</strong>：<span
+class="math inline">\(E_x=\infty\)</span> 且 <span
+class="math inline">\(P_x=\infty\)</span>。</p></li>
+</ul>
+<p><strong>有界、绝对可和、平方可和</strong></p>
+<ul>
+<li><p>有界序列：存在 <span
+class="math inline">\(B_x&lt;\infty\)</span>，使 <span
+class="math inline">\(\lvert x[n]\rvert\le B_x,\ \forall
+n\in\mathbb{Z}\)</span>。</p></li>
+<li><p>绝对可和序列： <span
+class="math display">\[\sum_{n=-\infty}^{\infty}\lvert
+x[n]\rvert&lt;\infty.\]</span></p></li>
+<li><p>平方可和序列： <span
+class="math display">\[\sum_{n=-\infty}^{\infty}\lvert
+x[n]\rvert^2&lt;\infty.\]</span></p></li>
+</ul>
+<p><strong>关系与判断题结论</strong></p>
+<ul>
+<li><p>平方可和序列的能量有限，因此一定是能量信号。</p></li>
+<li><p>绝对可和一定平方可和，因此绝对可和信号一定是能量信号。</p></li>
+<li><p>平方可和不一定是绝对可和。</p></li>
+<li><p>功率信号不一定是周期信号。</p></li>
+<li><p>两个或两个以上周期序列的积仍是周期序列。</p></li>
+</ul>
+<h2 class="unnumbered" id="章末往年题">章末往年题</h2>
+<ol>
+<li><div id="pq:p1q1">
+
+</div>
+<p>（2020）判断并改正：任意离散正弦序列都是周期序列。</p>
+<p><a href="#pa:p1q1"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q3">
+
+</div>
+<p>（2020）判断并改正：稳定 LTI 系统的单位抽样响应必绝对可和。</p>
+<p><a href="#pa:p1q3"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q5">
+
+</div>
+<p>（2020）从线性、时不变、因果、稳定四方面说明离散时间系统的判据。</p>
+<p><a href="#pa:p1q5"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q6">
+
+</div>
+<p>（2023）判断下列序列哪些为周期序列并写基本周期：<span
+class="math inline">\(1+\cos(\pi n/64)\)</span>、<span
+class="math inline">\(\cos(\sqrt 2\pi n)\)</span>、<span
+class="math inline">\(\cos(0.1n+0.2\pi)\)</span>、<span
+class="math inline">\(u[n-4]\)</span>。</p>
+<p><a href="#pa:p1q6"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q7">
+
+</div>
+<p>（2023）已知 <span
+class="math inline">\(x_1[n]=2\delta[n]+\delta[n-1]+\delta[n-2]\)</span>，画出
+<span class="math inline">\(x_2[n]=x_1[1-n]\)</span>。</p>
+<p><a href="#pa:p1q7"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q8">
+
+</div>
+<p>（2023）系统 <span
+class="math inline">\(y[n]=(n+1)x[n-1]\)</span>，<span
+class="math inline">\(h[n]=2\delta[n-1]\)</span>，求 <span
+class="math inline">\(x[n]=2\delta[n-1]\)</span> 的输出，并说明能否用
+LTI 卷积。</p>
+<p><a href="#pa:p1q8"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q9">
+
+</div>
+<p>（2024）判定 <span
+class="math inline">\(y[n]=\sum_{m=n_0}^{n}x[m]\)</span>
+的线性、时不变性、因果性与稳定性，讨论 <span
+class="math inline">\(n_0\)</span> 有限与 <span
+class="math inline">\(-\infty\)</span> 的区别。</p>
+<p><a href="#pa:p1q9"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q13">
+
+</div>
+<p>（2025期中）判定 <span
+class="math inline">\(y=\sum_{m=0}^{n}x[m]\)</span>、<span
+class="math inline">\(y=x^2[n]\)</span>、<span
+class="math inline">\(y=x[n]\sin(2\pi n/9+\pi/7)\)</span>、<span
+class="math inline">\(y=x[-n]\)</span>、<span
+class="math inline">\(y=x[n^2]\)</span> 的线性、时不变、因果、稳定。</p>
+<p><a href="#pa:p1q13"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q15">
+
+</div>
+<p>（未标注）判定 <span class="math inline">\(\cos(3\pi
+n/5-\pi/4)\)</span>、<span class="math inline">\(e^{j2\pi n/3}+e^{j4\pi
+n/5}\)</span>、有限长矩形序列、<span
+class="math inline">\(e^{2n}\)</span> 的周期性。</p>
+<p><a href="#pa:p1q15"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q16">
+
+</div>
+<p>（未标注）<span
+class="math inline">\(y[n]=\sum_{m=0}^{\infty}x[n-m]\)</span>
+的单位抽样响应是什么？说明因果性与稳定性。</p>
+<p><a href="#pa:p1q16"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q17">
+
+</div>
+<p>（未标注）<span
+class="math inline">\(y[n]=x[n]+\sum_{m=1}^{3}x[n-m]\)</span>，判定线性、时不变、因果、稳定；若系数时变，<span
+class="math inline">\(h[n]\)</span> 能否单独刻画系统？</p>
+<p><a href="#pa:p1q17"><strong>查看解答</strong></a></p></li>
+</ol>
+<h1 id="第二部分ctftdtftdft-与-fft">第二部分CTFT、DTFT、DFT 与 FFT</h1>
+<h2 id="dtftdft-的引入">DTFT、DFT 的引入</h2>
+<h3 id="连续时间傅里叶变换ctft">连续时间傅里叶变换（CTFT）</h3>
+<p><strong>定义 .（CTFT 与反变换）</strong></p>
+<p>绝对可积信号 <span class="math inline">\(x_a(t)\)</span> 的 CTFT
+与反变换为 <span
+class="math display">\[X_a(j\Omega)=\int_{-\infty}^{\infty}x_a(t)e^{-j\Omega
+t}\,\mathrm{d}t,
+\qquad
+x_a(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}X_a(j\Omega)e^{j\Omega
+t}\,\mathrm{d}\Omega,\]</span> 其中 <span
+class="math inline">\(\Omega\)</span> 为模拟角频率，单位 <span
+class="math inline">\(\mathrm{rad/s}\)</span>。<span
+class="math inline">\(X_a(j\Omega)\)</span> 是连续变量 <span
+class="math inline">\(\Omega\)</span> 的复函数，幅度谱与相位谱分别为
+<span class="math inline">\(\lvert X_a(j\Omega)\rvert\)</span> 与 <span
+class="math inline">\(\arg X_a(j\Omega)\)</span>。</p>
+<p><strong>例 .（指数衰减信号的 CTFT、DTFT 与 8 点 DFT）</strong></p>
+<p><span class="math inline">\(x_a(t)=e^{-at}u(t)\)</span>，<span
+class="math inline">\(a&gt;0\)</span>，则 <span
+class="math display">\[X_a(j\Omega)=\int_0^{\infty}e^{-(a+j\Omega)t}\,\mathrm{d}t=\frac{1}{a+j\Omega},\]</span>
+<span class="math display">\[\lvert
+X_a(j\Omega)\rvert=\frac{1}{\sqrt{a^2+\Omega^2}},\qquad
+\arg X_a(j\Omega)=-\arctan\frac{\Omega}{a}.\]</span> 频谱在 <span
+class="math inline">\(\Omega\)</span> 轴上连续取值。</p>
+<h3 id="时域抽样与-dtft">时域抽样与 DTFT</h3>
+<p><strong>定义 .（时域抽样与 DTFT）</strong></p>
+<p>以抽样周期 <span class="math inline">\(T\)</span>（抽样频率 <span
+class="math inline">\(f_s=1/T\)</span>）对 <span
+class="math inline">\(x_a(t)\)</span> 抽样： <span
+class="math display">\[x[n]=x_a(nT),\]</span> 并令数字角频率 <span
+class="math inline">\(\omega=\Omega T\)</span>。序列的 DTFT 与反变换为
+<span
+class="math display">\[X(e^{j\omega})=\sum_{n=-\infty}^{\infty}x[n]e^{-j\omega
+n},
+\qquad
+x[n]=\frac{1}{2\pi}\int_{2\pi}X(e^{j\omega})e^{j\omega
+n}\,\mathrm{d}\omega .\]</span> 时域离散化使频域周期化： <span
+class="math display">\[X(e^{j\omega})=\frac{1}{T}\sum_{k=-\infty}^{\infty}X_a\!\left(j\frac{\omega-2\pi
+k}{T}\right),
+\qquad \omega=\Omega T.\]</span> 即 DTFT 是 CTFT 以 <span
+class="math inline">\(2\pi/T\)</span> 为周期的延拓与叠加。若 <span
+class="math inline">\(x_a(t)\)</span> 不是带限信号，或 <span
+class="math inline">\(f_s\)</span>
+不满足抽样定理，相邻副本重叠，形成混叠。</p>
+<p>例（续）：取 <span class="math inline">\(a=1\)</span>、<span
+class="math inline">\(T=0.5\ \mathrm{s}\)</span>（<span
+class="math inline">\(f_s=2\ \mathrm{Hz}\)</span>）， <span
+class="math display">\[x[n]=e^{-0.5n}u[n],\qquad
+r=e^{-0.5}=0.6065,\]</span> <span
+class="math display">\[X(e^{j\omega})=\sum_{n=0}^{\infty}r^ne^{-j\omega
+n}=\frac{1}{1-re^{-j\omega}} .\]</span></p>
+<h3 id="时域加窗频域采样与-dft">时域加窗、频域采样与 DFT</h3>
+<p><strong>定义 .（时域加窗、频域采样与 DFT）</strong></p>
+<p>计算机只能处理有限长数据、计算有限个频点。对 DTFT 做以下两步：</p>
+<ol>
+<li><p><strong>时域加窗</strong>：取长度 <span
+class="math inline">\(N\)</span> 的矩形窗 <span
+class="math display">\[w_N[n]=\begin{cases}1,&amp;0\le n\le
+N-1,\\0,&amp;\text{其他},\end{cases}
+\qquad x_N[n]=x[n]w_N[n].\]</span> 加窗后的 DTFT 为 <span
+class="math display">\[X_N(e^{j\omega})=\sum_{n=0}^{N-1}x[n]e^{-j\omega
+n}.\]</span> 频域上 <span
+class="math inline">\(X_N(e^{j\omega})\)</span> 是原 DTFT 与 Dirichlet
+核的卷积，主瓣宽度为 <span
+class="math inline">\(4\pi/N\)</span>，旁瓣造成频谱泄露。</p></li>
+<li><p><strong>频域采样</strong>：在 <span
+class="math inline">\([0,2\pi)\)</span> 内取 <span
+class="math inline">\(N\)</span> 个等间隔频点 <span
+class="math display">\[\omega_k=\frac{2\pi k}{N},\qquad
+k=0,1,\cdots,N-1,\]</span> 得到 <span
+class="math display">\[\boxed{X[k]=X_N(e^{j\omega_k})=\sum_{n=0}^{N-1}x[n]e^{-j\frac{2\pi}{N}kn},\qquad
+k=0,1,\cdots,N-1}\]</span> 即 DFT。其反变换为 <span
+class="math display">\[\boxed{x[n]=\frac{1}{N}\sum_{k=0}^{N-1}X[k]e^{j\frac{2\pi}{N}kn},\qquad
+n=0,1,\cdots,N-1}\]</span></p></li>
+</ol>
+<p>对加窗序列， <span
+class="math display">\[X[k]=X_N(e^{j\omega})\big|_{\omega=2\pi
+k/N}.\]</span> DFT 频点与模拟频率的对应为 <span
+class="math display">\[f_k=\frac{k}{N}f_s,\qquad \Delta
+f=\frac{f_s}{N}=\frac{1}{NT},\]</span> <span
+class="math inline">\(\Delta f\)</span> 称为频率分辨率。</p>
+<p>例（续）：<span class="math inline">\(a=1\)</span>、<span
+class="math inline">\(T=0.5\ \mathrm{s}\)</span>、<span
+class="math inline">\(N=8\)</span>，<span
+class="math inline">\(r^8=e^{-4}=0.0183\)</span>， <span
+class="math display">\[X[k]=\sum_{n=0}^{7}r^ne^{-j\frac{\pi}{4}kn}
+=\frac{1-r^8}{1-re^{-j\frac{\pi}{4}k}},\qquad k=0,1,\cdots,7.\]</span>
+各频点幅度如下表，其中 <span class="math inline">\(f_k=kf_s/N=0.25k\
+\mathrm{Hz}\)</span>。</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span
+class="math inline">\(k\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(f_k/\mathrm{Hz}\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1.25</td>
+<td style="text-align: center;">1.5</td>
+<td style="text-align: center;">1.75</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\lvert
+X[k]\rvert\)</span></td>
+<td style="text-align: center;">2.495</td>
+<td style="text-align: center;">1.374</td>
+<td style="text-align: center;">0.839</td>
+<td style="text-align: center;">0.658</td>
+<td style="text-align: center;">0.611</td>
+<td style="text-align: center;">0.658</td>
+<td style="text-align: center;">0.839</td>
+<td style="text-align: center;">1.374</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="math inline">\(\lvert X[k]\rvert=\lvert
+X[8-k]\rvert\)</span>，与实序列 DFT 的共轭对称性一致；<span
+class="math inline">\(X[0]=\sum\limits_{n=0}^{7}r^n=2.495\)</span>
+是直流分量的截断求和。<span class="math inline">\(X[k]\)</span> 以 <span
+class="math inline">\(N=8\)</span> 为周期。</p>
+<h3 id="圆周卷积">圆周卷积</h3>
+<p><strong>性质 .（圆周卷积及其与线性卷积的关系）</strong></p>
+<p>两个长度均为 <span class="math inline">\(L\)</span> 的序列的 <span
+class="math inline">\(L\)</span> 点圆周卷积定义为 <span
+class="math display">\[y[n]=\sum_{m=0}^{L-1}x_1[m]x_2[(n-m)_L],\]</span>
+其中 <span class="math inline">\((n-m)_L\)</span> 表示对 <span
+class="math inline">\(L\)</span> 取模。圆周卷积对应频域相乘： <span
+class="math display">\[Y[k]=X_1[k]X_2[k].\]</span> 若 <span
+class="math inline">\(x_1[n]\)</span> 和 <span
+class="math inline">\(x_2[n]\)</span> 均补值到 <span
+class="math inline">\(L\)</span> 点，计算 <span
+class="math inline">\(y[n]=x_1[n]x_2[n]\)</span>，可得 <span
+class="math display">\[Y[k]=\frac{1}{L}X_1[k]\circledast_L
+X_2[k].\]</span>
+<u>线性卷积和与圆周卷积和的关系</u>：两个有限长序列补零拓展后的线性卷积和以
+<span class="math inline">\(L\)</span>
+为周期进行延拓，所得周期序列的主值序列，即为此两序列的 <span
+class="math inline">\(L\)</span> 点圆周卷积和。</p>
+<p><strong>例 .（4 点圆周卷积的列表法）</strong></p>
+<blockquote>
+<p>计算 <span class="math inline">\(x(n)=\{3,2,0,2\}\)</span> 和 <span
+class="math inline">\(h(n)=\{4,-2,1,-1\}\)</span>
+的圆周卷积和，可以使用列表法：</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span
+class="math inline">\(x(n)\)</span></th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;"><span
+class="math inline">\(y(n)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(h((-n)_4)\)</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span
+class="math inline">\(-1\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span
+class="math inline">\(-2\)</span></td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(h((1-n)_4)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(-2\)</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span
+class="math inline">\(-1\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(h((2-n)_4)\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span
+class="math inline">\(-2\)</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span
+class="math inline">\(-1\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(-3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(h((3-n)_4)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(-1\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span
+class="math inline">\(-2\)</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">7</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>可得 <span class="math display">\[y(n)=\{6,4,-3,7\}.\]</span></p>
+</blockquote>
+<h3 id="四大变换的分工">四大变换的分工</h3>
+<p><strong>性质 .（四种变换的时频特征）</strong></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">特性</th>
+<th style="text-align: center;">CTFT</th>
+<th style="text-align: center;">CTFS</th>
+<th style="text-align: center;">DTFT</th>
+<th style="text-align: center;">DFT/FFT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">时域特点</td>
+<td style="text-align: center;">连续、非周期</td>
+<td style="text-align: center;">连续、周期</td>
+<td style="text-align: center;">离散、非周期</td>
+<td style="text-align: center;">离散、周期</td>
+</tr>
+<tr>
+<td style="text-align: center;">频域特点</td>
+<td style="text-align: center;">连续、非周期</td>
+<td style="text-align: center;">离散、非周期</td>
+<td style="text-align: center;">连续、周期</td>
+<td style="text-align: center;">离散、周期</td>
+</tr>
+<tr>
+<td style="text-align: center;">核心操作</td>
+<td style="text-align: center;">积分 <span
+class="math inline">\(\int\)</span></td>
+<td style="text-align: center;">求和 <span
+class="math inline">\(\sum\)</span></td>
+<td style="text-align: center;">求和 <span
+class="math inline">\(\sum\)</span></td>
+<td style="text-align: center;">求和 <span
+class="math inline">\(\sum\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">主要应用</td>
+<td style="text-align: center;">理论分析基础</td>
+<td style="text-align: center;">周期模拟信号</td>
+<td style="text-align: center;">离散信号理论</td>
+<td style="text-align: center;">数字处理核心</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="常用变换对">常用变换对</h3>
+<p><strong>性质 .（常用变换对）</strong></p>
+<p><strong>常用 DTFT 对</strong></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">序列</th>
+<th style="text-align: center;">DTFT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\delta[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\displaystyle\sum_{k=-\infty}^{\infty}2\pi\delta(\omega-2\pi
+k)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(a^{n}u[n],\
+\lvert a\rvert&lt;1\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\displaystyle\frac{1}{1-ae^{-j\omega}}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(na^{n}u[n],\
+\lvert a\rvert&lt;1\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\displaystyle\frac{ae^{-j\omega}}{(1-ae^{-j\omega})^2}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(u[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\displaystyle\frac{1}{1-e^{-j\omega}}+\sum_{k=-\infty}^{\infty}\pi\delta(\omega-2\pi
+k)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\cos(\omega_0n)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\displaystyle\pi\sum_{k=-\infty}^{\infty}\big[\delta(\omega-\omega_0-2\pi
+k)+\delta(\omega+\omega_0-2\pi k)\big]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\sin(\omega_0n)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\displaystyle\frac{\pi}{j}\sum_{k=-\infty}^{\infty}\big[\delta(\omega-\omega_0-2\pi
+k)-\delta(\omega+\omega_0-2\pi k)\big]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\dfrac{\sin(\omega_cn)}{\pi n}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\begin{cases}1, &amp;
+\lvert\omega\rvert\le\omega_c,\\0, &amp;
+\omega_c&lt;\lvert\omega\rvert\le\pi,\end{cases}\)</span>（按 <span
+class="math inline">\(2\pi\)</span> 延拓）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>常用 CTFT 对</strong></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">时间信号</th>
+<th style="text-align: center;">CTFT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\delta(t)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(2\pi\delta(\Omega)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(e^{j\Omega_0t}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(2\pi\delta(\Omega-\Omega_0)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\cos(\Omega_0t)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\pi[\delta(\Omega-\Omega_0)+\delta(\Omega+\Omega_0)]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\operatorname{rect}(t/T)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(T\operatorname{sinc}\left(\dfrac{\Omega
+T}{2\pi}\right)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\operatorname{sinc}(t/T)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(T\operatorname{rect}\left(\dfrac{\Omega
+T}{2\pi}\right)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>其中 <span
+class="math inline">\(\operatorname{sinc}(t)=\dfrac{\sin(\pi t)}{\pi
+t}\)</span>。</p>
+<h3 id="sinc-函数及其变换">Sinc 函数及其变换</h3>
+<p><span class="math inline">\(\operatorname{sinc}(t)\)</span>
+的基本性质：</p>
+<ul>
+<li><p>偶函数，关于 <span class="math inline">\(t=0\)</span> 对称，且
+<span class="math inline">\(\operatorname{sinc}(0)=1\)</span>；</p></li>
+<li><p>零点位于非零整数处，<span
+class="math inline">\(t=\pm1,\pm2,\cdots\)</span>；</p></li>
+<li><p>平方可积但<u>不是绝对可积</u>，即 <span
+class="math inline">\(\displaystyle\int\lvert\operatorname{sinc}t\rvert^2\,\mathrm{d}t&lt;\infty\)</span>
+而 <span
+class="math inline">\(\displaystyle\int\lvert\operatorname{sinc}t\rvert\,\mathrm{d}t=\infty\)</span>；</p></li>
+<li><p>无限可微，傅里叶变换为矩形（见上表），矩形存在跳变，因此用有限项逼近时跳变处出现过冲，即吉布斯现象。</p></li>
+</ul>
+<p>其离散对应是理想低通滤波器的单位冲激响应 <span
+class="math display">\[h_{\mathrm{LP}}[n]=\frac{\sin(\omega_c n)}{\pi
+n},
+\qquad
+H_{\mathrm{LP}}(e^{j\omega})=
+\begin{cases}
+1, &amp; \lvert\omega\rvert\le\omega_c,\\
+0, &amp; \omega_c&lt;\lvert\omega\rvert\le\pi.
+\end{cases}\]</span> <span
+class="math inline">\(h_{\mathrm{LP}}[n]\)</span>
+不是绝对可和序列，且为双边无限长、非因果，因此理想低通滤波器物理上不可实现，实际设计必须允许过渡带与通阻带起伏。</p>
+<h3 id="常用运算性质">常用运算性质</h3>
+<p><strong>性质 .（常用运算性质）</strong></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">性质</th>
+<th style="text-align: center;">CTFT</th>
+<th style="text-align: center;">DTFT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">线性</td>
+<td style="text-align: center;"><span
+class="math inline">\(ax_1(t)+bx_2(t)\leftrightarrow
+aX_1(j\Omega)+bX_2(j\Omega)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(ax_1[n]+bx_2[n]\leftrightarrow
+aX_1(e^{j\omega})+bX_2(e^{j\omega})\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">时移</td>
+<td style="text-align: center;"><span
+class="math inline">\(x(t-t_0)\leftrightarrow e^{-j\Omega
+t_0}X(j\Omega)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(x[n-n_0]\leftrightarrow e^{-j\omega
+n_0}X(e^{j\omega})\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">频移</td>
+<td style="text-align: center;"><span
+class="math inline">\(e^{j\Omega_0t}x(t)\leftrightarrow
+X\big(j(\Omega-\Omega_0)\big)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(e^{j\omega_0n}x[n]\leftrightarrow
+X(e^{j(\omega-\omega_0)})\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">尺度</td>
+<td style="text-align: center;"><span
+class="math inline">\(x(at)\leftrightarrow\dfrac{1}{\lvert
+a\rvert}X\left(j\dfrac{\Omega}{a}\right)\)</span></td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">时域卷积</td>
+<td style="text-align: center;"><span
+class="math inline">\(x(t)*y(t)\leftrightarrow
+X(j\Omega)Y(j\Omega)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(x[n]*y[n]\leftrightarrow
+X(e^{j\omega})Y(e^{j\omega})\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">时域相乘</td>
+<td style="text-align: center;"><span
+class="math inline">\(x(t)y(t)\leftrightarrow\dfrac{1}{2\pi}X(j\Omega)*Y(j\Omega)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(x[n]y[n]\leftrightarrow\dfrac{1}{2\pi}X(e^{j\omega})\circledast
+Y(e^{j\omega})\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">帕塞瓦尔</td>
+<td style="text-align: center;"><span
+class="math inline">\(\displaystyle\int\lvert
+x(t)\rvert^2\mathrm{d}t=\frac{1}{2\pi}\int\lvert
+X(j\Omega)\rvert^2\mathrm{d}\Omega\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\displaystyle\sum_n\lvert
+x[n]\rvert^2=\frac{1}{2\pi}\int_{2\pi}\lvert
+X(e^{j\omega})\rvert^2\mathrm{d}\omega\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="对称性">对称性</h3>
+<p><strong>性质 .（对称性）</strong></p>
+<p>DTFT 的基本对称关系： <span
+class="math display">\[x[-n]\longleftrightarrow X(e^{-j\omega}),\qquad
+x^*[n]\longleftrightarrow X^*(e^{-j\omega}),\qquad
+x^*[-n]\longleftrightarrow X^*(e^{j\omega}).\]</span> 若 <span
+class="math inline">\(x[n]\)</span> 为实序列： <span
+class="math display">\[X(e^{j\omega})=X^*(e^{-j\omega}).\]</span></p>
+<ul>
+<li><p>实偶序列的 DTFT 为纯实函数；</p></li>
+<li><p>实奇序列的 DTFT 为纯虚函数。</p></li>
+</ul>
+<p>DFT 的循环对称（<span class="math inline">\(x[n]\)</span>
+为实序列）： <span
+class="math display">\[X[k]=X^*[\langle-k\rangle_N],\]</span> 即 <span
+class="math inline">\(X[k]\)</span>
+的实部循环偶对称，虚部循环奇对称。</p>
+<p>CTFT 的共轭对称（<span class="math inline">\(x(t)\)</span>
+为实信号）： <span
+class="math display">\[X(-j\Omega)=X^*(j\Omega).\]</span></p>
+<h3 id="四种变换的关系图">四种变换的关系图</h3>
+<p><strong>性质 .（四种变换的关系）</strong></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_97f25030a0786282347afaa1c780f077.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_d26150c4ae625b67abfbb08b9703bac9.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_8ea4d5f2c48a58aeeb4ab472404903b7.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_7a898c92daca1fc6ccdaa7bc1b161f1e.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<h2 id="dft">DFT</h2>
+<p><strong>定义 .（DFT 的矩阵表示与定义）</strong></p>
+<p>由时域基转换到频域基， <span
+class="math display">\[[\mathbf{w}^{(k)}]_n=e^{j\frac{2\pi}{N}kn}.\]</span>
+可以证明是正交的，但是没有归一化。DFT 矩阵为 <span
+class="math display">\[\mathbf{W}_N=[\mathbf{w}^{(0)},\cdots,\mathbf{w}^{(N-1)}]^H.\]</span>
+DFT 公式： <span
+class="math display">\[[\mathbf{X}]_k=\langle\mathbf{w}^{(k)},\mathbf{x}\rangle\
+\Rightarrow\ \mathbf{X}=\mathbf{W}_N\mathbf{x}.\]</span> IDFT 公式：
+<span
+class="math display">\[\mathbf{x}=\frac{1}{N}\mathbf{W}_N^H\mathbf{X}.\]</span></p>
+<p><strong>DFT 公式和 IDFT 公式</strong> <span
+class="math display">\[\boxed{X[k]=\sum_{n=0}^{N-1}x[n]e^{-j\frac{2\pi}{N}kn},\quad
+k=0,1,\cdots,N-1}\]</span> <span
+class="math display">\[\boxed{x[n]=\frac{1}{N}\sum_{k=0}^{N-1}X[k]e^{j\frac{2\pi}{N}kn},\quad
+n=0,1,\cdots,N-1}\]</span></p>
+<p><strong>例 .（余弦序列的 DFT）</strong></p>
+<p>当相位为零， <span
+class="math display">\[x[n]=3\cos\left(\frac{2\pi\cdot4n}{64}\right),\qquad
+x[n]\in\mathbb{C}^{64},\]</span> <span
+class="math display">\[\omega=\frac{2\pi k}{N},\]</span> <span
+class="math display">\[x[n]=\frac{3}{2}\big(w_4[n]+w_{60}[n]\big),\]</span>
+<span class="math display">\[X[k]=\langle
+w_k[n],x[n]\rangle=96\big(\delta[k-4]+\delta[k-60]\big).\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_8102b651593a97c3fbfab2b12bd82ed6.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<p>注意，<span class="math inline">\(w_k[n]\)</span> 未进行归一化。</p>
+<p>当相位不为零， <span
+class="math display">\[x[n]=3\cos\left(\frac{2\pi\cdot4n}{64}+\frac{\pi}{3}\right),\qquad
+x[n]\in\mathbb{C}^{64},\]</span> <span
+class="math display">\[x[n]=\frac{3}{2}\big(e^{j\pi/3}w_4[n]+e^{-j\pi/3}w_{60}[n]\big),\]</span>
+<span
+class="math display">\[X[k]=96e^{j\pi/3}\delta[k-4]+96e^{-j\pi/3}\delta[k-60].\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_683d95959c3538fcca9c5929ba25c102.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<p>幅值不变，相角发生了变化。</p>
+<p><strong>例 .（矩形窗序列的 DFT）</strong></p>
+<p>矩形窗信号，<span class="math inline">\(M\)</span> 宽 <span
+class="math inline">\(N\)</span> 长的矩形信号。 <span
+class="math display">\[X[k]=\frac{\sin\left(\frac{\pi}{N}Mk\right)}{\sin\left(\frac{\pi}{N}k\right)}e^{-j\frac{\pi}{N}(M-1)k}.\]</span>
+根据定义，<span class="math inline">\(X[0]=M\)</span>；并且如果 <span
+class="math inline">\(Mk/N\)</span> 是整数，则 <span
+class="math inline">\(X[k]=0\)</span>。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_6b16a1a43db8d1a9afb072d9fa6c86ff.png"
+style="width:48.0%" alt="image" /></p>
+</div>
+<h2 id="周期序列的-dft">周期序列的 DFT</h2>
+<p><strong>定义 .（周期序列的 DFT）</strong></p>
+<p><span
+class="math display">\[\tilde{X}(k)=\operatorname{DFT}\{\tilde{x}(n)\}=\sum_{n=0}^{N-1}\tilde{x}(n)e^{-j\frac{2\pi}{N}nk}=\sum_{n=0}^{N-1}\tilde{x}(n)W_N^{nk},\]</span>
+<span
+class="math display">\[\tilde{x}(n)=\operatorname{IDFT}\{\tilde{X}(k)\}=\frac{1}{N}\sum_{k=0}^{N-1}\tilde{X}(k)e^{j\frac{2\pi}{N}nk}=\frac{1}{N}\sum_{k=0}^{N-1}\tilde{X}(k)W_N^{-nk}.\]</span></p>
+<p><strong>圆周位移</strong> <span
+class="math display">\[\tilde{x}[n-M]R_N[n]=x[\operatorname{mod}(n-M,N)].\]</span></p>
+<h2 id="dft-性质">DFT 性质</h2>
+<p><strong>性质 .（DFT 的性质）</strong></p>
+<ul>
+<li><p><strong>周期序列的移位</strong>： <span
+class="math display">\[\operatorname{DFT}\{x[(n+m)_N]\}=W_N^{-mk}X(k)=e^{j\frac{2\pi}{N}mk}X(k),\]</span>
+幅度不变，相角位移。 <span
+class="math display">\[\operatorname{IDFT}\{X[(k+m)_N]\}=e^{-j\frac{2\pi}{N}mn}x[n].\]</span></p></li>
+<li><p><strong>圆周翻转特性</strong>： <span
+class="math display">\[\operatorname{DFT}\{x[(-n)_N]\}=X[(-k)_N],\qquad
+\operatorname{DFT}\{x^*[(-n)_N]\}=X^*[(k)_N].\]</span></p></li>
+<li><p><strong>圆周共轭对称/反对称序列</strong>的分解：</p>
+<ul>
+<li><p>圆周共轭对称序列：<span
+class="math inline">\(x_{ep}[n]=x_{ep}^*[(-n)_N]\)</span>（全为实数且对称的序列是圆周共轭对称序列）；</p></li>
+<li><p>圆周共轭反对称序列：<span
+class="math inline">\(x_{op}[n]=-x_{op}^*[(-n)_N]\)</span>。</p></li>
+</ul>
+<p><span class="math display">\[x[n]=x_{ep}[n]+x_{op}[n],\]</span> <span
+class="math display">\[\begin{cases}
+x_{ep}[n]=\dfrac{1}{2}\big(x[n]+x^*[(-n)_N]\big),\\[2mm]
+x_{op}[n]=\dfrac{1}{2}\big(x[n]-x^*[(-n)_N]\big).
+\end{cases}\]</span>
+对于时域和频域，一方分解为实部加虚部，另一方分解为对称加反对称，互相对应。</p>
+<p><u>记忆共轭对称分量和共轭反对称分量的形式</u>。</p>
+<p>特别地，如果时域只有实部，则对应频域只有对称部分，满足 <span
+class="math display">\[X[k]=X^*[(-k)_N]\ \Rightarrow\
+\begin{cases}
+\lvert X(k)\rvert=\lvert X(N-k)\rvert,\\
+\arg X(k)=-\arg X(N-k).
+\end{cases}\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_1d0617b7665c5b2f6d6544f98c978a65.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<p>利用圆周共轭对称性可以<u>减少实序列 DFT 的计算量</u>。</p>
+<p>例如<strong>用一次复数序列的 DFT 求两个实数序列的
+DFT</strong>，构造复数序列 <span
+class="math display">\[x[n]=x_1[n]+jx_2[n],\]</span> 其中 <span
+class="math inline">\(x_{1,2}[n]\)</span>
+为实数序列，则共轭对称分量和共轭反对称分量分别为 <span
+class="math display">\[X_{ep}[k]=\operatorname{DFT}\{x_1[n]\},\qquad
+X_{op}[k]=\operatorname{DFT}\{jx_2[n]\}\ \Rightarrow\
+\operatorname{DFT}\{x_2[n]\}=\frac{1}{j}X_{op}[k].\]</span></p>
+<p><strong>利用 <span class="math inline">\(N\)</span> 点复序列的 DFT
+计算 <span class="math inline">\(2N\)</span> 点实序列 <span
+class="math inline">\(x[n]\)</span> 的 DFT</strong>：构造 <span
+class="math display">\[x[n]=\begin{cases}
+x_1[k], &amp; n=2k,\\
+x_2[k], &amp; n=2k+1.
+\end{cases}\]</span> 令 <span
+class="math inline">\(y[n]=x_1[n]+jx_2[n]\)</span>，利用 <span
+class="math display">\[\begin{cases}
+\operatorname{DFT}\{x_1[n]\}=Y_{ep}[k]=\big(Y[k]+Y^*[(-k)_N]\big)/2,\\[2mm]
+\operatorname{DFT}\{x_2[n]\}=-jY_{op}[k]=-j\big(Y[k]-Y^*[(-k)_N]\big)/2,
+\end{cases}\]</span> 计算得到 <span
+class="math inline">\(X_1[k]\)</span> 和 <span
+class="math inline">\(X_2[k]\)</span>。根据 DFT 定义， <span
+class="math display">\[\begin{aligned}
+X[k]&amp;=\sum_{n\ \mathrm{even}}x_1[n]W_{2N}^{nk}+\sum_{n\
+\mathrm{odd}}x_2[n]W_{2N}^{nk}\\
+&amp;=\sum_{n\ \mathrm{even}}x_1[n]W_N^{\frac{n}{2}k}+W_{2N}^{k}\sum_{n\
+\mathrm{odd}}x_2[n]W_N^{\frac{n-1}{2}k}\\
+&amp;=X_1[k]+W_{2N}^{k}X_2[k],\qquad k=0,1,\cdots,N-1,
+\end{aligned}\]</span> <span
+class="math display">\[X[k+N]=X_1[k]+W_{2N}^{k+N}X_2[k]=X_1[k]-W_{2N}^{k}X_2[k],\qquad
+k=0,1,\cdots,N-1.\]</span></p></li>
+<li><p><strong>对偶定理</strong>： <span
+class="math display">\[\operatorname{DFT}\{X[n]\}=N\,x[(-k)_N].\]</span></p></li>
+<li><p><strong>调制定理</strong>： <span
+class="math display">\[\operatorname{DFT}\left\{x[n]\cos\frac{2\pi
+k_0n}{N}\right\}
+=\frac{1}{2}\Big(X[(k-k_0)_N]+X[(k+k_0)_N]\Big).\]</span></p></li>
+<li><p><strong>Parseval 定理</strong>： <span
+class="math display">\[\sum_{n=0}^{N-1}\lvert
+x(n)\rvert^2=\frac{1}{N}\sum_{k=0}^{N-1}\lvert X(k)\rvert^2.\]</span> 若
+<span class="math inline">\(x(n)\)</span> 为实序列，则 <span
+class="math display">\[\sum_{n=0}^{N-1}x^2(n)=\frac{1}{N}\sum_{k=0}^{N-1}\lvert
+X(k)\rvert^2.\]</span> 要点：计算模长。对 DTFT 有 <span
+class="math display">\[\sum_{n=0}^{N-1}\lvert
+x(n)\rvert^2=\frac{1}{2\pi}\int_{-\pi}^{\pi}\lvert
+X(e^{j\omega})\rvert^2\,\mathrm{d}\omega.\]</span></p></li>
+</ul>
+<p><strong>几何对称序列</strong>：长度为 <span
+class="math inline">\(N\)</span> 的序列若满足 <span
+class="math inline">\(x[n]=x[N-1-n]\)</span> 称为对称序列，若满足 <span
+class="math inline">\(x[n]=-x[N-1-n]\)</span> 称为反对称序列。<span
+class="math inline">\(N\)</span> 为奇数时对称中心为整数点 <span
+class="math inline">\(n=(N-1)/2\)</span>，<span
+class="math inline">\(N\)</span> 为偶数时对称中心为半样本点 <span
+class="math inline">\(n=(N-1)/2\)</span>。这一分类与线性相位 FIR
+滤波器的四种类型直接对应。</p>
+<p><strong>例 .（8 点 DFT 与圆周移位）</strong></p>
+<blockquote>
+<p>已知有限长序列 <span
+class="math display">\[x(n)=\delta(n-2)+4\delta(n-4).\]</span></p>
+<ol>
+<li><p>求其 8 点 DFT： <span
+class="math display">\[X(k)=\sum_{n=0}^{N-1}x(n)W_N^{nk}=W_N^{2k}+4W_N^{4k}=(-j)^{k}+4(-1)^{k}.\]</span></p></li>
+<li><p>若 <span class="math inline">\(h(n)\)</span> 的 8 点 DFT 为 <span
+class="math inline">\(H(k)=W_8^{-3k}X(k)\)</span>，求 <span
+class="math inline">\(h(n)\)</span>： <span
+class="math display">\[H(k)=\sum_{n=0}^{N-1}x(n)W_N^{(n-3)k}=\sum_{n=\langle
+N\rangle}x((n+3)_N)W_N^{nk},\]</span> <span
+class="math display">\[h(n)=\delta(n-7)+4\delta(n-1).\]</span></p></li>
+<li><p>若序列 <span class="math inline">\(y(n)\)</span> 的 8 点 DFT 为
+<span class="math inline">\(Y(k)=X(k)H(k)\)</span>，求 <span
+class="math inline">\(y(n)\)</span>： <span
+class="math display">\[y(n)=\delta(n-1)+8\delta(n-3)+16\delta(n-5).\]</span></p></li>
+</ol>
+</blockquote>
+<h2 id="频域采样定理">频域采样定理</h2>
+<p><strong>定理 .（频域采样定理）</strong></p>
+<p>给定 <span class="math inline">\(x[n]\in
+l_2(\mathbb{Z})\)</span>（有限支持或无限序列），计算其 DTFT <span
+class="math inline">\(X(e^{j\omega})\in L_2(\mathbb{R})\)</span>： <span
+class="math display">\[X(e^{j\omega})=\sum_{n=-\infty}^{\infty}x[n]e^{-j\omega
+n}.\]</span> 进行频域采样，采样 <span class="math inline">\(N\)</span>
+点： <span
+class="math display">\[\tilde{X}[k]=X(e^{j\omega})\big|_{\omega=2\pi
+k/N}=\sum_{n=-\infty}^{\infty}x[n]W_N^{kn}.\]</span> 进行 IDFT 还原：
+<span
+class="math display">\[\tilde{x}[n]=\frac{1}{N}\sum_{k=0}^{N-1}\tilde{X}[k]W_N^{-kn}.\]</span>
+展开可得 <span class="math display">\[\begin{aligned}
+\tilde{x}[n]&amp;=\frac{1}{N}\sum_{k=0}^{N-1}\tilde{X}[k]e^{jk\frac{2\pi}{N}n}\\
+&amp;=\frac{1}{N}\sum_{k=0}^{N-1}\left(\sum_{m=-\infty}^{\infty}x[m]W_N^{km}\right)W_N^{-kn}\\
+&amp;=\sum_{m=-\infty}^{\infty}x[m]\left(\frac{1}{N}\sum_{k=0}^{N-1}W_N^{k(m-n)}\right).
+\end{aligned}\]</span> 因为只有 <span class="math inline">\(m-n\)</span>
+是 <span class="math inline">\(N\)</span>
+的倍数时后面一项等于一，否则等于零， <span
+class="math display">\[\tilde{x}[n]=\sum_{r=-\infty}^{\infty}x[n+rN].\]</span></p>
+<p>研究 <span class="math inline">\(\tilde{x}[n]\)</span> 与 <span
+class="math inline">\(x[n]\)</span> 的关系：<span
+class="math inline">\(\tilde{x}[n]\)</span> 是 <span
+class="math inline">\(x[n]\)</span> 的周期延拓，延拓周期是 <span
+class="math inline">\(N\)</span>。</p>
+<p><u>周期延拓造成的混叠</u>：</p>
+<ol>
+<li><p>当 <span class="math inline">\(x[n]\)</span>
+是无限长序列，延拓过程中一定出现混叠，<span
+class="math inline">\(\tilde{x}[n]\ne x[n]\)</span>。频域抽样次数 <span
+class="math inline">\(N\)</span> 越大，失真越小。</p></li>
+<li><p>当 <span class="math inline">\(x[n]\)</span>
+是有限支持序列，<u>有限支持区域长度</u>为 <span
+class="math inline">\(M\)</span>：</p>
+<ul>
+<li><p><span class="math inline">\(N\ge
+M\)</span>，周期延拓无混叠，可以由 <span
+class="math inline">\(\tilde{x}[n]\)</span> 恢复 <span
+class="math inline">\(x[n]\)</span>；</p></li>
+<li><p><span
+class="math inline">\(N&lt;M\)</span>，周期延拓有混叠，不可以由 <span
+class="math inline">\(\tilde{x}[n]\)</span> 恢复 <span
+class="math inline">\(x[n]\)</span>。</p></li>
+</ul></li>
+</ol>
+<p><strong>频域采样定理</strong>：频域采样点数为 <span
+class="math inline">\(N\)</span>，有限支持区域长度为 <span
+class="math inline">\(M\)</span>（有值区间 <span
+class="math inline">\(0\sim M-1\)</span>），只有当 <span
+class="math inline">\(N\ge M\)</span> 时，由 <span
+class="math inline">\(\tilde{X}[k]\)</span> 的 IDFT 得到的时域序列 <span
+class="math inline">\(\tilde{x}[n]\)</span> 满足 <span
+class="math display">\[\tilde{x}[n]R_N[n]=x[n]R_N[n],\]</span>
+即可由频域采样 <span class="math inline">\(\tilde{X}[k]\)</span>
+不失真地恢复原信号 <span
+class="math inline">\(x[n]\)</span>，否则产生时域混叠。</p>
+<p>由此可得：频域抽样产生时域的周期延拓，时域抽样产生频域的周期延拓。</p>
+<p><strong>频域插值重构</strong>：使用采样点 <span
+class="math inline">\(X(k)\big|_{z=e^{j2\pi k/N}}\)</span> 重构 <span
+class="math inline">\(X(z)\)</span>。 <span
+class="math display">\[\begin{aligned}
+X(z)&amp;=\sum_{n=0}^{N-1}x(n)z^{-n}\\
+&amp;=\sum_{n=0}^{N-1}\left[\frac{1}{N}\sum_{k=0}^{N-1}X(k)W_N^{-nk}\right]z^{-n}\\
+&amp;=\frac{1}{N}\sum_{k=0}^{N-1}X(k)\left[\sum_{n=0}^{N-1}W_N^{-nk}z^{-n}\right]\\
+&amp;=\frac{1}{N}\sum_{k=0}^{N-1}X(k)\frac{1-W_N^{-Nk}z^{-N}}{1-W_N^{-k}z^{-1}}\\
+&amp;=\frac{1-z^{-N}}{N}\sum_{k=0}^{N-1}\frac{X(k)}{1-W_N^{-k}z^{-1}}\\
+&amp;=\sum_{k=0}^{N-1}X(k)\Phi_k(z).
+\end{aligned}\]</span> 插值函数： <span
+class="math display">\[\Phi_k(z)=\frac{z^{N}-1}{Nz^{N-1}(z-W_N^{-k})},
+\qquad
+\Phi(z)\big|_{z=W_N^{-r}}=\delta(r-k).\]</span> 插值函数零点：<span
+class="math inline">\(z=W_N^{-r},\
+r=0,1,2,\cdots,k-1,k+1,\cdots,N-1\)</span>。</p>
+<p>代入 <span class="math inline">\(z=e^{j\omega}\)</span> 可得 <span
+class="math display">\[\Phi(\omega)=\frac{1}{N}\frac{\sin(\omega
+N/2)}{\sin(\omega/2)}e^{-j(N-1)\omega/2}.\]</span> 重写 <span
+class="math inline">\(X(z)\)</span> 表达式为 <span
+class="math display">\[X(e^{j\omega})=\sum_{k=0}^{N-1}X(k)\Phi(\omega-2\pi
+k/N).\]</span></p>
+<h2 id="非周期连续时间信号谱分析">非周期连续时间信号谱分析</h2>
+<p><strong>定理 .（谱分析的采样、截断与周期延拓）</strong></p>
+<h3 id="时域采样">时域采样</h3>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_2af1314cf183ce2e4463b75e075f97f8.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<p>由时域采样定理，要求 <span
+class="math inline">\(f_s\ge2f_h\)</span>，其中 <span
+class="math inline">\(f_h\)</span>
+是带限信号的最高频率。可以适当增加采样频率以减小混叠失真，取 <span
+class="math inline">\(f_s=(3\sim6)f_h\)</span>。如果不是带限信号，需要加入防混叠滤波器。</p>
+<p>当抽样频率不符合要求时，会产生<strong>频谱的混叠失真</strong>。</p>
+<h3 id="时域截断">时域截断</h3>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_c3de30430d3d583cccac34d106696f39.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<p>可以看成原信号乘以窗函数： <span
+class="math display">\[d[n]=\begin{cases}1, &amp; 0\le n\le N-1,\\0,
+&amp; \mathrm{else}.\end{cases}\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_4f3e8bf548b86327f950c9df5a6cd795.png"
+style="width:50.0%" alt="image" /></p>
+</div>
+<p>原始信号频谱由频率为 <span class="math inline">\(100\
+\mathrm{Hz}\)</span> 和 <span class="math inline">\(120\
+\mathrm{Hz}\)</span>
+的谱线构成，加窗后卷积形成新的频谱。因为窗函数存在主瓣和旁瓣，且主瓣存在一定宽度，所以频谱被展宽，<strong>造成频谱泄露</strong>。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_7cef631f432ae5eca71642a90f07eb5f.png"
+style="width:82.0%" alt="image" /></p>
+</div>
+<ul>
+<li><p>选择不同种类的窗函数，可以增大主旁瓣幅度比，从而减少<strong>谱间干扰</strong>。例如海明窗的旁瓣比主瓣低
+<span class="math inline">\(32\ \mathrm{dB}\)</span>，但主瓣宽度变成
+<span
+class="math inline">\(8\pi/N\)</span>、增加一倍，又会增加频谱泄露程度。</p></li>
+<li><p>增加窗长 <span
+class="math inline">\(N\)</span>，可以减小主瓣宽度，从而减少<strong>频谱泄露</strong>程度。</p></li>
+</ul>
+<p>当窗长 <span class="math inline">\(N\)</span> 不是 <span
+class="math inline">\(x[n]\)</span>
+周期长度的整数倍时，会产生频谱泄露；反之不存在。</p>
+<h3 id="周期延拓">周期延拓</h3>
+<p>时域上的周期延拓，对应频域上的采样。根据频域采样定理，需要采样点数
+<span class="math inline">\(M\ge N\)</span>，取 <span
+class="math inline">\(M=N\)</span>。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_9a55b05602559bf411b2400337365a0d.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_491d6d2a7a5b1909da994f55f10aef2c.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<p>设 <span class="math inline">\(N\)</span> 为序列长度，<span
+class="math inline">\(T\)</span> 为采样周期，则采样总时间 <span
+class="math inline">\(NT=T_0\)</span>，频率分辨率为 <span
+class="math display">\[\boxed{F_0=\frac{1}{T_0}=\frac{1}{NT}=\frac{f_s}{N}}.\]</span>
+频率分辨率越小，分辨接近频率信号的能力越强。</p>
+<p>提高分辨率的方法：</p>
+<ul>
+<li><p>增加有效数据长度 <span class="math inline">\(T_0\)</span>。若
+<span class="math inline">\(f_s\)</span> 不变，则抽样点数增加；</p></li>
+<li><p>补零（增加频域抽样点数 <span
+class="math inline">\(M\)</span>）不能增加 <span
+class="math inline">\(N\)</span> 值，不能提高分辨率。</p></li>
+</ul>
+<p>DFT 频谱间隔为 <span
+class="math inline">\(f_s/N\)</span>，得到的是连续频谱的等间隔 <span
+class="math inline">\(N\)</span>
+点抽样值，相邻两点之间的频谱值未知，这种现象称为<strong>栅栏效应</strong>。</p>
+<p><strong>减小栅栏效应</strong>：</p>
+<ul>
+<li><p>在数据长度 <span class="math inline">\(T_0\)</span>
+不变的情况下，增加 <span class="math inline">\(f_s\)</span>，抽样点数
+<span class="math inline">\(N\)</span> 增多；</p></li>
+<li><p>若 <span class="math inline">\(T_0\)</span>
+不变、时域有效抽样点数也不变，可在有效 <span
+class="math inline">\(N\)</span> 点数据后补零，相当于抽样点数为 <span
+class="math inline">\(M&gt;N\)</span>；</p></li>
+<li><p>在 <span class="math inline">\(f_s\)</span> 不变的情况下增加
+<span class="math inline">\(T_0\)</span>，相当于增加 <span
+class="math inline">\(N\)</span>。</p></li>
+</ul>
+<h3 id="计算-dft">计算 DFT</h3>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_76e9ee12e1a0727ff4f58f51e1a3162f.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<h2 id="fft">FFT</h2>
+<p><strong>定理 .（基 2 FFT）</strong></p>
+<h3 id="dit时间抽取算法">DIT（时间抽取）算法</h3>
+<ol>
+<li><p>奇偶分组： <span
+class="math display">\[x_1=\{x[0],x[2],x[4],\cdots,x[N-2]\},\qquad
+x_2=\{x[1],x[3],x[5],\cdots,x[N-1]\}.\]</span> 分别计算 DFT <span
+class="math inline">\(X_1[k],X_2[k]\)</span>。</p></li>
+<li><p>序列 <span class="math inline">\(x\)</span> 的 DFT 可以表示为
+<span class="math display">\[\begin{aligned}
+X[k]&amp;=\sum_{n=0}^{N-1}x[n]W_N^{nk}\\
+&amp;=\sum_{n=0}^{N/2-1}x[2n]W_N^{2nk}+\sum_{n=0}^{N/2-1}x[2n+1]W_N^{(2n+1)k}\\
+&amp;=X_1[k]+W_N^{k}X_2[k].
+\end{aligned}\]</span> 前一半和后一半的输出： <span
+class="math display">\[\begin{cases}
+X[k]=X_1[k]+W_N^{k}X_2[k],\\
+X[N/2+k]=X_1[k]-W_N^{k}X_2[k].
+\end{cases}\]</span></p></li>
+<li><p>基本蝶形运算：</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_dbcfcb118ff7768d644a24666521d019.png"
+style="width:72.0%" alt="image" /></p>
+</div></li>
+<li><p>绘制信号流图 <span class="math inline">\(N=8\)</span>。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_c87770d268e6350db0064c3af3d19ff0.png"
+style="width:80.0%" alt="image" /></p>
+</div>
+<p>因为是时间抽取，<span class="math inline">\(x(0\sim7)\)</span>
+按二进制倒序排列，然后依次每层运用基本蝶形运算；每层对应的 <span
+class="math inline">\(N\)</span> 不同，需要将 <span
+class="math inline">\(k\)</span> 乘以相应倍数。</p></li>
+</ol>
+<h3 id="dif频率抽取算法">DIF（频率抽取）算法</h3>
+<ol>
+<li><p>对 DFT 表达式进行变换： <span
+class="math display">\[\begin{aligned}
+X[k]&amp;=\sum_{n=0}^{N-1}x(n)W_N^{nk}\\
+&amp;=\sum_{n=0}^{N/2-1}\left[x(n)+W_N^{(n+N/2)k}x(n+N/2)\right]\\
+&amp;=\sum_{n=0}^{N/2-1}\left(x(n)+(-1)^{k}x(n+N/2)\right)W_N^{nk}.
+\end{aligned}\]</span></p></li>
+<li><p>因为 <span class="math inline">\(X[k]\)</span> 的表达式与 <span
+class="math inline">\(k\)</span> 的奇偶性相关，按奇偶分组。当 <span
+class="math inline">\(k=2r\)</span>， <span
+class="math display">\[X_1[r]=X[2r]=\operatorname{DFT}\{x(n)+x(n+N/2)\};\]</span>
+当 <span class="math inline">\(k=2r+1\)</span>， <span
+class="math display">\[X_2[r]=X[2r+1]=\operatorname{DFT}\{(x(n)-x(n+N/2))W_N^{n}\}.\]</span></p></li>
+<li><p>基本蝶形运算：</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_fe927f5f0117c10d0fb9e73dca2c69ba.png"
+style="width:78.0%" alt="image" /></p>
+</div></li>
+<li><p>绘制信号流图 <span class="math inline">\(N=8\)</span>。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_a8e5b770818ef0186298b5fa73ddff09.png"
+style="width:78.0%" alt="image" /></p>
+</div></li>
+</ol>
+<h3 id="旋转因子的性质">旋转因子的性质</h3>
+<p><span class="math display">\[W_N^{k+N/2}=-W_N^{k},\qquad
+W_N^{k+N}=W_N^{k},\qquad W_N^{-k}=(W_N^{k})^*,\]</span> <span
+class="math display">\[W_N^{N-k}=W_N^{-k},\qquad
+W_N^{2k}=W_{N/2}^{k}.\]</span>
+这些性质使得蝶形运算中的乘法可以大量复用。</p>
+<h3 id="运算次数统计">运算次数统计</h3>
+<ul>
+<li><p>运算图层数：<span
+class="math inline">\(\log_2N\)</span>。</p></li>
+<li><p>每层 <span class="math inline">\(N/2\)</span>
+个蝶形运算，蝶形运算总数为 <span
+class="math inline">\(\dfrac{N}{2}\log_2N\)</span>。</p></li>
+<li><p>每个蝶形运算对应两个复数加法（减法），总数为 <span
+class="math inline">\(N\log_2N\)</span>。</p></li>
+<li><p>每个蝶形运算对应一个复数乘法，总数为 <span
+class="math inline">\(\dfrac{N}{2}\log_2N\)</span>；若不计乘以 <span
+class="math inline">\(\pm1,\pm j\)</span>，需要相应减去。</p></li>
+<li><p>总的计算复杂度为 <span
+class="math inline">\(N\log_2N\)</span>。</p></li>
+</ul>
+<p>以实数运算计：一次复数乘法等于 <span class="math inline">\(4\)</span>
+次实数乘法加 <span class="math inline">\(2\)</span> 次实数加法。直接计算
+<span class="math inline">\(N\)</span> 点 DFT 需要 <span
+class="math inline">\(4N^2\)</span> 次实数乘法和 <span
+class="math inline">\((4N^2-2N)\)</span> 次实数加法；FFT 将复杂度降为
+<span class="math inline">\(\mathcal{O}(N\log_2N)\)</span>。</p>
+<h3 id="矩阵分解视角">矩阵分解视角</h3>
+<p><strong>DIT 算法</strong></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_e15ca01bc4354d386630d7fe73b69360.png"
+style="width:80.0%" alt="image" /></p>
+</div>
+<p><span class="math display">\[W_8=\begin{pmatrix}
+I_4 &amp; I_4\\
+I_4 &amp; -I_4
+\end{pmatrix}
+\begin{pmatrix}
+I_4 &amp; 0_4\\
+0_4 &amp; \Lambda_4
+\end{pmatrix}
+\begin{pmatrix}
+W_4 &amp; 0_4\\
+0_4 &amp; W_4
+\end{pmatrix}D_8.\]</span> 从蝶形图的角度也可以得到：</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_ea0027aa09c0db745cb610e30212cba6.png"
+style="width:80.0%" alt="image" /></p>
+</div>
+<p><strong>DIF 算法</strong></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_cceef8b3541a225524433dfb0b4818a2.png"
+style="width:80.0%" alt="image" /></p>
+</div>
+<p><span class="math display">\[W_8=D_8^{\top}
+\begin{pmatrix}
+W_4 &amp; 0_4\\
+0_4 &amp; W_4
+\end{pmatrix}
+\begin{pmatrix}
+I_4 &amp; 0_4\\
+0_4 &amp; \Lambda_4
+\end{pmatrix}
+\begin{pmatrix}
+I_4 &amp; I_4\\
+I_4 &amp; -I_4
+\end{pmatrix}.\]</span> 对称阵转置后也相等，证明 DIT 和 DIF 等价。</p>
+<h3 id="快速卷积">快速卷积</h3>
+<p>用 FFT 计算线性卷积：设 <span class="math inline">\(x[n]\)</span> 长
+<span class="math inline">\(N\)</span>、<span
+class="math inline">\(h[n]\)</span> 长 <span
+class="math inline">\(M\)</span>，线性卷积长度 <span
+class="math inline">\(L_y=N+M-1\)</span>。取 <span
+class="math inline">\(L\ge L_y\)</span> 且 <span
+class="math inline">\(L=2^m\)</span>，将两序列补零到 <span
+class="math inline">\(L\)</span> 点： <span
+class="math display">\[y[n]=\operatorname{IFFT}\Big\{\operatorname{FFT}\{x[n]\}\cdot\operatorname{FFT}\{h[n]\}\Big\}.\]</span>
+计算量为 <span
+class="math inline">\(\mathcal{O}(L\log_2L)\)</span>，而直接时域卷积为
+<span
+class="math inline">\(\mathcal{O}(NM)\)</span>。代价是需要缓存一整个数据块，带来块延迟。</p>
+<h2 id="综合题目">综合题目</h2>
+<p><strong>例 .（DFT 综合题）</strong></p>
+<p>以下关于频域取样错误的是</p>
+<ul>
+<li><p>如果频域取样点数大于序列长度，则可以通过频域取样重构时域信号；</p></li>
+<li><p>如果频域取样点数小于序列长度，则无法通过频域取样重构时域信号；</p></li>
+<li><p>当频域取样点数小于序列长度时，也可以通过 DFT
+计算频域取样；</p></li>
+<li><p>序列的频域取样如果是实序列，则傅里叶变换一定是实函数。</p></li>
+</ul>
+<p>序列 <span class="math inline">\(x[n]=R_5[n]\)</span>，傅里叶变换和 5
+点 DFT 分别为 <span class="math inline">\(X(e^{j\omega})\)</span> 和
+<span class="math inline">\(X[k]\)</span>，则错误的是（）</p>
+<ul>
+<li><p><span
+class="math inline">\(X(e^{j\omega})=e^{-j2.5\omega}A(e^{j\omega})\)</span>，其中
+<span class="math inline">\(A(e^{j\omega})\)</span> 是实函数；</p></li>
+<li><p><span class="math inline">\(X[k]=e^{-j4\pi
+k/5}A[k]\)</span>，其中 <span class="math inline">\(A[k]\)</span>
+是实序列；</p></li>
+<li><p><span class="math inline">\(X[k]\)</span> 是实序列；</p></li>
+<li><p><span
+class="math inline">\(X[k]=X[(N-k)_N]R_N[n]\)</span>。</p></li>
+</ul>
+<p>配对： <span
+class="math display">\[W_N^0+W_N^{k}+W_N^{2k}+W_N^{3k}+W_N^{4k}=W_N^{2k}\cdot
+R,\]</span> 其中 <span class="math inline">\(R\)</span> 为实数。</p>
+<h2 class="unnumbered" id="章末往年题-1">章末往年题</h2>
+<ol>
+<li><div id="pq:p3q1">
+
+</div>
+<p>（2020）求指数序列 <span class="math inline">\(x[n]=a^nu[n]\)</span>
+的 DTFT，并写收敛条件。</p>
+<p><a href="#pa:p3q1"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q2">
+
+</div>
+<p>（2020）对长度 4 序列，说明 4 点 DFT 与有限长 z 变换的关系。</p>
+<p><a href="#pa:p3q2"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q3">
+
+</div>
+<p>（2020）对 <span class="math inline">\(N\)</span> 点 DFT 取 <span
+class="math inline">\(Y[k]=X[Lk]\)</span>，<span
+class="math inline">\(k=0,\cdots,N/L-1\)</span>，推导时域关系；<span
+class="math inline">\(N=4,L=2\)</span> 写出折叠式。</p>
+<p><a href="#pa:p3q3"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q4">
+
+</div>
+<p>（2020）说明线性卷积与 <span class="math inline">\(L\)</span>
+点圆周卷积的关系，给出主值相等的补零条件。</p>
+<p><a href="#pa:p3q4"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q5">
+
+</div>
+<p>（2020）画出 4 点基 2 按频率抽取 FFT 的蝶形流图，标明旋转因子。</p>
+<p><a href="#pa:p3q5"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q6">
+
+</div>
+<p>（2020）用 DFT 模块、共轭运算与比例乘法器构造 IDFT 实现框图。</p>
+<p><a href="#pa:p3q6"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q7">
+
+</div>
+<p>（2023）已知长度 3 与 4 的序列线性卷积为 <span
+class="math inline">\(\{1,2,4,5,2,8\}\)</span>，求 4 点圆周卷积。</p>
+<p><a href="#pa:p3q7"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q8">
+
+</div>
+<p>（2023）判断 FFT 叙述：是 DTFT
+的快速实现；利用旋转因子周期性与对称性；基 2 要求长度为 2
+的整数倍；长序列可分解为短序列变换。</p>
+<p><a href="#pa:p3q8"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q9">
+
+</div>
+<p>（2023）已知 <span
+class="math inline">\(x[n]=\delta[n]+2\delta[n-1]\)</span>，求 DTFT 与 8
+点 DFT。</p>
+<p><a href="#pa:p3q9"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q10">
+
+</div>
+<p>（2024）已知 <span
+class="math inline">\(x[n]=2\delta[n]+\delta[n-1]+2\delta[n-2]\)</span>、<span
+class="math inline">\(h[n]=-4\delta[n]-3\delta[n-2]+2\delta[n-3]\)</span>，求线性卷积与
+5 点圆周卷积。</p>
+<p><a href="#pa:p3q10"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q11">
+
+</div>
+<p>（2024）已知 <span
+class="math inline">\(x[n]=\{0,1,2,3\}\)</span>，首项 <span
+class="math inline">\(n=0\)</span>，求 DTFT 与 4 点 DFT。</p>
+<p><a href="#pa:p3q11"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q12">
+
+</div>
+<p>（2024）<span class="math inline">\(h[n]=\sin(0.65\pi n)/(\pi
+n)\)</span>，求 <span
+class="math inline">\(H(e^{j\omega})\)</span>；均匀取 8 个频率样值得
+<span class="math inline">\(G[k]\)</span>，求 <span
+class="math inline">\(G[k]\)</span> 及 <span
+class="math inline">\(g[n]\)</span> 与 <span
+class="math inline">\(h[n]\)</span> 的关系。</p>
+<p><a href="#pa:p3q12"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q13">
+
+</div>
+<p>（2024）从周期性、因果性、FIR/IIR、窗函数设计、DFT/DTFT
+关系中说明常见判断所需附加条件。</p>
+<p><a href="#pa:p3q13"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q14">
+
+</div>
+<p>（2025）判断基 2 FFT 关于长度要求、运算量及与直接 DFT
+数值结果关系的叙述。</p>
+<p><a href="#pa:p3q14"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q15">
+
+</div>
+<p>（2025）实序列的 DTFT
+是否必为实？实部是否偶？频谱是否周期？实偶序列的 DTFT 有何性质？</p>
+<p><a href="#pa:p3q15"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q16">
+
+</div>
+<p>（2025）<span
+class="math inline">\(x[n]=\{1,2,3,4,4,3,2,1\}\)</span>，求 8 点 DFT 的
+<span class="math inline">\(X[0]\)</span> 与 <span
+class="math inline">\(X[4]\)</span>。</p>
+<p><a href="#pa:p3q16"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q17">
+
+</div>
+<p>（2025）<span class="math inline">\(x[n]=\{1,2,1\}\)</span>、<span
+class="math inline">\(h[n]=\{1,1,1,1\}\)</span>，求线性卷积、4
+点圆周卷积；基 2 FFT 实现线性卷积最少几点？</p>
+<p><a href="#pa:p3q17"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q18">
+
+</div>
+<p>（2025）<span class="math inline">\(x[n]=\sin(\omega_0n+\lambda
+n^2/2)\)</span>，求瞬时频率；说明 DFT
+幅度谱主要频率序号与数字角频率的换算。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/ex_d2025_chirp_fig.png" style="width:72.0%"
+alt="image" /></p>
+</div>
+<p><a href="#pa:p3q18"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q19">
+
+</div>
+<p>（2025期中）求 <span class="math inline">\(x[n]=a^nR_N[n]\)</span>
+的频谱。</p>
+<p><a href="#pa:p3q19"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q20">
+
+</div>
+<p>（2025期中）<span
+class="math inline">\(x[n]=\{1,2,1\}\)</span>、<span
+class="math inline">\(h[n]=\{1,1,1,1,2\}\)</span>，求线性卷积、5
+点圆周卷积；DFT 实现线性卷积最少几点并画框图。</p>
+<p><a href="#pa:p3q20"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q22">
+
+</div>
+<p>（2025期中）对 Chirp
+信号求瞬时频率，说明频率序号与归一化角频率换算，画 DFT
+幅度谱主要分布。</p>
+<p><a href="#pa:p3q22"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q23">
+
+</div>
+<p>（未标注）判断 DTFT 的时域离散性、频域周期性、存在条件及其与单位圆上
+z 变换的关系。</p>
+<p><a href="#pa:p3q23"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q25">
+
+</div>
+<p>（未标注）<span
+class="math inline">\(x_1[n]=\{2,1,1,2\}\)</span>、<span
+class="math inline">\(h[n]=\{-4,0,-5,3\}\)</span>，求输出及两者的 8
+点圆周卷积。</p>
+<p><a href="#pa:p3q25"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q26">
+
+</div>
+<p>（未标注）<span class="math inline">\(x[n]=\{1,1\}\)</span>、<span
+class="math inline">\(x_1[n]=\{1,1,0,0\}\)</span>，求 2 点与 4 点
+DFT；求 <span class="math inline">\(x_2=\{1,0,1,0\}\)</span> 的 4 点
+DFT；用性质求 <span class="math inline">\(x_3=\{0,1,0,1\}\)</span> 的
+DFT。</p>
+<p><a href="#pa:p3q26"><strong>查看解答</strong></a></p></li>
+</ol>
+<h1 id="第三部分z-变换与系统函数">第三部分Z 变换与系统函数</h1>
+<h2 id="z-变换与收敛域">Z 变换与收敛域</h2>
+<p><strong>定义 .（Z 变换与收敛域）</strong></p>
+<h3 id="定义">定义</h3>
+<p><span
+class="math display">\[X(z)=\sum_{n=-\infty}^{\infty}x[n]z^{-n},\qquad
+z\in\mathbb{C}.\]</span></p>
+<p>若收敛域包含单位圆，则 <span
+class="math display">\[X(e^{j\omega})=X(z)\big|_{z=e^{j\omega}},\]</span>
+即 DTFT 是 Z 变换在单位圆上的取值。</p>
+<h3 id="收敛域">收敛域</h3>
+<p>收敛域（ROC）是使 <span class="math inline">\(X(z)\)</span>
+绝对收敛的 <span class="math inline">\(z\)</span> 的集合： <span
+class="math display">\[\sum_{n=-\infty}^{\infty}\lvert x[n]\rvert\lvert
+z\rvert^{-n}&lt;\infty.\]</span></p>
+<p>四类序列的收敛域：</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">序列类型</th>
+<th style="text-align: center;">收敛域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">有限长序列</td>
+<td style="text-align: center;"><span class="math inline">\(0&lt;\lvert
+z\rvert&lt;\infty\)</span>（视是否含 <span
+class="math inline">\(n&lt;0\)</span> 或 <span
+class="math inline">\(n&gt;0\)</span> 决定是否含 <span
+class="math inline">\(z=0,\infty\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: center;">右边序列</td>
+<td style="text-align: center;"><span class="math inline">\(\lvert
+z\rvert&gt;r\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">左边序列</td>
+<td style="text-align: center;"><span class="math inline">\(\lvert
+z\rvert&lt;r\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">双边序列</td>
+<td style="text-align: center;"><span
+class="math inline">\(r_2&lt;\lvert z\rvert&lt;r_1\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>基本性质：</p>
+<ul>
+<li><p>收敛域内不能含有极点；</p></li>
+<li><p>收敛域以极点为边界；</p></li>
+<li><p>若 <span class="math inline">\(x[n]\)</span>
+绝对可和，则收敛域包含单位圆；</p></li>
+<li><p>右边序列的收敛域向外，左边序列的收敛域向内。</p></li>
+</ul>
+<p>例： <span
+class="math display">\[a^{n}u[n]\longleftrightarrow\frac{1}{1-az^{-1}},\qquad
+\lvert z\rvert&gt;\lvert a\rvert;\]</span> <span
+class="math display">\[-a^{n}u[-n-1]\longleftrightarrow\frac{1}{1-az^{-1}},\qquad
+\lvert z\rvert&lt;\lvert a\rvert.\]</span>
+两式的代数表达式相同，但收敛域不同，对应的序列也不同。因此写 Z
+变换必须写收敛域。</p>
+<h3 id="有理-z-变换零点与极点">有理 Z 变换、零点与极点</h3>
+<p><span class="math display">\[X(z)=\frac{B(z)}{A(z)}
+=\frac{b_0+b_1z^{-1}+\cdots+b_Mz^{-M}}{1+a_1z^{-1}+\cdots+a_Nz^{-N}}.\]</span></p>
+<p>分子为零的 <span class="math inline">\(z\)</span>
+是<strong>零点</strong>；分母为零的 <span
+class="math inline">\(z\)</span>
+是<strong>极点</strong>；收敛域由极点划分，且不包含任何极点。</p>
+<h3 id="逆-z-变换">逆 Z 变换</h3>
+<p><strong>定理 .（逆 Z 变换）</strong></p>
+<p><strong>方法一：围线积分（留数法）</strong> <span
+class="math display">\[x[n]=\frac{1}{2\pi j}\oint_C
+X(z)z^{n-1}\,\mathrm{d}z.\]</span></p>
+<p><strong>方法二：幂级数展开（长除法）</strong></p>
+<p>把 <span class="math inline">\(X(z)\)</span> 展开成 <span
+class="math inline">\(\sum x[n]z^{-n}\)</span>：右边序列按 <span
+class="math inline">\(z^{-1}\)</span> 的降幂长除；左边序列按 <span
+class="math inline">\(z\)</span> 的升幂长除。</p>
+<p><strong>方法三：部分分式展开</strong></p>
+<p>将 <span class="math inline">\(X(z)\)</span>
+展开为一阶或二阶基本节之和，再查常用变换对。例如 <span
+class="math display">\[\frac{A}{1-pz^{-1}}
+\longleftrightarrow
+\begin{cases}
+Ap^{n}u[n], &amp; \lvert z\rvert&gt;\lvert p\rvert,\\
+-Ap^{n}u[-n-1], &amp; \lvert z\rvert&lt;\lvert p\rvert.
+\end{cases}\]</span></p>
+<h3 id="常用-z-变换对">常用 Z 变换对</h3>
+<p><strong>性质 .（常用 Z 变换对）</strong></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">序列</th>
+<th style="text-align: center;">Z 变换</th>
+<th style="text-align: center;">收敛域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\delta[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(1\)</span></td>
+<td style="text-align: center;">全 <span
+class="math inline">\(z\)</span> 平面</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(u[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\dfrac{1}{1-z^{-1}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lvert
+z\rvert&gt;1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(a^{n}u[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\dfrac{1}{1-az^{-1}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lvert
+z\rvert&gt;\lvert a\rvert\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(-a^{n}u[-n-1]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\dfrac{1}{1-az^{-1}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lvert
+z\rvert&lt;\lvert a\rvert\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(na^{n}u[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\dfrac{az^{-1}}{(1-az^{-1})^2}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lvert
+z\rvert&gt;\lvert a\rvert\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\cos(\omega_0n)u[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\dfrac{1-\cos\omega_0\,z^{-1}}{1-2\cos\omega_0\,z^{-1}+z^{-2}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lvert
+z\rvert&gt;1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\sin(\omega_0n)u[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\dfrac{\sin\omega_0\,z^{-1}}{1-2\cos\omega_0\,z^{-1}+z^{-2}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lvert
+z\rvert&gt;1\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="z-变换定理">Z 变换定理</h3>
+<p><strong>性质 .（Z 变换定理）</strong></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">性质</th>
+<th style="text-align: center;">时域</th>
+<th style="text-align: center;">Z 域</th>
+<th style="text-align: center;">收敛域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">线性</td>
+<td style="text-align: center;"><span
+class="math inline">\(ax_1[n]+bx_2[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(aX_1(z)+bX_2(z)\)</span></td>
+<td style="text-align: center;">至少为 <span
+class="math inline">\(R_1\cap R_2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">时移</td>
+<td style="text-align: center;"><span
+class="math inline">\(x[n-n_0]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(z^{-n_0}X(z)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(R\)</span>（可能去掉 <span
+class="math inline">\(0\)</span> 或 <span
+class="math inline">\(\infty\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: center;">Z 域尺度</td>
+<td style="text-align: center;"><span
+class="math inline">\(a^{n}x[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(X(z/a)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lvert
+a\rvert R\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">时间反转</td>
+<td style="text-align: center;"><span
+class="math inline">\(x[-n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(X(1/z)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(1/R\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">Z 域微分</td>
+<td style="text-align: center;"><span
+class="math inline">\(nx[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(-z\dfrac{\mathrm{d}X(z)}{\mathrm{d}z}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(R\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">卷积</td>
+<td style="text-align: center;"><span
+class="math inline">\(x_1[n]*x_2[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(X_1(z)X_2(z)\)</span></td>
+<td style="text-align: center;">至少为 <span
+class="math inline">\(R_1\cap R_2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">调制</td>
+<td style="text-align: center;"><span
+class="math inline">\(x[n]\cos(\omega_0n)\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\dfrac{1}{2}\big[X(e^{j\omega_0}z)+X(e^{-j\omega_0}z)\big]\)</span></td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">帕塞瓦尔</td>
+<td style="text-align: center;"><span
+class="math inline">\(\displaystyle\sum_{n}x[n]h^*[n]\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\displaystyle\frac{1}{2\pi j}\oint_C
+X(z)H^*(1/z^*)z^{-1}\mathrm{d}z\)</span></td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="系统函数的-z-域判据">系统函数的 Z 域判据</h3>
+<p><strong>定理 .（系统函数的 Z 域判据）</strong></p>
+<p>设系统函数 <span
+class="math display">\[H(z)=\frac{Y(z)}{X(z)}=\sum_{n=-\infty}^{\infty}h[n]z^{-n},\]</span>
+则：</p>
+<ol>
+<li><p><strong>因果</strong>：<span class="math inline">\(H(z)\)</span>
+的收敛域是过最大幅度极点的圆外，即 <span class="math inline">\(\lvert
+z\rvert&gt;\max_i\lvert p_i\rvert\)</span>。</p></li>
+<li><p><strong>稳定</strong>：<span class="math inline">\(H(z)\)</span>
+的收敛域包含单位圆 <span class="math inline">\(\lvert
+z\rvert=1\)</span>。这是充要条件。</p></li>
+<li><p><strong>因果且稳定</strong>：全部极点都在单位圆内，<span
+class="math inline">\(\lvert p_i\rvert&lt;1\)</span>。</p></li>
+<li><p><strong>反因果且稳定</strong>：全部极点都在单位圆外，<span
+class="math inline">\(\lvert p_i\rvert&gt;1\)</span>。</p></li>
+</ol>
+<p>例：<span
+class="math inline">\(H(z)=\dfrac{1}{1-2z^{-1}}\)</span>，极点在 <span
+class="math inline">\(z=2\)</span>。</p>
+<ul>
+<li><p>若收敛域为 <span class="math inline">\(\lvert
+z\rvert&gt;2\)</span>，系统因果但不稳定；</p></li>
+<li><p>若收敛域为 <span class="math inline">\(\lvert
+z\rvert&lt;2\)</span>，系统反因果，但收敛域包含单位圆，因此稳定，冲激响应为
+<span class="math display">\[h[n]=-2^{n}u[-n-1].\]</span></p></li>
+</ul>
+<p>例：<span
+class="math inline">\(H(z)=\dfrac{(z-1)(z-2)}{(z-0.5)(z+0.8)}\)</span>，极点为
+<span class="math inline">\(0.5,-0.8\)</span>。若系统因果，则收敛域为
+<span class="math inline">\(\lvert
+z\rvert&gt;0.8\)</span>，包含单位圆，所以稳定。</p>
+<h2 class="unnumbered" id="章末往年题-2">章末往年题</h2>
+<ol>
+<li><div id="pq:p1q2">
+
+</div>
+<p>（2020）判断并改正：所有 FIR 系统的 z 变换收敛域均为单位圆。</p>
+<p><a href="#pa:p1q2"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q4">
+
+</div>
+<p>（2020）用部分分式法求 <span
+class="math inline">\(X(z)=\dfrac{1}{(1-0.5z^{-1})(1-2z^{-1})}\)</span>
+的逆变换，并针对三种 ROC 分别写出 <span
+class="math inline">\(x[n]\)</span>。</p>
+<p><a href="#pa:p1q4"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q10">
+
+</div>
+<p>（2024）因果序列 <span
+class="math inline">\(X(z)=\dfrac{7+3.6z^{-1}}{1+0.9z^{-1}+0.18z^{-2}}\)</span>，求
+<span class="math inline">\(x[n]\)</span> 与 ROC。</p>
+<p><a href="#pa:p1q10"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q11">
+
+</div>
+<p>（2025期中）求 <span
+class="math inline">\(x[n]=r^ne^{-j\omega_0n}u[n]\)</span> 的 z 变换与
+ROC。</p>
+<p><a href="#pa:p1q11"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q12">
+
+</div>
+<p>（2025期中）求 <span
+class="math inline">\(X(z)=\dfrac{1-0.3z^{-1}}{1-4.5z^{-1}+2z^{-2}}\)</span>
+在所有可能 ROC 内的逆变换。</p>
+<p><a href="#pa:p1q12"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p1q14">
+
+</div>
+<p>（2025期中）因果 LTI 系统满足 <span
+class="math inline">\(y[n]=y[n-1]+y[n-2]+x[n-1]\)</span>。求 <span
+class="math inline">\(H(z)\)</span> 与
+ROC；另选稳定系统满足同差分方程，求 <span
+class="math inline">\(h[n]\)</span>。</p>
+<p><a href="#pa:p1q14"><strong>查看解答</strong></a></p></li>
+</ol>
+<h1 id="第四部分变换域-lti-系统">第四部分变换域 LTI 系统</h1>
+<h2 id="数字滤波器频率响应">数字滤波器频率响应</h2>
+<p><strong>定义 .（数字滤波器的频率响应）</strong></p>
+<blockquote>
+<p>当输入复指数序列 <span class="math inline">\(x(n)=e^{j\omega
+n}\)</span>，则 <span class="math display">\[\begin{aligned}
+y(n)&amp;=\sum_{m=-\infty}^{+\infty}h(m)x(n-m)\\
+&amp;=\sum_{m=-\infty}^{+\infty}h(m)e^{j\omega(n-m)}\\
+&amp;=e^{j\omega n}\sum_{m=-\infty}^{+\infty}h(m)e^{-j\omega m}\\
+&amp;=e^{j\omega n}H(e^{j\omega})=x(n)H(e^{j\omega}).
+\end{aligned}\]</span> 因此称复指数序列 <span
+class="math inline">\(e^{j\omega n}\)</span> 是系统的特征序列。</p>
+</blockquote>
+<p><span class="math display">\[H(e^{j\omega})=\lvert
+H(e^{j\omega})\rvert e^{j\beta(e^{j\omega})}.\]</span></p>
+<p><strong>几何确定法</strong></p>
+<ul>
+<li><p>幅度响应 <span class="math inline">\(\displaystyle\lvert
+H(e^{j\omega})\rvert=\lvert K\rvert\frac{\prod\rho_m}{\prod
+l_k}\)</span>，其中 <span class="math inline">\(\rho_m\)</span>
+为零矢，<span class="math inline">\(l_k\)</span> 为极矢；</p></li>
+<li><p>相位响应 <span
+class="math inline">\(\displaystyle\arg[H(e^{j\omega})]=\arg
+K+\sum_m\theta_m-\sum_k\phi_k+(N-M)\omega\)</span>。</p></li>
+</ul>
+<p><strong>群延迟响应</strong> <span
+class="math display">\[\tau(e^{j\omega})=-\frac{\mathrm{d}}{\mathrm{d}\omega}\beta(e^{j\omega}).\]</span></p>
+<p><strong>相位延迟与群延迟</strong>。设 <span
+class="math display">\[H(e^{j\omega})=\lvert H(e^{j\omega})\rvert
+e^{j\theta(\omega)}.\]</span> 输入 <span
+class="math inline">\(x[n]=e^{j\omega_0n}\)</span>，输出为 <span
+class="math display">\[y[n]=e^{j\omega_0n}H(e^{j\omega_0})
+=\lvert H(e^{j\omega_0})\rvert
+e^{j\omega_0\left(n+\frac{\theta(\omega_0)}{\omega_0}\right)}.\]</span>
+<strong>相位延迟</strong> <span
+class="math display">\[\tau_p(\omega)=-\frac{\theta(\omega)}{\omega};\]</span>
+<strong>群延迟</strong> <span
+class="math display">\[\tau_g(\omega)=-\frac{\mathrm{d}\theta(\omega)}{\mathrm{d}\omega}.\]</span>
+若相位响应为线性相位 <span
+class="math inline">\(\theta(\omega)=-\tau\omega\)</span>，则 <span
+class="math display">\[\tau_p(\omega)=\tau_g(\omega)=\tau,\]</span>
+即所有频率分量延迟相同，波形不失真。</p>
+<p>例：二阶 FIR 陷波器 <span
+class="math display">\[H(e^{j\omega})=e^{-j\omega}(\beta+2\alpha\cos\omega),\]</span>
+其相位 <span class="math inline">\(\theta(\omega)=-\omega\)</span>，因此
+<span
+class="math display">\[\tau_p(\omega)=-\frac{-\omega}{\omega}=1,\]</span>
+即延迟 <span class="math inline">\(1\)</span> 个样本。</p>
+<p>长度为 <span class="math inline">\(N\)</span> 的线性相位 FIR
+滤波器，若冲激响应关于中点对称，则 <span
+class="math display">\[\tau_p=\tau_g=\frac{N-1}{2}.\]</span></p>
+<h3 id="全通滤波器">全通滤波器</h3>
+<p><strong>定义 .（全通滤波器）</strong></p>
+<p>系统频率响应的幅度在所有频率 <span
+class="math inline">\(\omega\)</span> 处皆为 <span
+class="math inline">\(1\)</span>（或为常数）的稳定系统。 <span
+class="math display">\[\lvert H_{ap}(e^{j\omega})\rvert=C.\]</span></p>
+<p><span class="math inline">\(1\)</span> 阶全通滤波器（要求 <span
+class="math inline">\(a\)</span> 为实数，且极点 <span
+class="math inline">\(z=a\)</span> 在单位圆内） <span
+class="math display">\[H_{ap}(z)=K\frac{z^{-1}-a}{1-az^{-1}}.\]</span></p>
+<p><span class="math inline">\(2\)</span> 阶全通滤波器（要求极点 <span
+class="math inline">\(a,a^*\)</span> 在单位圆内，即 <span
+class="math inline">\(a=re^{j\theta},\ 0&lt;r&lt;1\)</span>） <span
+class="math display">\[\begin{aligned}
+H_{ap}(z)&amp;=K\frac{z^{-1}-a^*}{1-az^{-1}}\cdot\frac{z^{-1}-a}{1-a^*z^{-1}}\\
+&amp;=K\frac{z^{-2}-2r\cos\theta\,z^{-1}+r^2}{1-2r\cos\theta\,z^{-1}+r^2z^{-2}}.
+\end{aligned}\]</span></p>
+<p><span class="math inline">\(N\)</span> 阶全通滤波器： <span
+class="math display">\[H_{ap}(z)=\frac{d_N+d_{N-1}z^{-1}+\cdots+d_1z^{-N+1}+z^{-N}}{1+d_1z^{-1}+\cdots+d_{N-1}z^{-N+1}+d_Nz^{-N}}.\]</span></p>
+<p><strong>零极点分布特点</strong></p>
+<ul>
+<li><p><u>为了保证滤波器稳定</u>，极点在单位圆内，零点在单位圆外；</p></li>
+<li><p>以单位圆镜像分布，即由极点 <span class="math inline">\(a\)</span>
+推出零点 <span class="math inline">\((a^*)^{-1}\)</span>。</p></li>
+</ul>
+<p><strong>系数特点</strong></p>
+<ul>
+<li><p><u>各系数均为实数</u>（满足 <span
+class="math inline">\(d_k=d_k^*\)</span>，即共轭对称）；</p></li>
+<li><p>分子、分母各系数相同但排序相反（镜像多项式）。</p></li>
+</ul>
+<p><strong>相频特性</strong> <span
+class="math display">\[\frac{\mathrm{d}\beta_{ap}(\omega)}{\mathrm{d}\omega}&lt;0.\]</span>
+因为 <span class="math inline">\(\beta_{ap}(0)=0\)</span>，可得 <span
+class="math inline">\(\beta_{ap}(\omega)&lt;0,\
+0\le\omega\le\pi\)</span>。同时全通系统的群延迟 <span
+class="math display">\[\tau_{ap}(\omega)=-\frac{\mathrm{d}\beta_{ap}(\omega)}{\mathrm{d}\omega}\]</span>
+为正。</p>
+<p><strong>应用</strong></p>
+<ul>
+<li><p><u>延迟均衡器</u>：IIR
+低通滤波器通常为非线性相位，将其与一个全通滤波器级联，可在不改变幅度响应的前提下补偿相位，使总相位在通带内接近线性。</p></li>
+<li><p><u>稳定化</u>：将非稳定系统与合适的全通滤波器级联，可把单位圆外的极点映射到单位圆内。</p></li>
+</ul>
+<h3 id="最小相位系统">最小相位系统</h3>
+<p><strong>定理 .（最小相位系统）</strong></p>
+<blockquote>
+<p>看零点来辨别。如果系统有极点在单位圆外，则不是这三种系统。</p>
+</blockquote>
+<p>为了保证稳定，最小相位系统、最大相位系统、混合相位系统的极点都在单位圆内。</p>
+<ul>
+<li><p><strong>最小相位系统 <span
+class="math inline">\(H_{\min}(z)\)</span></strong>：系统函数全部零点在单位圆内的因果稳定滤波器。最小相位系统的逆系统也是最小相位系统，因为只是调换了零点与极点。</p></li>
+<li><p><strong>最大相位系统 <span
+class="math inline">\(H_{\max}(z)\)</span></strong>：系统函数全部零点在单位圆外的因果稳定滤波器。</p></li>
+<li><p><strong>混合相位系统 <span
+class="math inline">\(H_{\mathrm{mix}}(z)\)</span></strong>：系统函数在单位圆内外均有零点的因果稳定滤波器。</p></li>
+</ul>
+<p><strong>三种系统的关系</strong>：通过串联全通系统转换。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_2403f33da06c70fc964be9735c68202a.png"
+style="width:62.0%" alt="image" /></p>
+</div>
+<p>这一系列的最小相位系统、混合相位系统、最大相位系统的幅值响应相同，而相角响应依次滞后。</p>
+<ul>
+<li><p><strong>最小相位滞后性</strong>：串联全通系统相当于减小相位 <span
+class="math inline">\(\beta(\omega)\)</span>，因此 <span
+class="math display">\[\beta_{\min}(\omega)&gt;\beta_{\mathrm{mix}}(\omega)&gt;\beta_{\max}(\omega).\]</span></p></li>
+<li><p><strong>最小群延迟性</strong>：同理， <span
+class="math display">\[\tau_{\min}(\omega)&lt;\tau_{\mathrm{mix}}(\omega)&lt;\tau_{\max}(\omega).\]</span></p></li>
+<li><p><strong>最小能量延迟性</strong>：局部能量定义为 <span
+class="math display">\[E(n_0)=\sum_{n=0}^{n_0}h^2(n).\]</span>
+最小相位系统的延迟最小，所以局部能量最大： <span
+class="math display">\[\sum_{n=0}^{n_0}\lvert
+h_{\min}(n)\rvert^2&gt;\sum_{n=0}^{n_0}\lvert
+h_{\mathrm{mix}}(n)\rvert^2&gt;\sum_{n=0}^{n_0}\lvert
+h_{\max}(n)\rvert^2.\]</span> 特别地，<span class="math inline">\(\lvert
+h_{\min}(0)\rvert&gt;\lvert h_{\mathrm{mix}}(0)\rvert&gt;\lvert
+h_{\max}(0)\rvert\)</span>。</p></li>
+</ul>
+<p><strong>利用最小相位系统的逆系统补偿失真</strong></p>
+<p>对于系统 <span class="math inline">\(H(z)\)</span>，希望其幅度响应为
+<span class="math inline">\(1\)</span>，设计 <span
+class="math inline">\(H_c(z)\)</span> 进行补偿。</p>
+<ul>
+<li><p>当 <span class="math inline">\(H(z)\)</span> 是最小相位系统，
+<span class="math display">\[H_c(z)=\frac{1}{H(z)}\]</span>
+可以完全补偿幅度响应和相位响应。</p></li>
+<li><p>当 <span class="math inline">\(H(z)\)</span>
+不是最小相位系统，可以分解为 <span
+class="math inline">\(H_{\min}(z)H_{ap}(z)\)</span>， <span
+class="math display">\[H_c(z)=\frac{1}{H_{\min}(z)}\]</span>
+可以完全补偿幅度响应，但是无法完全补偿相位响应。</p></li>
+</ul>
+<blockquote>
+<p>例如将系统 <span
+class="math display">\[H(z)=\frac{6(4z^{-1}-1)(z^{-1}-5)}{(z^{-1}-2)(z^{-1}-3)}\]</span>
+分解为 <span class="math inline">\(H_{\min}(z)H_{ap}(z)\)</span>。</p>
+<p>其极点分别为 <span
+class="math inline">\(\dfrac{1}{2},\dfrac{1}{3}\)</span>，位于单位圆内；零点分别为
+<span
+class="math inline">\(\dfrac{1}{5},4\)</span>。设计全通滤波器抵消零点
+<span class="math inline">\(z=4\)</span>，即 <span
+class="math display">\[H_{ap}(z)=\frac{4z^{-1}-1}{z^{-1}-4},\]</span>
+<span
+class="math display">\[H_{\min}(z)=\frac{6(z^{-1}-4)(z^{-1}-5)}{(z^{-1}-2)(z^{-1}-3)}.\]</span></p>
+</blockquote>
+<h3 id="梳状滤波器">梳状滤波器</h3>
+<p><strong>定义 .（梳状滤波器）</strong></p>
+<p><strong>梳状滤波器结构（FIR）</strong> <span
+class="math display">\[H(z)=1-z^{-N}.\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_28cc939cef22e33a1dd60750b9e6a452.png"
+style="width:34.0%" alt="image" /></p>
+</div>
+<p>保留需要的频率 <span
+class="math inline">\(\dfrac{(2k+1)\pi}{N}\)</span>
+的信号，滤除其它频率信号。</p>
+<p>对梳状滤波器的改进：<strong>梳状陷波器（IIR）</strong> <span
+class="math display">\[H(z)=\frac{1-z^{-N}}{1-(r^{-1}z)^N},\qquad
+r\approx1.\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_6bbe91cffa512b93667fdebe6888e387.png"
+style="width:32.0%" alt="image" /></p>
+</div>
+<p>当输入信号频率为 <span class="math inline">\(\dfrac{2\pi}{N}\)</span>
+时，与一个零点重合，输出为零。</p>
+<p>当输入信号频率为 <span
+class="math inline">\(\dfrac{2\pi}{N}+\beta\)</span>（<span
+class="math inline">\(\beta\)</span> 很小），可看成一个双 <span
+class="math inline">\(90^\circ\)</span> 的等腰三角形，<span
+class="math inline">\(AZ_1P_1\)</span> 是等腰直角三角形，输出幅度 <span
+class="math display">\[A\left(\frac{2\pi}{N}+\beta\right)=\frac{AZ_1\cdot
+AZ_2}{AP_1\cdot AP_2}.\]</span> 其中 <span
+class="math inline">\(AZ_2\approx AP_2\)</span>，<span
+class="math inline">\(AZ_1=\beta\)</span>，<span
+class="math inline">\(AP_1=\sqrt{2}\beta\)</span>，因此输出为 <span
+class="math inline">\(1/\sqrt{2}\)</span>，可以精确滤除频率为 <span
+class="math inline">\(2k\pi/N\)</span> 的信号。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_fa2de5c1bb6e2f20f7a66c54a7522d2c.png"
+style="width:50.0%" alt="image" /></p>
+</div>
+<h3 id="低阶数字滤波器">低阶数字滤波器</h3>
+<p><strong>定理 .（低阶数字滤波器）</strong></p>
+<p><strong>一阶 FIR 低通与高通</strong></p>
+<p>一阶 FIR 低通： <span
+class="math display">\[h_L[n]=\left\{\frac{1}{2},\frac{1}{2}\right\},\qquad
+H_L(z)=\frac{1+z^{-1}}{2},\]</span> <span
+class="math display">\[H_L(e^{j\omega})=e^{-j\omega/2}\cos\frac{\omega}{2},\qquad
+\lvert H_L(e^{j\omega})\rvert=\cos\frac{\omega}{2}.\]</span></p>
+<p>一阶 FIR 高通： <span
+class="math display">\[h_H[n]=\left\{\frac{1}{2},-\frac{1}{2}\right\},\qquad
+H_H(z)=\frac{1-z^{-1}}{2},\]</span> <span
+class="math display">\[H_H(e^{j\omega})=je^{-j\omega/2}\sin\frac{\omega}{2},\qquad
+\lvert H_H(e^{j\omega})\rvert=\sin\frac{\omega}{2}.\]</span></p>
+<p>两者关系： <span class="math display">\[h_H[n]=(-1)^{n}h_L[n],\qquad
+H_H(z)=H_L(-z),\]</span> 即高通可由低通把 <span
+class="math inline">\(z\)</span> 换成 <span
+class="math inline">\(-z\)</span> 得到，等价于在 <span
+class="math inline">\(z\)</span> 平面旋转 <span
+class="math inline">\(180^\circ\)</span>。两者的 <span
+class="math inline">\(3\ \mathrm{dB}\)</span> 截止频率都是 <span
+class="math inline">\(\omega_c=\dfrac{\pi}{2}\)</span>。</p>
+<p><strong>一阶 IIR 低通与高通</strong></p>
+<p>一阶 IIR 低通： <span
+class="math display">\[H_{\mathrm{LP}}(z)=K\frac{1+z^{-1}}{1-\alpha
+z^{-1}},\qquad K=\frac{1-\alpha}{2}.\]</span></p>
+<p>一阶 IIR 高通： <span
+class="math display">\[H_{\mathrm{HP}}(z)=K\frac{1-z^{-1}}{1-\alpha
+z^{-1}},\qquad K=\frac{1+\alpha}{2}.\]</span></p>
+<p>两者的设计方程相同： <span
+class="math display">\[\alpha=\frac{1-\sin\omega_c}{\cos\omega_c}.\]</span>
+低通的零点在 <span class="math inline">\(z=-1\)</span>，高通的零点在
+<span class="math inline">\(z=1\)</span>，极点都在 <span
+class="math inline">\(z=\alpha\)</span>。稳定要求 <span
+class="math inline">\(\lvert\alpha\rvert&lt;1\)</span>。</p>
+<p><strong>二阶 IIR 带通</strong> <span
+class="math display">\[H_{\mathrm{BP}}(z)=K\frac{1-z^{-2}}{1-\beta(1+\alpha)z^{-1}+\alpha
+z^{-2}},\qquad K=\frac{1-\alpha}{2}.\]</span> 设计方程： <span
+class="math display">\[\omega_c=\cos^{-1}\beta,\qquad
+B=\cos^{-1}\left(\frac{2\alpha}{1+\alpha^2}\right),\]</span> 其中 <span
+class="math inline">\(\omega_c\)</span> 是中心频率，<span
+class="math inline">\(B\)</span> 是 <span class="math inline">\(3\
+\mathrm{dB}\)</span> 带宽。也可写成 <span
+class="math display">\[r=\sqrt{\alpha},\qquad
+\cos\theta=\frac{\beta(1+\alpha)}{2\sqrt{\alpha}}.\]</span></p>
+<p><strong>二阶数字陷波器（带阻）</strong></p>
+<p>FIR 二阶陷波器： <span
+class="math display">\[H_{\mathrm{notch}}(z)=1-2\cos\omega_0\,z^{-1}+z^{-2}.\]</span></p>
+<p>IIR 二阶陷波器： <span
+class="math display">\[H_{\mathrm{notch}}(z)=K\frac{1-2\beta
+z^{-1}+z^{-2}}{1-\beta(1+\alpha)z^{-1}+\alpha z^{-2}},\qquad
+K=\frac{1+\alpha}{2},\]</span> 其中 <span
+class="math display">\[\omega_0=\cos^{-1}\beta,\qquad
+B=\cos^{-1}\left(\frac{2\alpha}{1+\alpha^2}\right).\]</span> <span
+class="math inline">\(\omega_0\)</span> 是陷波频率，<span
+class="math inline">\(B\)</span> 是 <span class="math inline">\(3\
+\mathrm{dB}\)</span> 陷波带宽。</p>
+<p><strong>频率响应的画法</strong></p>
+<ul>
+<li><p>零点在单位圆上时，该频率处幅度为零；</p></li>
+<li><p>极点靠近单位圆时，该极点对应频率附近幅度出现尖峰；</p></li>
+<li><p>一阶 FIR 低通幅度随 <span class="math inline">\(\omega\)</span>
+单调下降，高通单调上升；</p></li>
+<li><p>二阶带通在 <span class="math inline">\(\omega_c\)</span>
+处达到最大值，两侧下降；</p></li>
+<li><p>画图时以幅度响应为主，同时标出相位响应的主要趋势（线性相位、非线性相位、相位跳变）。</p></li>
+</ul>
+<p><strong>高阶数字滤波器</strong>：将多个一阶（或二阶）节级联，可获得更陡峭的幅度响应。级联系统的冲激响应长度为（系统阶数
+<span
+class="math inline">\(+1\)</span>），随子系统数量增加而增加。例如一阶高通
+<span class="math display">\[H(z)=\frac{1-z^{-1}}{2}\]</span> 级联 <span
+class="math inline">\(K\)</span> 次，阻带衰减随 <span
+class="math inline">\(K\)</span>
+增大而增大，但过渡带也随之变化，需要综合权衡。</p>
+<h3 id="零相位响应滤波器">零相位响应滤波器</h3>
+<p><strong>定理 .（零相位响应滤波器）</strong></p>
+<p>若滤波器的相位响应恒为零， <span
+class="math display">\[\theta(\omega)=0,\qquad\forall\omega,\]</span> 则
+<span class="math display">\[H(e^{j\omega})=\lvert H(e^{j\omega})\rvert
+e^{j0}=\lvert H(e^{j\omega})\rvert,\]</span>
+即频率响应为实且非负。这种滤波器称为<strong>零相位响应滤波器</strong>。</p>
+<p><strong>传输函数与零极点</strong>：设 <span
+class="math inline">\(H(z)\)</span>
+为实有理传输函数，则零相位响应滤波器的传输函数为 <span
+class="math display">\[F(z)=H(z)H(z^{-1}),\]</span> 因为 <span
+class="math display">\[F(e^{j\omega})=H(e^{j\omega})H(e^{-j\omega})=\lvert
+H(e^{j\omega})\rvert^2\ge0.\]</span>
+其零点与零点、极点与极点均关于单位圆镜像对称。</p>
+<p><strong>冲激响应</strong>：若 <span
+class="math inline">\(h[n]\)</span> 是 <span
+class="math inline">\(H(z)\)</span> 的冲激响应，则 <span
+class="math display">\[h[-n]\longleftrightarrow H(z^{-1}).\]</span>
+由卷积定理， <span class="math display">\[f[n]=h[n]*h[-n],\qquad
+f[-n]=h[-n]*h[n],\]</span> 因此 <span
+class="math display">\[f[n]=f[-n].\]</span> 冲激响应关于 <span
+class="math inline">\(n=0\)</span>
+偶对称，说明零相位响应滤波器一定是非因果系统。</p>
+<p><strong>实现方法</strong>：用正反两次滤波实现。</p>
+<ol>
+<li><p><span class="math inline">\(V(z)=H(z)X(z)\)</span>；</p></li>
+<li><p><span
+class="math inline">\(U(z)=V(z^{-1})\)</span>（时间反转）；</p></li>
+<li><p><span class="math inline">\(W(z)=H(z)U(z)\)</span>；</p></li>
+<li><p><span
+class="math inline">\(Y(z)=W(z^{-1})\)</span>（再时间反转）。</p></li>
+</ol>
+<p>总传输函数为 <span
+class="math display">\[Y(z)=F(z)X(z)=H(z)H(z^{-1})X(z),\]</span>
+幅度响应为 <span class="math display">\[F(e^{j\omega})=\lvert
+H(e^{j\omega})\rvert^2.\]</span></p>
+<p><strong>设计步骤</strong></p>
+<ol>
+<li><p>给定零相位系统需要满足的幅度响应 <span
+class="math inline">\(\lvert H(e^{j\omega})\rvert^2\)</span>；</p></li>
+<li><p>用 <span class="math inline">\(\cos\omega=(z+z^{-1})/2\)</span>
+替换，得到 <span class="math display">\[F(z)=H(z)H(z^{-1})=\lvert
+H(e^{j\omega})\rvert^2\Big|_{\omega=\frac{1}{j}\ln z};\]</span></p></li>
+<li><p>从 <span class="math inline">\(H(z)H(z^{-1})\)</span>
+的零极点中选取一半，确定 <span
+class="math inline">\(H(z)\)</span>。</p></li>
+</ol>
+<h2 class="unnumbered" id="章末往年题-3">章末往年题</h2>
+<ol>
+<li><div id="pq:p3q21">
+
+</div>
+<p>（2025期中）<span
+class="math inline">\(H(e^{j\omega})=e^{-j2\omega}\)</span>（<span
+class="math inline">\(0.3\pi&lt;|\omega|&lt;0.6\pi\)</span>），其余为零。求
+<span class="math inline">\(h[n]\)</span>；输入 <span
+class="math inline">\(\cos(0.2\pi n)+0.8\sin(0.5\pi n)+0.6\sin(0.7\pi
+n)\)</span> 求输出。</p>
+<p><a href="#pa:p3q21"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p3q24">
+
+</div>
+<p>（未标注）LTI
+系统频响为实偶函数时，冲激响应有何对称性？是否必为最小相位、全通或因果系统？</p>
+<p><a href="#pa:p3q24"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q2">
+
+</div>
+<p>（2020）零点 <span class="math inline">\(z=\pm\sqrt
+2/2\)</span>、极点 <span class="math inline">\(z=\pm j\sqrt
+3/3\)</span>，写出含 <span class="math inline">\(K\)</span>
+的系统函数、因果 ROC、稳定性、幅频响应与滤波器类型。</p>
+<p><a href="#pa:p4q2"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q5">
+
+</div>
+<p>（2023）<span
+class="math inline">\(h_1[n]=a_1\delta[n+k+1]+a_2\delta[n+k]+a_2\delta[n+k-1]+a_1\delta[n+k-2]\)</span>，求频响，判断能否为
+<span class="math inline">\(\omega\)</span> 的实函数。</p>
+<p><a href="#pa:p4q5"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q7">
+
+</div>
+<p>（2024）<span
+class="math inline">\(H(z)=\dfrac{1+z^{-1}}{1-\frac{10}{3}z^{-1}+z^{-2}}\)</span>，求零极点与
+ROC，判断因果性、类型，画直接 II 型。</p>
+<p><a href="#pa:p4q7"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q10">
+
+</div>
+<p>（2025）<span
+class="math inline">\(H(z)=(1-z^{-1})(1+z^{-1})(1-0.8z^{-1})\)</span>，判断稳定性、直流增益、<span
+class="math inline">\(z=1\)</span> 处零极点、FIR/IIR 类型。</p>
+<p><a href="#pa:p4q10"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q11">
+
+</div>
+<p>（2025）判断线性相位结论：<span
+class="math inline">\(H=1+2z^{-1}-z^{-2}\)</span>
+线性相位；线性相位则群延迟常数；零点关于单位圆镜像配对；实系统零点镜像配对即保证线性相位。</p>
+<p><a href="#pa:p4q11"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q12">
+
+</div>
+<p>（2025）<span
+class="math inline">\(h[n]=\delta[n]+0.2(0.8)^{n-1}u[n-1]\)</span>，求
+<span class="math inline">\(H(z)\)</span>、频率响应与差分方程。</p>
+<p><a href="#pa:p4q12"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q13">
+
+</div>
+<p>（2025）<span
+class="math inline">\(h[n]=\delta[n]+\delta[n-3]\)</span>，画零极点、幅频与相频，求两个输入的输出。</p>
+<p><a href="#pa:p4q13"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q14">
+
+</div>
+<p>（2025）按图判定实 LTI 系统 A—D
+中哪些为线性相位、稳定、最小相位、全通，并说明理由。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/ex_d2025_poles_fig.png" style="width:90.0%"
+alt="image" /></p>
+</div>
+<p><a href="#pa:p4q14"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q16">
+
+</div>
+<p>（2025期中）<span
+class="math inline">\(h[n]=\delta[n]+\delta[n-3]\)</span>，画零极点、幅度与相位，求输入
+<span
+class="math inline">\(2\delta[n]+2\delta[n-2]+4\delta[n-3]\)</span> 与
+<span class="math inline">\(\sin(\pi n/3)\)</span> 的响应。</p>
+<p><a href="#pa:p4q16"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q17">
+
+</div>
+<p>（2025期中）<span
+class="math inline">\(H(z)=\dfrac{1-z^{-1}+z^{-2}}{1-1.2z^{-1}+0.32z^{-2}}\)</span>，求零极点、稳定性、<span
+class="math inline">\(\omega=0\)</span> 幅度与相位、幅频特征。</p>
+<p><a href="#pa:p4q17"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q18">
+
+</div>
+<p>（未标注）<span
+class="math inline">\(y[n]=0.5y[n-1]+x[n]-0.25x[n-1]\)</span>，判断 IIR
+类型、稳定性、最小相位；相同幅度是否唯一确定系统？</p>
+<p><a href="#pa:p4q18"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q19">
+
+</div>
+<p>（未标注）<span
+class="math inline">\(H(z)=\dfrac{1-z^{-1}+z^{-2}}{1-1.2z^{-1}+0.32z^{-2}}\)</span>，求零极点、稳定性、<span
+class="math inline">\(\omega=0\)</span> 幅度相位、主频区幅频。</p>
+<p><a href="#pa:p4q19"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q21">
+
+</div>
+<p>（未标注）压力信号 <span class="math inline">\(x[n]=100+1.5\cos(\pi
+n/2)\)</span>，平滑 <span
+class="math inline">\(y[n]=0.9y[n-1]+0.1x[n]\)</span>，求 <span
+class="math inline">\(H,h\)</span>、因果稳定、<span
+class="math inline">\(\omega=0,\pi/2\)</span>
+幅度相位、输出平均与波动。</p>
+<p><a href="#pa:p4q21"><strong>查看解答</strong></a></p></li>
+</ol>
+<h1 id="第五部分采样与重构">第五部分采样与重构</h1>
+<h2 id="连续与离散时间信号的频谱">连续与离散时间信号的频谱</h2>
+<p><strong>定义 .（连续与离散时间信号的频谱）</strong></p>
+<p><strong>连续时间傅里叶变换（CTFT）</strong> <span
+class="math display">\[X(j\Omega)=\int_{-\infty}^{\infty}x(t)e^{-j\Omega
+t}\,\mathrm{d}t,
+\qquad
+x(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}X(j\Omega)e^{j\Omega
+t}\,\mathrm{d}\Omega.\]</span></p>
+<p><strong>离散时间傅里叶变换（DTFT）</strong> <span
+class="math display">\[X(e^{j\omega})=\sum_{n=-\infty}^{\infty}x[n]e^{-j\omega
+n},
+\qquad
+x[n]=\frac{1}{2\pi}\int_{2\pi}X(e^{j\omega})e^{j\omega
+n}\,\mathrm{d}\omega.\]</span></p>
+<p><strong>收敛性</strong> 是 DTFT 存在的前提：</p>
+<ul>
+<li><p>序列绝对可和时，DTFT 一致收敛；</p></li>
+<li><p>序列平方可和（能量信号）时，DTFT 在均方意义下收敛；</p></li>
+<li><p>常数序列、阶跃序列、正弦序列既非绝对可和也非平方可和，需要借助狄拉克
+<span class="math inline">\(\delta(\omega)\)</span> 定义其
+DTFT。</p></li>
+</ul>
+<p>以 <span class="math inline">\(\operatorname{sinc}\)</span>
+型理想低通为例，它平方可和但不绝对可和，因此部分和 <span
+class="math inline">\(H_{LP,K}(e^{j\omega})\)</span>
+在均方意义下收敛，但在间断点附近不点态收敛，产生吉布斯现象。</p>
+<p><strong>采样后频谱的关系</strong>：设 <span
+class="math inline">\(x[n]=x_a(nT)\)</span>，则 <span
+class="math display">\[X(e^{j\omega})=\frac{1}{T}\sum_{k=-\infty}^{\infty}X_a\!\left(j\frac{\omega-2\pi
+k}{T}\right),
+\qquad \omega=\Omega T.\]</span> 即离散时间频谱是模拟频谱以 <span
+class="math inline">\(2\pi\)</span> 为周期的延拓与缩放。</p>
+<p><strong>周期性</strong>：<span
+class="math inline">\(X(e^{j\omega})\)</span> 关于 <span
+class="math inline">\(\omega\)</span> 以 <span
+class="math inline">\(2\pi\)</span> 为周期；<span
+class="math inline">\(X_a(j\Omega)\)</span> 一般不是周期函数。</p>
+<h2 id="采样">采样</h2>
+<p><strong>定理 .（理想采样与奈奎斯特采样定理）</strong></p>
+<p><strong>模拟信号的理想采样</strong> <span
+class="math display">\[\delta_T(t)=\sum_{m=-\infty}^{\infty}\delta(t-mT),\qquad
+\hat{x}_a(t)=x_a(t)\delta_T(t).\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_3a46edd235a8fc5d9184572fa856e225.png"
+style="width:42.0%" alt="image" /></p>
+</div>
+<p>采样周期：<span class="math inline">\(T\)</span>；采样频率：<span
+class="math inline">\(f_s=1/T\)</span>；采样角频率：<span
+class="math inline">\(\Omega_s=2\pi f_s\)</span>。</p>
+<p>因为 <span class="math inline">\(\delta_T(t)\)</span>
+是周期信号，其频谱是离散的，可以表示为 <span
+class="math display">\[\delta_T(t)=\sum_{k=-\infty}^{\infty}a_ke^{jk\Omega_s
+t},\]</span> <span
+class="math display">\[a_k=\frac{1}{T}\int_{-T/2}^{T/2}\delta_T(t)e^{-jk\Omega_s
+t}\,\mathrm{d}t
+=\frac{1}{T}\int_{-T/2}^{T/2}\delta(t)\,\mathrm{d}t=\frac{1}{T},\]</span>
+<span
+class="math display">\[\delta_T(t)=\frac{1}{T}\sum_{k=-\infty}^{\infty}e^{jk\Omega_s
+t},
+\qquad
+\Delta_T(j\Omega)=\frac{2\pi}{T}\sum_{k=-\infty}^{\infty}\delta(\Omega-k\Omega_s).\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_e5933b6c7e2365d725e5d6a07fc3a81d.png"
+style="width:36.0%" alt="image" /></p>
+</div>
+<p><span
+class="math display">\[\hat{X}_a(j\Omega)=\frac{1}{2\pi}\Delta_T(j\Omega)*X_a(j\Omega).\]</span>
+理想采样信号的频谱是模拟信号频谱的周期延拓，延拓周期是 <span
+class="math inline">\(\Omega_s\)</span>，延拓的缩放比例为 <span
+class="math inline">\(1/T\)</span>。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_1654b7fd399870e0e5454a2035752da7.png"
+style="width:62.0%" alt="image" /></p>
+</div>
+<p><strong>奈奎斯特采样定理</strong>：若 <span
+class="math inline">\(x_a(t)\)</span>
+为<u>带限信号</u>，要想抽样后的信号能够不失真地还原出原信号，则要求
+<span class="math display">\[f_s\ge 2f_h.\]</span>
+当带限信号出现冲激线状频谱（如正弦信号），当 <span
+class="math inline">\(f_s=2f_h\)</span>
+时会产生混叠；若最高频率对应正弦信号，则要求 <span
+class="math inline">\(f_s&gt;2f_h\)</span>。</p>
+<p>若 <span class="math inline">\(x_a(t)\)</span>
+<u>不是带限信号</u>，不能直接采样，否则频谱中超出带限的部分会混叠到
+<span class="math inline">\([-f_s/2,f_s/2]\)</span>
+区间，需要先通过截止频率为 <span class="math inline">\(f_s/2\)</span>
+的防混叠滤波器，再进行频率为 <span class="math inline">\(f_s\)</span>
+的采样。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_dd5266af638fd28342b4ab553d46e815.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<p><strong>能否区分采样频率和采样信号</strong></p>
+<ul>
+<li><p>两个不同频率的模拟正弦信号，使用相同频率采样，可能得到相同序列；</p></li>
+<li><p>同一个模拟正弦信号，使用不同频率采样，也有可能得到相同序列。</p></li>
+</ul>
+<h3 id="带通采样定理">带通采样定理</h3>
+<p><strong>定理 .（带通采样定理）</strong></p>
+<p>设带通信号 <span class="math inline">\(x_a(t)\)</span> 的频谱只落在
+<span class="math inline">\([f_L,f_H]\)</span> 与 <span
+class="math inline">\([-f_H,-f_L]\)</span>，带宽 <span
+class="math display">\[B=f_H-f_L,\]</span> 中心频率 <span
+class="math inline">\(f_c=(f_L+f_H)/2\)</span>。以 <span
+class="math inline">\(f_s\)</span> 采样后，频谱以 <span
+class="math inline">\(f_s\)</span>
+为周期延拓；要求所有副本与原频带不重叠。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_ec2664e2fcef22b516b9cefcd8993819.png"
+style="width:55.0%" alt="image" /></p>
+</div>
+<p>图中 <span class="math inline">\(f_0\)</span> 表示半带宽，即 <span
+class="math inline">\(B=2f_0\)</span>，与本文中心频率 <span
+class="math inline">\(f_c\)</span> 只是记号不同。</p>
+<p><strong>允许的采样率</strong>：令 <span
+class="math inline">\(M=\lfloor f_H/B\rfloor\)</span>，则 <span
+class="math display">\[m=1:\quad f_s\ge 2f_H;\]</span> <span
+class="math display">\[m=2,3,\cdots,M:\quad \frac{2f_H}{m}\le
+f_s\le\frac{2f_L}{m-1}.\]</span> 每一段都是一个可行的采样率区间。由第
+<span class="math inline">\(m\)</span>
+个频谱副本与原频带不重叠的条件整理即可得到上式；当 <span
+class="math inline">\(f_H=MB\)</span> 时，最低采样率取到 <span
+class="math inline">\(2B\)</span>。</p>
+<p><strong>例 .（习题集 9.1：低通与带通抽样定理）</strong></p>
+<p>分别给出低通与带通抽样定理；对带通频带 <span
+class="math inline">\([f_L,f_H]\)</span>，列出全部允许的采样率区间，并画出频谱副本。</p>
+<p><strong>解</strong>：</p>
+<p>(1) 低通抽样：<span
+class="math inline">\(f_s\ge2f_H\)</span>；若最高频率对应正弦分量，取
+<span class="math inline">\(f_s&gt;2f_H\)</span>。</p>
+<p>(2) 带通抽样：带宽 <span class="math inline">\(B=f_H-f_L\)</span>，令
+<span class="math inline">\(M=\lfloor
+f_H/B\rfloor\)</span>，允许的采样率为 <span
+class="math display">\[m=1:\quad f_s\ge2f_H;\qquad
+m=2,3,\cdots,M:\quad \frac{2f_H}{m}\le
+f_s\le\frac{2f_L}{m-1}.\]</span></p>
+<p>(3) 频谱副本：采样后频谱以 <span class="math inline">\(f_s\)</span>
+为周期重复，正频带副本位于 <span
+class="math inline">\(kf_s+[f_L,f_H]\)</span>，负频带副本位于 <span
+class="math inline">\(kf_s-[f_H,f_L]\)</span>（示意见上图）。第 <span
+class="math inline">\(m\)</span> 个副本与原频带不重叠，即得 (2)
+中的分段区间。</p>
+<p>(4) 数值验证：</p>
+<ul>
+<li><p><span class="math inline">\(f_L=1\ \mathrm{kHz}\)</span>、<span
+class="math inline">\(f_H=2\ \mathrm{kHz}\)</span>，<span
+class="math inline">\(B=1\ \mathrm{kHz}\)</span>、<span
+class="math inline">\(M=2\)</span>：<span
+class="math inline">\(m=1\)</span> 要求 <span
+class="math inline">\(f_s\ge4\ \mathrm{kHz}\)</span>，<span
+class="math inline">\(m=2\)</span> 要求 <span class="math inline">\(2\
+\mathrm{kHz}\le f_s\le2\ \mathrm{kHz}\)</span>，故 <span
+class="math inline">\(f_s=2B=2\ \mathrm{kHz}\)</span> 可取；</p></li>
+<li><p><span class="math inline">\(f_L=200\ \mathrm{Hz}\)</span>、<span
+class="math inline">\(f_H=2.4\ \mathrm{kHz}\)</span>，<span
+class="math inline">\(B=2.2\ \mathrm{kHz}\)</span>、<span
+class="math inline">\(M=1\)</span>：只能取 <span
+class="math inline">\(m=1\)</span>，<span
+class="math inline">\(f_s\ge4.8\ \mathrm{kHz}\)</span>。可见 <span
+class="math inline">\(f_L&lt;B\)</span> 时最低速率仍是 <span
+class="math inline">\(2f_H\)</span>，带通采样不总能降到 <span
+class="math inline">\(2B\)</span>。</p></li>
+</ul>
+<p><strong>保护带法</strong>：工程上常把频带上、下端各留保护带，按 <span
+class="math inline">\(B_0\)</span> 划分频段，使 <span
+class="math display">\[(k-1)B_0\le f_L,\qquad f_H\le kB_0,\]</span> 取
+<span class="math inline">\(f_s=2B_0\)</span>。保护带越大，允许的 <span
+class="math inline">\(f_s\)</span> 越高，但抗混叠滤波器越容易实现。</p>
+<h2 id="采样综合题目">采样综合题目</h2>
+<p><strong>例 .（采样综合题）</strong></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_cc00518929f8aaf2ea822ad9546b1c55.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<p>采样等价于两步：</p>
+<ul>
+<li><p>第一步，连续时间信号 <span class="math inline">\(x_a(t)\)</span>
+点乘抽样序列 <span
+class="math inline">\(\delta_T(t)\)</span>，在频域上等价为进行周期为
+<span class="math inline">\(\Omega_s\)</span> 的延拓，并且幅值变为原来的
+<span class="math inline">\(1/T_s\)</span>。</p></li>
+<li><p>第二步，取 <span
+class="math inline">\(x[n]=\hat{x}_a(nT)=x_a(nT)\)</span>，等价为取
+<span class="math inline">\(-\Omega_s/2\sim\Omega_s/2\)</span>
+的部分，频谱 <span class="math inline">\(\Omega_s/2\)</span> 点映射到
+<span class="math inline">\(\pi\)</span>。</p></li>
+</ul>
+<p>从频谱图上分析，可以记为：<span
+class="math inline">\(\boldsymbol{[-\pi/T,\pi/T]}\)</span> 的部分扩大
+<span class="math inline">\(T\)</span> 倍到达 <span
+class="math inline">\(\boldsymbol{[-\pi,\pi]}\)</span>，并且幅值相应缩小
+<span class="math inline">\(T\)</span> 倍。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_3879b7e884b9a9c3696b134e77417dfa.png"
+style="width:40.0%" alt="image" /></p>
+</div>
+<p><strong><u>例题</u></strong>：</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_76725aab05098f778d0fc9d9529eaa31.png"
+style="width:82.0%" alt="image" /></p>
+</div>
+<p><strong><u>例题</u></strong>：</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_10080a30d2afb55b112d13eedaaf3fd8.png"
+style="width:92.0%" alt="image" /></p>
+</div>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_6acaaa466be9a3aebc62c18be8ea8355.png"
+style="width:98.0%" alt="image" /></p>
+</div>
+<p>序列 <span
+class="math inline">\(x[n]=\cos\left(\dfrac{\pi}{5}n\right),\
+-\infty&lt;n&lt;+\infty\)</span> 是对模拟信号 <span
+class="math inline">\(x_c(t)=\cos(\Omega_0t)\)</span>
+采样得到的，采样率为 <span class="math inline">\(1000\
+\mathrm{Hz}\)</span>，那么 <span class="math inline">\(\Omega_0\)</span>
+的取值不可能是（）</p>
+<ul>
+<li><p><span class="math inline">\(200\pi\)</span></p></li>
+<li><p><span class="math inline">\(2200\pi\)</span></p></li>
+<li><p><span class="math inline">\(1800\pi\)</span></p></li>
+<li><p><span class="math inline">\(3200\pi\)</span></p></li>
+</ul>
+<p>代入 <span
+class="math display">\[x[n]=x_c(nT)=\cos\left(\frac{\Omega_0}{1000}n\right)=\cos\left(-\frac{\Omega_0}{1000}n\right),\]</span>
+<span class="math display">\[\frac{\Omega_0}{1000}=2k\pi+\frac{\pi}{5}\
+\Rightarrow\ \Omega_0=2000k\pi+200\pi,\]</span> <span
+class="math display">\[\frac{\Omega_0}{1000}=-2k\pi-\frac{\pi}{5}\
+\Rightarrow\ \Omega_0=-2000k\pi-200\pi.\]</span></p>
+<p>判断有无混叠，看 <span class="math inline">\(\cos[\omega n]\)</span>
+中 <span class="math inline">\(\omega\)</span> 是否处于 <span
+class="math inline">\([-\pi,\pi]\)</span> 区间。</p>
+<h2 class="unnumbered" id="章末往年题-4">章末往年题</h2>
+<ol>
+<li><div id="pq:p2q1">
+
+</div>
+<p>（2020）写出低通与带通抽样条件，并判断仅根据“信号带宽”给出的采样率是否必然无混叠。</p>
+<p><a href="#pa:p2q1"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p2q3">
+
+</div>
+<p>（2025）带通 <span class="math inline">\(200\
+\mathrm{Hz}\)</span>—<span class="math inline">\(2.4\
+\mathrm{kHz}\)</span>，<span class="math inline">\(f_s=6\
+\mathrm{kHz}\)</span>，写出 DTFT 在 <span
+class="math inline">\([-\pi,\pi]\)</span> 的支撑。</p>
+<p><a href="#pa:p2q3"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p2q4">
+
+</div>
+<p>（2023）<span class="math inline">\(x_a(t)=0.9\cos(2\pi
+3t)+0.7\cos(2\pi t)\)</span>，<span class="math inline">\(f_s=8\
+\mathrm{Hz}\)</span>，取 16 点，求 16 点 DFT 并标谱线幅度。</p>
+<p><a href="#pa:p2q4"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p2q5">
+
+</div>
+<p>（未标注）录音 16 kHz，语音 300 Hz—3.4 kHz，干扰 15 kHz 与 40
+kHz。求数字频率与混叠频率，解释啸叫与失真，说明抗混叠滤波器。</p>
+<p><a href="#pa:p2q5"><strong>查看解答</strong></a></p></li>
+</ol>
+<h1 id="第六部分iir-与-fir-滤波器设计">第六部分IIR 与 FIR
+滤波器设计</h1>
+<h2 id="iir-滤波器设计">IIR 滤波器设计</h2>
+<p><strong>定义 .（IIR 滤波器设计指标与模拟原型）</strong></p>
+<h3 id="理想滤波器频谱图">理想滤波器频谱图</h3>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_a42ff99e0a673d23c9b75d59f60cde92.png"
+style="width:40.0%" alt="image" /></p>
+</div>
+<h3 id="滤波器指标">滤波器指标</h3>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_89821c12187e7a059a8a9c3a22ed23d4.png"
+style="width:46.0%" alt="image" /></p>
+</div>
+<ul>
+<li><p><span
+class="math inline">\(\omega_p\)</span>：通带截止数字频率，通带内 <span
+class="math inline">\(1-\delta_1\le\lvert
+H(e^{j\omega})\rvert\le1\)</span>；</p></li>
+<li><p><span
+class="math inline">\(\omega_{st}\)</span>：阻带截止数字频率，阻带内
+<span class="math inline">\(\lvert
+H(e^{j\omega})\rvert\le\delta_2\)</span>；</p></li>
+<li><p><span class="math inline">\(R_p\)</span>：通带允许的最大衰减
+<span class="math inline">\(=-20\lg(1-\delta_1)\)</span>；</p></li>
+<li><p><span class="math inline">\(A_{st}\)</span>：阻带允许的最小衰减
+<span class="math inline">\(=-20\lg(\delta_2)\)</span>。</p></li>
+</ul>
+<h3 id="模拟巴特沃斯低通滤波器">模拟巴特沃斯低通滤波器</h3>
+<p><strong>定理 .（巴特沃斯低通滤波器）</strong></p>
+<p><span class="math display">\[\lvert
+H_a(j\Omega)\rvert=\frac{1}{\sqrt{1+\left(\frac{\Omega}{\Omega_c}\right)^{2N}}}.\]</span></p>
+<ul>
+<li><p><span class="math inline">\(N\)</span>：滤波器阶数；</p></li>
+<li><p><span class="math inline">\(\Omega_c\)</span>：<span
+class="math inline">\(3\ \mathrm{dB}\)</span> 频率。</p></li>
+</ul>
+<p>选取截止频率 <span
+class="math inline">\(\Omega_c=0.5\pi\)</span>，绘图如下：</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_9b45ecf3d4ce34ebd4aaa011e6fb52cf.png"
+style="width:80.0%" alt="image" /></p>
+</div>
+<ul>
+<li><p><span class="math inline">\(\Omega=0\)</span> 时，<span
+class="math inline">\(\lvert H_a(j0)\rvert=1\)</span>，无衰减；</p></li>
+<li><p><span class="math inline">\(\Omega=\Omega_c\)</span> 时，<span
+class="math inline">\(\lvert
+H_a(j\Omega_c)\rvert=1/\sqrt{2}\)</span>，对应 <span
+class="math inline">\(R_c=3\ \mathrm{dB}\)</span> 通带最大衰减。对不同
+<span class="math inline">\(N\)</span>，<span
+class="math inline">\(R_c\)</span> 不变，因此有 <span
+class="math inline">\(3\ \mathrm{dB}\)</span> 不变性；</p></li>
+<li><p>通带 <span class="math inline">\(0\le\Omega\le\Omega_c\)</span>
+内为最平幅度特性，因为 <span class="math inline">\(\lvert
+H_a(j\Omega)\rvert^2\)</span> 在 <span
+class="math inline">\(\Omega=0\)</span> 处的前 <span
+class="math inline">\(2N-1\)</span> 阶导数为零。</p></li>
+</ul>
+<p><strong>归一化的巴特沃斯滤波器</strong> <span
+class="math display">\[\lvert
+H_{an}(j\Omega)\rvert=\frac{1}{\sqrt{1+\Omega^{2N}}}.\]</span>
+一般通过查表法获取归一化巴特沃斯滤波器的系统函数，然后<u>去归一化</u>：
+<span
+class="math display">\[H_a(s)=H_{an}\left(\frac{s}{\Omega_c}\right).\]</span></p>
+<p><strong>稳定性</strong>。由幅频特性可得 <span
+class="math display">\[H_a(s)H_a(-s)=\frac{1}{1+\left(\dfrac{s}{j\Omega_c}\right)^{2N}}
+=\frac{1}{1+(-1)^N\left(\dfrac{s}{\Omega_c}\right)^{2N}},\]</span>
+其极点满足 <span
+class="math display">\[\left(\dfrac{s}{\Omega_c}\right)^{2N}=(-1)^{N+1},\]</span>
+即 <span class="math inline">\(2N\)</span> 个极点均匀分布在半径 <span
+class="math inline">\(\Omega_c\)</span> 的圆上，间隔 <span
+class="math inline">\(\pi/N\)</span>，关于虚轴成对镜像，虚轴上没有极点。取<u>左半平面</u>的
+<span class="math inline">\(N\)</span> 个极点即得因果稳定的 <span
+class="math inline">\(H_a(s)\)</span>。去归一化 <span
+class="math inline">\(s\to s/\Omega_c\)</span>
+只改变极点模长、不改变所在半平面；后续频带变换把虚轴映射到虚轴、左半平面映射到左半平面，因此高通、带通、带阻滤波器同样稳定。</p>
+<p><strong><span class="math inline">\(N,\Omega_c\)</span>
+参数设计</strong></p>
+<p>首先定性分析：<span class="math inline">\(N\)</span>
+越大，滤波器越接近理想滤波器，但越难以实现。因此先找最小符合要求的 <span
+class="math inline">\(N\)</span>，再根据 <span
+class="math inline">\(N\)</span> 选择 <span
+class="math inline">\(\Omega_c\)</span>。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_ed15a886d73ffd0070a93f13d9361744.png"
+style="width:46.0%" alt="image" /></p>
+</div>
+<p>定义 <span class="math inline">\(\Omega_p\)</span>
+为通带截止频率、<span class="math inline">\(\Omega_{st}\)</span>
+为阻带截止频率。根据图中关系： <span
+class="math display">\[R_p\ge-20\lg\lvert H_a(j\Omega_p)\rvert,\qquad
+A_{st}\le-20\lg\lvert H_a(j\Omega_{st})\rvert.\]</span> 重写为 <span
+class="math display">\[-20\lg\lvert H_a(j\Omega_p)\rvert
+=\underbrace{10\lg\left(1+\left(\frac{\Omega_p}{\Omega_c}\right)^{2N}\right)\le
+R_p}_{\Rightarrow\ (\Omega_p/\Omega_c)^{2N}\le10^{0.1R_p}-1},\]</span>
+<span class="math display">\[-20\lg\lvert H_a(j\Omega_{st})\rvert
+=\underbrace{10\lg\left(1+\left(\frac{\Omega_{st}}{\Omega_c}\right)^{2N}\right)\ge
+A_s}_{\Rightarrow\
+(\Omega_{st}/\Omega_c)^{2N}\ge10^{0.1A_s}-1},\]</span> 即 <span
+class="math display">\[\frac{10^{0.1A_s}-1}{10^{0.1R_p}-1}\le\left(\frac{\Omega_{st}}{\Omega_p}\right)^{2N}.\]</span>
+因此 <span
+class="math display">\[\boxed{N\ge\frac{\lg\left(\dfrac{10^{0.1A_s}-1}{10^{0.1R_p}-1}\right)}{2\lg(\Omega_{st}/\Omega_p)}}.\]</span>
+为确定 <span class="math inline">\(\Omega_c\)</span>，利用不等式 <span
+class="math display">\[(\Omega_p/\Omega_c)^{2N}\le10^{0.1R_p}-1
+\ \Rightarrow\
+\Omega_c\ge\underbrace{\Omega_p/\sqrt[2N]{10^{0.1R_p}-1}}_{\doteq\Omega_{cp}},\]</span>
+一般取 <span class="math inline">\(\Omega_c=\Omega_{cp}\)</span>。</p>
+<blockquote>
+<p><strong>设计模拟低通滤波器</strong>的步骤：</p>
+<ol>
+<li><p>确定指标 <span
+class="math inline">\(\Omega_s,\Omega_p,A_s,R_p\)</span>；</p></li>
+<li><p>根据指标确定巴特沃斯滤波器参数 <span
+class="math inline">\(N,\Omega_c\)</span>；</p></li>
+<li><p>根据滤波器阶数确定归一化巴特沃斯滤波器的系统函数；</p></li>
+<li><p>去归一化。</p></li>
+</ol>
+</blockquote>
+<p><strong>四种常用模拟低通滤波器</strong></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">滤波器类型</th>
+<th style="text-align: center;">通带</th>
+<th style="text-align: center;">阻带</th>
+<th style="text-align: center;">过渡带</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">巴特沃斯（Butterworth）</td>
+<td style="text-align: center;">平坦</td>
+<td style="text-align: center;">平坦</td>
+<td style="text-align: center;">最宽</td>
+</tr>
+<tr>
+<td style="text-align: center;">切比雪夫 I 型（Chebyshev I）</td>
+<td style="text-align: center;">有波纹</td>
+<td style="text-align: center;">平坦</td>
+<td style="text-align: center;">较窄</td>
+</tr>
+<tr>
+<td style="text-align: center;">切比雪夫 II 型（Chebyshev II）</td>
+<td style="text-align: center;">平坦</td>
+<td style="text-align: center;">有波纹</td>
+<td style="text-align: center;">较窄</td>
+</tr>
+<tr>
+<td style="text-align: center;">椭圆（Elliptical）</td>
+<td style="text-align: center;">有波纹</td>
+<td style="text-align: center;">有波纹</td>
+<td style="text-align: center;">最窄</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>规律：更多的波纹对应更窄的过渡带；同样指标下，椭圆滤波器所需阶数最低，巴特沃斯最高。</p>
+<h3 id="频带转换">频带转换</h3>
+<p><strong>定理 .（模拟频带转换）</strong></p>
+<p><strong>频带变换</strong>将<u>归一化模拟低通滤波器</u>（<span
+class="math inline">\(\overline{\Omega}_p=1\)</span>）转换为<u>模拟低通、高通、带通、带阻滤波器</u>。</p>
+<p><strong>实现</strong>：设计变换函数 <span
+class="math inline">\(G\)</span>，满足 <span
+class="math display">\[H_{an}(\overline{s})\overset{\overline{s}=G(s)}{\longleftrightarrow}H_a(s),
+\qquad
+H_{an}(j\overline{\Omega})\overset{j\overline{\Omega}=G(j\Omega)}{\longleftrightarrow}H_a(j\Omega).\]</span></p>
+<p><strong>频带变换函数的要求</strong></p>
+<ul>
+<li><p><span class="math inline">\(G\)</span> 是有理函数；</p></li>
+<li><p>变换不能改变稳定性，需要满足纯虚数条件，即映射虚轴到虚轴：<span
+class="math inline">\(G(\text{虚数})=\text{虚数}\)</span>。</p></li>
+</ul>
+<p>令带宽和中心频率表示为 <span
+class="math display">\[B_p=\Omega_{p1}-\Omega_{p2},\qquad
+\Omega_{p0}=\sqrt{\Omega_{p1}\Omega_{p2}},\]</span> <span
+class="math display">\[B_s=\Omega_{st1}-\Omega_{st2},\qquad
+\Omega_{st0}=\sqrt{\Omega_{st1}\Omega_{st2}}.\]</span></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">类型</th>
+<th style="text-align: center;"><span class="math inline">\(s\)</span>
+变换</th>
+<th style="text-align: center;"><span
+class="math inline">\(\Omega\)</span> 变换</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">截止频率 <span
+class="math inline">\(\Omega_p\)</span> 低通</td>
+<td style="text-align: center;"><span
+class="math inline">\(\overline{s}=\dfrac{s}{\Omega_p}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\overline{\Omega}=\dfrac{\Omega}{\Omega_p}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">截止频率 <span
+class="math inline">\(\Omega_p\)</span> 高通</td>
+<td style="text-align: center;"><span
+class="math inline">\(\overline{s}=\dfrac{\Omega_p}{s}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\overline{\Omega}=-\dfrac{\Omega_p}{\Omega}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\Omega_{p1}\sim\Omega_{p2}\)</span> 带通</td>
+<td style="text-align: center;"><span
+class="math inline">\(\overline{s}=\dfrac{s^2+\Omega_{p0}^2}{B_ps}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\overline{\Omega}=\dfrac{\Omega^2-\Omega_{p0}^2}{B_p\Omega}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(\Omega_{st1}\sim\Omega_{st2}\)</span> 带阻</td>
+<td style="text-align: center;"><span
+class="math inline">\(\overline{s}=\dfrac{\overline{\Omega}_{st}B_ss}{s^2+\Omega_{st0}^2}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\overline{\Omega}=\dfrac{\overline{\Omega}_{st}B_s\Omega}{\Omega_{st0}^2-\Omega^2}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>带通滤波器 <span
+class="math inline">\(\overline{\Omega}_{st}\)</span>
+的确定</strong></p>
+<p>因为 <span class="math inline">\(\Omega_{p1},\Omega_{p2}\)</span>
+均映射到 <span
+class="math inline">\(\overline{\Omega}_p=1\)</span>，所以只需确定 <span
+class="math inline">\(\overline{\Omega}_{st}\)</span>。计算 <span
+class="math display">\[\overline{\Omega}_{st1}=G(\Omega_{st1}),\qquad
+\overline{\Omega}_{st2}=G(\Omega_{st2}),\]</span> 然后取 <span
+class="math display">\[\overline{\Omega}_{st}=\min\left\{\lvert\overline{\Omega}_{st1}\rvert,\lvert\overline{\Omega}_{st2}\rvert\right\}.\]</span>
+需要取绝对值，因为分别对应正、负频率；当更小的阻带截止频率满足时，更大的阻带截止频率一定满足，所以取较小者。</p>
+<p><strong>带阻滤波器 <span
+class="math inline">\(\overline{\Omega}_{st}\)</span>
+的确定</strong></p>
+<p>频带映射函数中存在未知数 <span
+class="math inline">\(\overline{\Omega}_{st}\)</span>，可以通过 <span
+class="math inline">\(\Omega_{p1},\Omega_{p2}\)</span> 映射到 <span
+class="math inline">\(\overline{\Omega}_p=1\)</span> 来确定： <span
+class="math display">\[\overline{\Omega}_{p1}=G(\Omega_{p1}),\qquad
+\overline{\Omega}_{p2}=G(\Omega_{p2}),\]</span> <span
+class="math display">\[\overline{\Omega}_p=\max\left\{\lvert\overline{\Omega}_{p1}\rvert,\lvert\overline{\Omega}_{p2}\rvert\right\}=1=\frac{1}{\overline{\Omega}_{st}}\overline{\Omega}_{st}.\]</span></p>
+<blockquote>
+<p><strong>设计模拟高通/带通/带阻滤波器</strong>的步骤：</p>
+<ol>
+<li><p>确定模拟指标；</p></li>
+<li><p>确定归一化低通滤波器所需满足的指标 <span
+class="math inline">\(\overline{\Omega}_p,\overline{\Omega}_{st}\)</span>（高通直接利用
+<span
+class="math inline">\(\overline{\Omega}=-\Omega_p/\Omega\)</span>，带通、带阻参见上表）；</p></li>
+<li><p>根据 <span
+class="math inline">\(\overline{\Omega}_p,\overline{\Omega}_{st}\)</span>
+确定原型巴特沃斯滤波器参数 <span
+class="math inline">\(N,\overline{\Omega}_c\)</span>；</p></li>
+<li><p>通过查表法确定 <span
+class="math inline">\(H_{an}(\overline{s})\)</span>；</p></li>
+<li><p>去归一化 <span
+class="math inline">\(H_a(\overline{s})=H_{an}(\overline{s}/\overline{\Omega}_c)\)</span>；</p></li>
+<li><p>通过变换函数进行频带变换。</p></li>
+</ol>
+</blockquote>
+<p><strong>例 .（模拟低通到带通的谱变换（自拟））</strong></p>
+<p>设计模拟带通滤波器，通带为 <span class="math inline">\(1\sim2\
+\mathrm{kHz}\)</span>，阻带在 <span class="math inline">\(0.8\
+\mathrm{kHz}\)</span> 以下与 <span class="math inline">\(2.5\
+\mathrm{kHz}\)</span> 以上；通带最大衰减 <span class="math inline">\(1\
+\mathrm{dB}\)</span>，阻带最小衰减 <span class="math inline">\(20\
+\mathrm{dB}\)</span>。采用归一化巴特沃斯低通原型经模拟谱变换实现。</p>
+<p>(1) 求通带带宽 <span class="math inline">\(B_p\)</span> 与中心频率
+<span class="math inline">\(\Omega_{p0}\)</span>；</p>
+<p>(2) 写出低通到带通的频率映射，并求等效低通原型的阻带截止频率 <span
+class="math inline">\(\overline{\Omega}_{st}\)</span>；</p>
+<p>(3) 求原型的最小阶数 <span class="math inline">\(N\)</span>。</p>
+<p><strong>解</strong>。</p>
+<p>(1) 取 <span class="math inline">\(\Omega_{p1}=2\pi\times1\
+\mathrm{kHz}\)</span>、<span
+class="math inline">\(\Omega_{p2}=2\pi\times2\ \mathrm{kHz}\)</span>，则
+<span
+class="math display">\[B_p=\Omega_{p2}-\Omega_{p1}=2\pi\times10^3,\qquad
+\Omega_{p0}=\sqrt{\Omega_{p1}\Omega_{p2}}=2\pi\sqrt2\times10^3.\]</span></p>
+<p>(2) 低通到带通的映射为 <span
+class="math display">\[\overline{\Omega}=\frac{\Omega^2-\Omega_{p0}^2}{B_p\Omega}.\]</span>
+将 <span
+class="math inline">\(\Omega_{st1}=0.8\times2\pi\times10^3\)</span>、<span
+class="math inline">\(\Omega_{st2}=2.5\times2\pi\times10^3\)</span>
+代入，以 <span class="math inline">\(2\pi\times10^3\)</span>
+为频率单位，得 <span
+class="math display">\[\overline{\Omega}_{st1}=\frac{0.8^2-2}{0.8}=-1.7,\qquad
+\overline{\Omega}_{st2}=\frac{2.5^2-2}{2.5}=1.7,\]</span> 故 <span
+class="math display">\[\overline{\Omega}_{st}=\min\{1.7,1.7\}=1.7.\]</span>
+负值对应负频率，取绝对值后两侧对称，因此两个阻带边界映射到同一个原型阻带截止频率。</p>
+<p>(3) 归一化原型满足 <span
+class="math inline">\(\overline{\Omega}_p=1\)</span>，由阶数公式 <span
+class="math display">\[N\ge
+\frac{\lg\left(\dfrac{10^{0.1A_s}-1}{10^{0.1R_p}-1}\right)}
+{2\lg(\overline{\Omega}_{st}/\overline{\Omega}_p)}
+=
+\frac{\lg\left(\dfrac{10^{2}-1}{10^{0.1}-1}\right)}{2\lg1.7}
+\approx
+\frac{\lg382.4}{0.4609}
+\approx5.6,\]</span> 取 <span class="math inline">\(N=6\)</span>。得到
+<span class="math inline">\(N,\overline{\Omega}_c\)</span>
+后，按查表、去归一化、最后作上述带通变换即可得到 <span
+class="math inline">\(H_a(s)\)</span>。</p>
+<h3 id="模数映射">模数映射</h3>
+<p><strong>定理 .（脉冲响应不变法）</strong></p>
+<p>模数映射：从 <span class="math inline">\(s\)</span> 域映射到 <span
+class="math inline">\(z\)</span> 域，牵扯到抽样时间 <span
+class="math inline">\(T\)</span>。</p>
+<ul>
+<li><p>冲激不变法：单位冲激响应 <span
+class="math inline">\(h_a(t)\Rightarrow h(n)\)</span>；</p></li>
+<li><p>双线性法：系统函数 <span class="math inline">\(H(s)\Rightarrow
+H(z)\)</span>。</p></li>
+</ul>
+<p>映射要求：</p>
+<ul>
+<li><p><span class="math inline">\(s\)</span> 域虚轴映射到 <span
+class="math inline">\(z\)</span> 域单位圆；</p></li>
+<li><p><span class="math inline">\(s\)</span> 域虚轴左边映射到 <span
+class="math inline">\(z\)</span> 域单位圆内部；</p></li>
+<li><p><span class="math inline">\(s\)</span> 域虚轴右边映射到 <span
+class="math inline">\(z\)</span> 域单位圆外部。</p></li>
+</ul>
+<p><strong>冲激不变法</strong></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_9b814a6141be34a7b7ad48058391e759.png"
+style="width:82.0%" alt="image" /></p>
+</div>
+<p><span class="math display">\[H_a(s)=\sum_{k=1}^{N}\frac{A_kT}{s-s_k}
+\ \Rightarrow\
+H(z)=\sum_{k=1}^{N}\frac{A_kT}{1-e^{s_kT}z^{-1}}.\]</span>
+由极点关系推出 <span
+class="math inline">\(z=e^{sT}\)</span>；由采样关系推出频率关系 <span
+class="math inline">\(\omega=\Omega
+T\)</span>（模拟频率与数字频率成线性关系）。</p>
+<ul>
+<li><p>存在<u>混叠失真</u>，因为 <span class="math inline">\(s\)</span>
+平面和 <span class="math inline">\(z\)</span>
+平面并非一一对应，极点对应而零点不对应；</p></li>
+<li><p>模拟滤波器频率响应带限于 <span
+class="math inline">\(\dfrac{\Omega_s}{2}=\dfrac{\pi}{T}\)</span>
+内时无混叠；</p></li>
+<li><p>不能用于高通和带阻滤波器，因为高频段会混叠到 <span
+class="math inline">\([-\pi/T,\pi/T]\)</span>
+低频段。设计低通、带通时需要保证 <span class="math inline">\(T\)</span>
+足够小，使高频段混叠影响很小。</p></li>
+</ul>
+<p><strong>双线性变换法</strong></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_d68fbb5c2632e1464ea6d73b34d37bf0.png"
+style="width:78.0%" alt="image" /></p>
+</div>
+<p>使用 <span
+class="math inline">\(\Omega=\tan\left(\dfrac{\Omega_1T}{2}\right)\)</span>
+将整个 <span class="math inline">\(\sigma+j\Omega\)</span> 平面映射到
+<span class="math inline">\(\sigma+j\Omega_1\)</span> 平面，其中 <span
+class="math inline">\(\Omega_1\)</span> 取值 <span
+class="math inline">\(-\pi/T,\pi/T\)</span>。 <span
+class="math display">\[\boxed{s=\frac{1-z^{-1}}{1+z^{-1}}},\qquad
+\boxed{z=\frac{1+s}{1-s}}.\]</span> 在低频段， <span
+class="math display">\[\Omega=c\tan\left(\frac{\omega}{2}\right)\approx
+c\frac{\omega}{2}=\frac{\omega}{T}.\]</span> 引入线性变换常数 <span
+class="math inline">\(c=2/T\)</span>，则 <span
+class="math display">\[\boxed{s=\frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}},\qquad
+\boxed{z=\frac{T/2+s}{T/2-s}},\qquad
+\boxed{\Omega=\frac{2}{T}\tan\left(\frac{\omega}{2}\right)}.\]</span>
+因为幅频响应存在畸变，数字频率和模拟频率不是线性关系，所以需要先把数字指标
+<span class="math inline">\(\omega\)</span> 变换为模拟指标 <span
+class="math inline">\(\Omega\)</span>，才能设计滤波器。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_912df5cc738d25b2355dc6ce0356a6c6.png"
+style="width:62.0%" alt="image" /></p>
+</div>
+<blockquote>
+<p><strong>设计数字高通/带通/带阻滤波器</strong>的步骤：</p>
+<ol>
+<li><p>通过 <span class="math inline">\(\omega=\Omega T\)</span>
+确定对应的数字指标；</p></li>
+<li><p>通过频率预畸 <span
+class="math inline">\(\Omega&#39;=\dfrac{2}{T}\tan\dfrac{\omega}{2}\)</span>
+变换成<u>低通模拟指标</u>；</p></li>
+<li><p>确定归一化低通滤波器所需满足的指标 <span
+class="math inline">\(\overline{\Omega}_p,\overline{\Omega}_{st}\)</span>；</p></li>
+<li><p>根据 <span
+class="math inline">\(\overline{\Omega}_p,\overline{\Omega}_{st}\)</span>
+确定原型巴特沃斯滤波器参数 <span
+class="math inline">\(N,\overline{\Omega}_c\)</span>；</p></li>
+<li><p>通过查表法确定 <span
+class="math inline">\(H_{an}(\overline{s})\)</span>；</p></li>
+<li><p>去归一化 <span
+class="math inline">\(H_a(\overline{s})=H_{an}(\overline{s}/\overline{\Omega}_c)\)</span>；</p></li>
+<li><p>通过变换函数进行频带变换；</p></li>
+<li><p>双线性变换 <span
+class="math inline">\(H(z)=H(s)\Big|_{s=\frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}}\)</span>。</p></li>
+</ol>
+</blockquote>
+<h3 id="模数直接变换">模数直接变换</h3>
+<p><strong>定理 .（双线性变换法）</strong></p>
+<p>之前需要两步（双线性变换＋频带变换），现在可以合并成一步，直接使用模数直接变换。</p>
+<p><strong>模拟低通到数字低通</strong></p>
+<ul>
+<li><p>变换关系：<span class="math inline">\(\displaystyle
+s=\frac{1-z^{-1}}{1+z^{-1}},\quad z=\frac{1+s}{1-s}\)</span>；</p></li>
+<li><p>频率关系：<span
+class="math inline">\(\Omega=\tan(\omega/2)\)</span>；</p></li>
+<li><p>通带截止频率关系：<span
+class="math inline">\(\Omega_p=\tan(\omega_p/2)\)</span>。</p></li>
+</ul>
+<p><strong>模拟低通到数字高通</strong></p>
+<p>相当于 <span class="math inline">\(z\leftarrow-z\)</span>。</p>
+<ul>
+<li><p>变换关系：<span class="math inline">\(\displaystyle
+s=\frac{1+z^{-1}}{1-z^{-1}}\)</span>；</p></li>
+<li><p>频率关系：<span
+class="math inline">\(\Omega=\cot(\omega/2)\)</span>；</p></li>
+<li><p>截止频率关系：<span
+class="math inline">\(\Omega_p=\cot(\omega_p/2)\)</span>。</p></li>
+</ul>
+<p><strong>模拟低通到数字带通</strong></p>
+<p>中心频率设为 <span class="math inline">\(\omega_0\)</span>，希望原来
+<span class="math inline">\(\Omega=0\)</span> 点映射到 <span
+class="math inline">\(\omega_0\)</span> 点，并符合 <span
+class="math inline">\(\omega_{p1},\omega_{p2}\)</span> 的条件。</p>
+<ul>
+<li><p>中心频率：<span
+class="math inline">\(\displaystyle\cos\omega_0=\frac{\sin(\omega_{p2}+\omega_{p1})}{\sin\omega_{p2}+\sin\omega_{p1}}\)</span>；</p></li>
+<li><p>变换关系：<span class="math inline">\(\displaystyle
+s=\frac{1-2z^{-1}\cos\omega_0+z^{-2}}{1-z^{-2}}\)</span>；</p></li>
+<li><p>频率关系：<span
+class="math inline">\(\displaystyle\Omega=\frac{\cos\omega_0-\cos\omega}{\sin\omega}\)</span>；</p></li>
+<li><p>截止频率关系： <span
+class="math display">\[\Omega_{p/st}=\frac{\cos\omega_0-\cos\omega_{p/st}}{\sin\omega_{p/st}}.\]</span>
+<span class="math inline">\(\Omega_p\)</span> 通过 <span
+class="math inline">\(\omega_{p1},\omega_{p2}\)</span> 计算相同；通过
+<span class="math inline">\(\omega_{st1},\omega_{st2}\)</span> 计算
+<span
+class="math inline">\(\Omega_{st}\)</span>，取约束更强的，即绝对值更小的
+<span class="math inline">\(\Omega_{st}\)</span>。</p></li>
+</ul>
+<p><strong>模拟低通到数字带阻</strong></p>
+<ul>
+<li><p>中心频率：<span
+class="math inline">\(\displaystyle\cos\omega_0=\frac{\sin(\omega_{st2}+\omega_{st1})}{\sin\omega_{st2}+\sin\omega_{st1}}\)</span>；</p></li>
+<li><p>变换关系：<span class="math inline">\(\displaystyle
+s=\frac{1-z^{-2}}{1-2z^{-1}\cos\omega_0+z^{-2}}\)</span>（取倒数）；</p></li>
+<li><p>频率关系：<span
+class="math inline">\(\displaystyle\Omega=\frac{\sin\omega}{-\cos\omega_0+\cos\omega}\)</span>；</p></li>
+<li><p>截止频率关系： <span
+class="math display">\[\Omega_{p/st}=\frac{\sin\omega_{p/st}}{-\cos\omega_0+\cos\omega_{p/st}}.\]</span>
+<span class="math inline">\(\Omega_{st}\)</span> 通过 <span
+class="math inline">\(\omega_{st1},\omega_{st2}\)</span> 计算相同；通过
+<span class="math inline">\(\omega_{p1},\omega_{p2}\)</span> 计算 <span
+class="math inline">\(\Omega_p\)</span>，取约束更强的，即绝对值更大的
+<span class="math inline">\(\Omega_p\)</span>。</p></li>
+</ul>
+<blockquote>
+<p><strong>更快速地设计数字高通/带通/带阻滤波器</strong>的步骤：</p>
+<ol>
+<li><p>确定模拟指标，通过 <span class="math inline">\(\omega=\Omega
+T\)</span> 确定数字指标；</p></li>
+<li><p>确定中心频率 <span
+class="math inline">\(\omega_0\)</span>，进行频率预畸，直接将数字指标变换到模拟指标，计算
+<span class="math inline">\(\Omega_p,\Omega_{st}\)</span>；</p></li>
+<li><p>根据 <span class="math inline">\(\Omega_p,\Omega_{st}\)</span>
+确定原型巴特沃斯滤波器参数 <span
+class="math inline">\(N,\Omega_c\)</span>；</p></li>
+<li><p>通过查表法确定 <span
+class="math inline">\(H_{an}(s)\)</span>；</p></li>
+<li><p>去归一化 <span
+class="math inline">\(H_a(s)=H_{an}(s/\Omega_c)\)</span>；</p></li>
+<li><p>进行模数直接变换。</p></li>
+</ol>
+</blockquote>
+<h2 id="fir-滤波器设计">FIR 滤波器设计</h2>
+<p><strong>定义 .（FIR 滤波器设计）</strong></p>
+<h3 id="线性相位-fir-滤波器">线性相位 FIR 滤波器</h3>
+<p><strong>定理 .（线性相位 FIR 滤波器）</strong></p>
+<p>当单位抽样响应 <span class="math inline">\(h(n),\ 0\le n\le
+N-1\)</span> 为<u>实数</u>且满足</p>
+<ul>
+<li><p>偶对称性：<span class="math inline">\(h(n)=h(N-1-n),\ 0\le n\le
+N-1\)</span>；或</p></li>
+<li><p>奇对称性：<span class="math inline">\(h(n)=-h(N-1-n),\ 0\le n\le
+N-1\)</span>，</p></li>
+</ul>
+<p>则系统频率响应是严格线性的，即 <span class="math inline">\(\arg
+H(e^{j\omega})=\alpha\omega\)</span>。</p>
+<p><strong>偶对称线性相位证明</strong></p>
+<p>代入 <span class="math inline">\(h(n)=h(N-1-n)\)</span>， <span
+class="math display">\[\begin{aligned}
+H(z)&amp;=\sum_{n=0}^{N-1}h(n)z^{-n}
+=\sum_{n=0}^{N-1}h(N-1-n)z^{-n}\\
+&amp;=z^{-(N-1)}\sum_{n=0}^{N-1}h(N-1-n)z^{N-1-n}
+=z^{-(N-1)}H(z^{-1}).
+\end{aligned}\]</span> 于是 <span class="math display">\[\begin{aligned}
+H(z)&amp;=\frac{1}{2}\left(H(z)+z^{-(N-1)}H(z^{-1})\right)\\
+&amp;=\frac{1}{2}\sum_{n=0}^{N-1}h(n)\left(z^{-n}+z^{-(N-1)}z^{n}\right)\\
+&amp;=\frac{1}{2}z^{-\frac{N-1}{2}}\sum_{n=0}^{N-1}h(n)\left(z^{\frac{N-1}{2}-n}+z^{-\left(\frac{N-1}{2}-n\right)}\right).
+\end{aligned}\]</span> 代入 <span
+class="math inline">\(z=e^{j\omega}\)</span>： <span
+class="math display">\[H(e^{j\omega})=e^{\underbrace{-\frac{N-1}{2}\omega}_{\theta(\omega)}j}
+\underbrace{\sum_{n=0}^{N-1}h(n)\cos\left(\left(\frac{N-1}{2}-n\right)\omega\right)}_{H(\omega)}.\]</span>
+因此相位函数 <span class="math inline">\(\theta(\omega)\)</span> 是
+<span class="math inline">\(\omega\)</span> 的线性函数， <span
+class="math display">\[\tau(\omega)=-\frac{\mathrm{d}\theta}{\mathrm{d}\omega}=\boxed{\frac{N-1}{2}}.\]</span></p>
+<p><strong>奇对称线性相位证明</strong></p>
+<p>代入 <span class="math inline">\(h(n)=-h(N-1-n)\)</span>，可得 <span
+class="math display">\[H(e^{j\omega})=je^{-j\frac{N-1}{2}\omega}
+\underbrace{\sum_{n=0}^{N-1}h(n)\sin\left(\left(\frac{N-1}{2}-n\right)\omega\right)}_{H(\omega)},\]</span>
+<span
+class="math display">\[\theta(\omega)=\frac{\pi}{2}-\frac{N-1}{2}\omega,\qquad
+\tau(\omega)=-\frac{\mathrm{d}\theta}{\mathrm{d}\omega}=\boxed{\frac{N-1}{2}}.\]</span></p>
+<p><strong>另一种简单的证明方式</strong> <span
+class="math display">\[H(z)=z^{-\frac{N-1}{2}}\sum_{n=0}^{(N-1)/2}h(n)\left(z^{\frac{N-1}{2}-n}\pm
+z^{-\left(\frac{N-1}{2}-n\right)}\right).\]</span></p>
+<ul>
+<li><p>偶对称时，括号内为实数，相位 <span
+class="math inline">\(\theta(\omega)=-\dfrac{N-1}{2}\omega\)</span>；</p></li>
+<li><p>奇对称时，括号内为纯虚数，相位 <span
+class="math inline">\(\theta(\omega)=\dfrac{\pi}{2}-\dfrac{N-1}{2}\omega\)</span>。</p></li>
+</ul>
+<p><strong>零点的分布</strong>：对线性相位 FIR
+滤波器，因为系数为实数，所以 <span class="math inline">\(z\)</span>
+零点推出 <span class="math inline">\(z^*\)</span> 也是零点： <span
+class="math display">\[H(z)=\sum_{n=0}^{N-1}h(n)z^{-n}=0
+\ \Rightarrow\
+H(z^*)=\sum_{n=0}^{N-1}h(n)(z^*)^{-n}=(H(z))^*=0.\]</span>
+又因为线性相位的性质， <span class="math display">\[\begin{aligned}
+H(z^{-1})&amp;=\sum_{n=0}^{N-1}h(n)z^{n}
+=\pm\sum_{n=0}^{N-1}h(N-1-n)z^{n}\\
+&amp;=\pm z^{N-1}\sum_{n=0}^{N-1}h(N-1-n)z^{-(N-1-n)}
+=\pm z^{N-1}H(z)=0,
+\end{aligned}\]</span> 因此 <span class="math inline">\(z\)</span>
+零点推出 <span class="math inline">\(z^{-1}\)</span> 也是零点。</p>
+<p><strong>可否设计低通、高通、带通、带阻</strong>：只需考虑 <span
+class="math inline">\(z=1,z=-1=e^{j\pi}\)</span>
+是否一定是零点。考虑配对 <span class="math display">\[(z^{n}\pm
+z^{N-1-n})h(n)=z^{n}(1\pm z^{N-1-2n})h(n).\]</span></p>
+<ul>
+<li><p><span class="math inline">\(N\)</span> 为奇数、偶对称：<span
+class="math inline">\(1+z^{N-1-2n}=0\)</span>，<span
+class="math inline">\(N-1-2n\)</span> 为偶数，<span
+class="math inline">\(z=\pm1\)</span>
+不一定是零点，因此可设计四种滤波器；</p></li>
+<li><p><span class="math inline">\(N\)</span> 为偶数、偶对称：<span
+class="math inline">\(1+z^{N-1-2n}=0\)</span>，<span
+class="math inline">\(N-1-2n\)</span> 为奇数，<span
+class="math inline">\(z=-1\)</span>
+一定是零点，因此只能设计低通、带通滤波器；</p></li>
+<li><p><span class="math inline">\(N\)</span> 为奇数、奇对称：<span
+class="math inline">\(1-z^{N-1-2n}=0\)</span>，<span
+class="math inline">\(N-1-2n\)</span> 为偶数，<span
+class="math inline">\(z=\pm1\)</span>
+一定是零点，因此只能设计带通滤波器；</p></li>
+<li><p><span class="math inline">\(N\)</span> 为偶数、奇对称：<span
+class="math inline">\(1-z^{N-1-2n}=0\)</span>，<span
+class="math inline">\(N-1-2n\)</span> 为奇数，<span
+class="math inline">\(z=1\)</span>
+一定是零点，因此只能设计高通、带通滤波器。</p></li>
+</ul>
+<p>只需分析 <span class="math inline">\(z=\pm1\)</span> 是否一定是方程
+<span class="math inline">\(1\pm z^{N-1-2n}=0\)</span>
+的零点，不需死记。总结如下：</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">类型</th>
+<th style="text-align: center;"><span class="math inline">\(N\)</span>
+的奇偶</th>
+<th style="text-align: center;">对称性</th>
+<th style="text-align: center;">必定零点</th>
+<th style="text-align: center;">可设计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1 型</td>
+<td style="text-align: center;">奇</td>
+<td style="text-align: center;">偶对称</td>
+<td style="text-align: center;">无</td>
+<td style="text-align: center;">低通、高通、带通、带阻</td>
+</tr>
+<tr>
+<td style="text-align: center;">2 型</td>
+<td style="text-align: center;">偶</td>
+<td style="text-align: center;">偶对称</td>
+<td style="text-align: center;"><span
+class="math inline">\(z=-1\)</span></td>
+<td style="text-align: center;">低通、带通</td>
+</tr>
+<tr>
+<td style="text-align: center;">3 型</td>
+<td style="text-align: center;">奇</td>
+<td style="text-align: center;">奇对称</td>
+<td style="text-align: center;"><span
+class="math inline">\(z=\pm1\)</span></td>
+<td style="text-align: center;">带通</td>
+</tr>
+<tr>
+<td style="text-align: center;">4 型</td>
+<td style="text-align: center;">偶</td>
+<td style="text-align: center;">奇对称</td>
+<td style="text-align: center;"><span
+class="math inline">\(z=+1\)</span></td>
+<td style="text-align: center;">高通、带通</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="窗函数法">窗函数法</h3>
+<p><strong>定理 .（窗函数法）</strong></p>
+<ol>
+<li><p>给定要求的理想频率响应 <span
+class="math inline">\(H_d(e^{j\omega})\)</span>（desired），一般为低通、高通、带通、带阻。</p></li>
+<li><p>利用 IDTFT 求理想滤波器系数 <span
+class="math display">\[h_d(n)=\frac{1}{2\pi}\int_{-\pi}^{\pi}H_d(e^{j\omega})e^{j\omega
+n}\,\mathrm{d}\omega.\]</span> 一般取 <span
+class="math inline">\(N\)</span> 为奇数，令 <span
+class="math inline">\(\tau=(N-1)/2\)</span>。对低通滤波器， <span
+class="math display">\[h_d^{lp}(n)=
+\begin{cases}
+\dfrac{\sin(\omega_c(n-\tau))}{\pi(n-\tau)}, &amp; n\ne\tau,\\[2mm]
+\dfrac{\omega_c}{\pi}, &amp; n=\tau.
+\end{cases}\]</span> 当 <span
+class="math inline">\(\omega_c=\pi\)</span> 时，低通变为全通： <span
+class="math display">\[h_d^{ap}(n)=\begin{cases}1, &amp; n=\tau,\\0,
+&amp; n\ne\tau.\end{cases}\]</span> 因此高通滤波器直接利用线性性做减法：
+<span class="math display">\[h_d^{hp}(n)=
+\begin{cases}
+-\dfrac{\sin(\omega_c(n-\tau))}{\pi(n-\tau)}, &amp; n\ne\tau,\\[2mm]
+1-\dfrac{\omega_c}{\pi}, &amp; n=\tau.
+\end{cases}\]</span> 带通滤波器利用两个低通做减法： <span
+class="math display">\[h_d^{bp}(n)=
+\begin{cases}
+\dfrac{\sin[\omega_2(n-\tau)]-\sin[\omega_1(n-\tau)]}{\pi(n-\tau)},
+&amp; n\ne\tau,\\[2mm]
+\dfrac{\omega_2-\omega_1}{\pi}, &amp; n=\tau.
+\end{cases}\]</span> 带阻利用全通减带通： <span
+class="math display">\[h_d^{bs}(n)=
+\begin{cases}
+-\dfrac{\sin[\omega_2(n-\tau)]-\sin[\omega_1(n-\tau)]}{\pi(n-\tau)},
+&amp; n\ne\tau,\\[2mm]
+1-\dfrac{\omega_2-\omega_1}{\pi}, &amp; n=\tau.
+\end{cases}\]</span></p></li>
+<li><p>因为 <span class="math inline">\(h_d\)</span>
+无限长，用有限长窗函数 <span class="math inline">\(w(n)\)</span> 截断：
+<span class="math display">\[h(n)=h_d(n)\cdot w(n),\]</span> 并且 <span
+class="math inline">\(h(n)\)</span> 在 <span class="math inline">\(0\le
+n\le N-1\)</span> 之外为零。</p></li>
+<li><p>求加窗后的实际频率响应： <span
+class="math display">\[H(e^{j\omega})=\frac{1}{2\pi}\big[H_d(e^{j\omega})*W(e^{j\omega})\big],
+\qquad H(f)=H_d(f)*W(f).\]</span> 因为是卷积关系，肩峰过渡带宽度 <span
+class="math inline">\(\Delta\omega\)</span> 取决于 <span
+class="math inline">\(W(e^{j\omega})\)</span>
+的宽度，肩峰过渡带的中心为理想滤波器的边界。</p></li>
+</ol>
+<p><strong>吉布斯现象</strong>：用有限项傅里叶级数逼近具有间断点的理想滤波器频率响应时，在间断点附近会出现振荡和过冲；无论增加多少项（增大滤波器阶数），最大过冲量约为跳变值的
+<span
+class="math inline">\(9\%\)</span>，不会消失。抑制吉布斯现象的办法是减小窗函数的最大旁瓣高度（换窗型），而不是单纯增大
+<span class="math inline">\(N\)</span>。</p>
+<p><strong>四种常用窗</strong></p>
+<p>矩形窗： <span class="math display">\[w[n]=1,\qquad -M\le n\le
+M.\]</span> 汉宁窗： <span
+class="math display">\[w[n]=0.5+0.5\cos\frac{\pi n}{M},\qquad -M\le n\le
+M.\]</span> 汉明窗： <span
+class="math display">\[w[n]=0.54+0.46\cos\frac{\pi n}{M},\qquad -M\le
+n\le M.\]</span> 布莱克曼窗： <span
+class="math display">\[w[n]=0.42+0.5\cos\frac{\pi
+n}{M}+0.08\cos\frac{2\pi n}{M},\qquad -M\le n\le M.\]</span></p>
+<p><strong>窗函数参数表</strong></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">窗的类型</th>
+<th style="text-align: center;">主瓣宽度 <span
+class="math inline">\(\Delta_{ML}\)</span></th>
+<th style="text-align: center;">相对旁瓣电平</th>
+<th style="text-align: center;">最小阻带衰减 <span
+class="math inline">\(\alpha_s\)</span></th>
+<th style="text-align: center;">过渡带带宽 <span
+class="math inline">\(\Delta\omega\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">矩形窗</td>
+<td style="text-align: center;"><span
+class="math inline">\(4\pi/(2M+1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(13.3\
+\mathrm{dB}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(21\
+\mathrm{dB}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(0.92\pi/M\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">汉宁窗</td>
+<td style="text-align: center;"><span
+class="math inline">\(8\pi/(2M+1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(31.5\
+\mathrm{dB}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(44\
+\mathrm{dB}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(3.11\pi/M\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">汉明窗</td>
+<td style="text-align: center;"><span
+class="math inline">\(8\pi/(2M+1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(42.7\
+\mathrm{dB}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(54\
+\mathrm{dB}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(3.32\pi/M\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">布莱克曼窗</td>
+<td style="text-align: center;"><span
+class="math inline">\(12\pi/(2M+1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(58.1\
+\mathrm{dB}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(74\
+\mathrm{dB}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(5.56\pi/M\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>规律：</p>
+<ul>
+<li><p>窗长相同的情况下，最小阻带衰减与过渡带带宽之间存在折衷；</p></li>
+<li><p>增加窗长不能改变最小阻带衰减，最小阻带衰减只与窗的类型有关；</p></li>
+<li><p>增加窗长可以减小过渡带带宽。</p></li>
+</ul>
+<blockquote>
+<p>综上，<strong>设计 FIR 滤波器</strong>的步骤：</p>
+<ol>
+<li><p>给定设计指标 <span
+class="math inline">\(\omega_p,\omega_{st},R_p,A_s\)</span>，计算中心频率
+<span
+class="math display">\[\omega_c=\frac{\omega_p+\omega_{st}}{2},\qquad
+\omega_1=\frac{\omega_{p1}+\omega_{st1}}{2},\qquad
+\omega_2=\frac{\omega_{p2}+\omega_{st2}}{2}.\]</span></p></li>
+<li><p>选择窗类型和长度点数 <span class="math inline">\(N\)</span>：</p>
+<ul>
+<li><p>窗类型由阻带最小衰减 <span class="math inline">\(A_s\)</span>
+决定；</p></li>
+<li><p>窗长度由过渡带宽 <span
+class="math inline">\(\Delta\omega\)</span> 决定。低通、高通 <span
+class="math inline">\(\Delta\omega=\lvert\omega_{st}-\omega_p\rvert\)</span>；带通、带阻
+<span
+class="math inline">\(\Delta\omega=\min\{\lvert\omega_{st1}-\omega_{p1}\rvert,\lvert\omega_{st2}-\omega_{p2}\rvert\}\)</span>；</p></li>
+<li><p>由此确定窗函数 <span
+class="math inline">\(w(n)\)</span>。</p></li>
+</ul></li>
+<li><p>求 <span class="math inline">\(h(n)=h_d(n)\cdot
+w(n)\)</span>。</p></li>
+<li><p>检验 <span class="math inline">\(H(e^{j\omega})\)</span>
+是否满足性能要求。</p></li>
+</ol>
+</blockquote>
+<h3 id="频率抽样法">频率抽样法</h3>
+<p><strong>定理 .（频率抽样法）</strong></p>
+<p>设计思路：</p>
+<ul>
+<li><p>根据希望逼近的频率响应确定实际滤波器频率响应的抽样值： <span
+class="math display">\[H(k)=H_d(k)=H_d(e^{j\omega})\big|_{\omega=\frac{2\pi}{N}k},\qquad
+k=0,1,\cdots,N-1.\]</span></p></li>
+<li><p>通过抽样点重构有限长序列： <span
+class="math display">\[h(n)=\operatorname{IDFT}\{H(k)\}=\frac{1}{N}\sum_{k=0}^{N-1}H(k)e^{j\frac{2\pi}{N}kn}.\]</span></p></li>
+<li><p>求频率响应，检验是否满足指标。</p></li>
+</ul>
+<p>理想频率响应 <span class="math inline">\(H_d(e^{j\omega})\)</span>
+和实际频率响应 <span class="math inline">\(H(e^{j\omega})\)</span>
+之间存在<u>逼近误差</u>，因为实际频率响应还要经过 <span
+class="math inline">\(\Phi(\omega)\)</span>
+函数插值，但在抽样点上频率响应相等。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_538592bb5e4e7e4b3d10903cfceff557.png"
+style="width:62.0%" alt="image" /></p>
+</div>
+<ul>
+<li><p>增加频率抽样点数 <span class="math inline">\(N\)</span>
+不能使断点两侧过冲减小（仅增大 <span class="math inline">\(N\)</span>
+不能有效降低肩峰相对值），因为吉布斯效应存在；</p></li>
+<li><p>但是增加 <span class="math inline">\(N\)</span>
+可以使阻带衰减减小，因为抽样点更密集，阻带最大幅值响应减小。</p></li>
+</ul>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_28e9223b88c1726146e97073c9555628.png"
+style="width:62.0%" alt="image" /></p>
+</div>
+<p>设置过渡带、合理选择过渡带长度和过渡带抽样值，可以减少逼近误差。设过渡带长度为
+<span class="math inline">\(\Delta\omega\)</span>，滤波器抽样点数 <span
+class="math inline">\(N\)</span> 需要满足 <span
+class="math display">\[\Delta\omega\ge\frac{2\pi}{N}(m+1)
+\ \Rightarrow\
+N\ge(m+1)\frac{2\pi}{\Delta\omega}.\]</span></p>
+<p><strong>计算机辅助设计</strong>：等波纹法（Parks–McClellan 算法，也称
+Remez
+交换算法）在给定指标下优化设计，使通带和阻带的波纹等幅分布，可在相同阶数下获得最优的逼近误差。</p>
+<h2 id="有限字长效应">有限字长效应</h2>
+<p><strong>性质 .（有限字长效应）</strong></p>
+<p>课件给出的核心结论：</p>
+<ul>
+<li><p>乘法器系数被量化后为 <span
+class="math inline">\(\hat{b}_n=b_n+\Delta b_n\)</span>；</p></li>
+<li><p>系数量化误差会改变滤波器的频率响应，<u>不同结构受影响的程度不同</u>；</p></li>
+<li><p>FIR 滤波器对系数量化不敏感，运算误差较小（无反馈）；</p></li>
+<li><p>IIR 滤波器对系数量化敏感，可能存在<u>极限环振荡</u>。</p></li>
+</ul>
+<p><strong>三个误差来源</strong></p>
+<ol>
+<li><p><strong>输入信号量化</strong>：A/D
+把连续幅度变成有限位二进制数；</p></li>
+<li><p><strong>系数量化</strong>：滤波器系数 <span
+class="math inline">\(b_k,a_k\)</span> 用有限字长表示；</p></li>
+<li><p><strong>运算量化</strong>：乘法、加法的结果舍入或截尾。</p></li>
+</ol>
+<p><strong>主要影响</strong></p>
+<ul>
+<li><p>频响偏差：系数误差使零极点位置偏移，通带、阻带指标变化；</p></li>
+<li><p>输出噪声：舍入误差等效为在系统各处注入噪声，经系统后形成输出噪声；</p></li>
+<li><p>极限环：IIR
+存在反馈，在零输入或恒定输入下可能出现小幅持续振荡；</p></li>
+<li><p>溢出振荡：加法结果超出表示范围时，若不采用饱和运算，可能产生大幅振荡。</p></li>
+</ul>
+<p><strong>减小影响的措施</strong></p>
+<ul>
+<li><p>增加字长（最直接）；</p></li>
+<li><p>合理缩放，避免中间结果溢出；</p></li>
+<li><p>采用级联型、并联型等低灵敏度结构，避免高阶直接型；</p></li>
+<li><p>采用饱和运算而不是简单回绕；</p></li>
+<li><p>必要时使用误差反馈、噪声整形。</p></li>
+</ul>
+<p><strong>例 .（习题集 12.3：有限字长效应的来源与表现）</strong></p>
+<p>说明系数量化、乘积舍入与溢出对 FIR、IIR
+滤波器的影响，解释极点移动、极限环及内部缩放的作用。</p>
+<p><strong>解</strong>。</p>
+<ol>
+<li><p><strong>系数量化</strong>：系数由 <span
+class="math inline">\(b_k,a_k\)</span> 变为 <span
+class="math inline">\(\hat b_k=b_k+\Delta
+b_k\)</span>，零极点随之偏移，频率响应偏离设计指标。以二阶节 <span
+class="math display">\[H(z)=\frac{b_0+b_1z^{-1}+b_2z^{-2}}{1+a_1z^{-1}+a_2z^{-2}}\]</span>
+为例，极点满足 <span
+class="math inline">\(z^2+a_1z+a_2=0\)</span>，对系数的灵敏度为 <span
+class="math display">\[\frac{\partial z}{\partial
+a_1}=-\frac{z}{2z+a_1},\qquad
+\frac{\partial z}{\partial a_2}=-\frac{1}{2z+a_1}.\]</span>
+极点越靠近单位圆，<span
+class="math inline">\(\lvert2z+a_1\rvert\)</span>
+越小，同样的系数量化误差引起的极点偏移越大，严重时会把极点推出单位圆，使系统由稳定变为不稳定。FIR
+没有反馈、极点固定在原点，因此对系数量化不敏感。</p></li>
+<li><p><strong>乘积舍入</strong>：每次乘法的结果舍入或截尾相当于在系统中注入噪声，经系统传输后形成输出噪声。IIR
+存在反馈，噪声会被反复放大和累积；FIR
+无反馈，误差只经过一次，影响小得多。</p></li>
+<li><p><strong>溢出</strong>：加法结果超出表示范围时，若采用回绕运算会产生大幅振荡；改用饱和运算可避免幅度跳变，但仍会引入非线性失真。</p></li>
+<li><p><strong>极点移动与稳定裕度</strong>：由上面的灵敏度可知，设计时应让极点与单位圆保持足够距离（不要盲目追求高
+<span class="math inline">\(Q\)</span> 值），高阶 IIR
+更应避免直接型实现。</p></li>
+<li><p><strong>极限环</strong>：IIR
+的反馈支路中，舍入误差在零输入或恒定输入下仍可能维持小幅持续振荡，称为极限环。FIR
+无反馈，不存在极限环。</p></li>
+<li><p><strong>内部缩放</strong>：在结构中间节点引入比例因子，使各节点信号不超过表示范围，防止溢出；常用做法是按节点信号的最大值或均方值（<span
+class="math inline">\(L_\infty\)</span>、<span
+class="math inline">\(L_2\)</span>
+范数）缩放，但缩放会降低信噪比，需要与字长、饱和策略一起权衡。</p></li>
+<li><p><strong>结构选择</strong>：级联型、并联型的极点由低阶节独立控制，灵敏度低于高阶直接型，且便于逐节缩放，是有限字长条件下的常用方案。</p></li>
+</ol>
+<h2 id="fir-与-iir-滤波器比较">FIR 与 IIR 滤波器比较</h2>
+<p><strong>性质 .（FIR 与 IIR 的比较）</strong></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">特性</th>
+<th style="text-align: left;">FIR 滤波器</th>
+<th style="text-align: left;">IIR 滤波器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">核心优势</td>
+<td style="text-align: left;">稳定；易于实现线性相位（无相位失真）</td>
+<td style="text-align: left;">高计算效率；低阶可实现尖锐的频率截止</td>
+</tr>
+<tr>
+<td style="text-align: center;">稳定性</td>
+<td style="text-align: left;">稳定（极点全部在原点）</td>
+<td
+style="text-align: left;">可能不稳定（极点需在单位圆内），需谨慎设计</td>
+</tr>
+<tr>
+<td style="text-align: center;">相位特性</td>
+<td style="text-align: left;">可严格实现线性相位，保持波形不失真</td>
+<td style="text-align: left;">通常为非线性相位，会引起相位失真</td>
+</tr>
+<tr>
+<td style="text-align: center;">设计方法</td>
+<td
+style="text-align: left;">窗函数法、频率采样法、等波纹法（Parks–McClellan）</td>
+<td
+style="text-align: left;">借助模拟滤波器设计（双线性变换法等），如巴特沃斯、切比雪夫</td>
+</tr>
+<tr>
+<td style="text-align: center;">计算复杂度</td>
+<td style="text-align: left;">高（需要较高的阶数 <span
+class="math inline">\(N\)</span>）</td>
+<td style="text-align: left;">低（较低阶数即可实现相似性能）</td>
+</tr>
+<tr>
+<td style="text-align: center;">延迟</td>
+<td style="text-align: left;">群延迟大（通常为 <span
+class="math inline">\(N/2\)</span> 个样本）</td>
+<td style="text-align: left;">群延迟小（阶数低）</td>
+</tr>
+<tr>
+<td style="text-align: center;">结构</td>
+<td style="text-align: left;">通常采用直接型、横截型结构</td>
+<td style="text-align: left;">常用直接 I/II 型、级联型、并联型结构</td>
+</tr>
+<tr>
+<td style="text-align: center;">有限字长</td>
+<td
+style="text-align: left;">对系数量化不敏感；运算误差较小（无反馈）</td>
+<td style="text-align: left;">对系数量化敏感；可能存在极限环振荡</td>
+</tr>
+<tr>
+<td style="text-align: center;">应用场景</td>
+<td
+style="text-align: left;">需线性相位（音频、图像、数据通信）、任意幅度响应</td>
+<td
+style="text-align: left;">对计算效率和延迟要求高的实时处理、模拟滤波器的数字复现</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>此外：</p>
+<ul>
+<li><p><u>阶数</u>方面，一般 IIR 阶数少，复杂度较小；</p></li>
+<li><p><u>线性相位</u>方面，当 <span class="math inline">\(h(n)\)</span>
+为实数且满足偶对称或奇对称时，FIR 具有线性相位；</p></li>
+<li><p><u>稳定性</u>方面，FIR 因为脉冲响应有限，天然稳定；IIR
+极点需处于单位圆内才稳定；</p></li>
+<li><p><u>应用面</u>方面，FIR 比较灵活。</p></li>
+</ul>
+<h2 id="滤波器题目">滤波器题目</h2>
+<p><strong>例 .（滤波器综合题）</strong></p>
+<p>关于 IIR 滤波器设计正确的说法是：</p>
+<ul>
+<li><p>连续时间滤波器不能用来设计高通滤波器；</p></li>
+<li><p>脉冲响应不变法不能用来设计带通滤波器；</p></li>
+<li><p>双线性变换法不能用来设计低通滤波器；</p></li>
+<li><p>双线性变换法不能将连续时间微分器转换成离散时间微分器。</p></li>
+</ul>
+<p>双线性变换法在低频区域有对应关系，但高频区域存在频率的非线性。</p>
+<p>关于 IIR 滤波器设计正确的说法是</p>
+<ul>
+<li><p>双线性变换法将连续时间滤波器的极点 <span
+class="math inline">\(s_k\)</span> 映射成离散时间滤波器的极点 <span
+class="math inline">\(\dfrac{2+T_ds_k}{2-T_ds_k}\)</span>。</p>
+<p>考虑解方程 <span
+class="math display">\[s_k=\frac{2}{T_d}\frac{1-z^{-1}}{1+z^{-1}}
+\ \Rightarrow\
+z=\frac{2+T_ds_k}{2-T_ds_k}.\]</span></p></li>
+<li><p>最小相位连续时间系统经过脉冲响应不变法一定得到最小相位离散时间系统。</p>
+<p>最小相位系统的零点、极点都在 <span class="math inline">\(s\)</span>
+平面左侧，但经过脉冲响应不变法，极点位于单位圆内，零点不一定位于单位圆内。</p></li>
+<li><p>连续时间全通系统经过双线性变换法得到的不是离散时间全通系统。</p>
+<p>可以观察零点和极点的对应关系。设系统稳定，极点 <span
+class="math inline">\(s_k=a_k+b_kj,\
+a_k&lt;0\)</span>。连续时间全通系统的零极点关于虚轴对称，零点为 <span
+class="math inline">\(s_k=-a_k+b_kj\)</span>。经过双线性变换， <span
+class="math display">\[z_k=\frac{2+T_d(a_k+b_kj)}{2-T_d(a_k+b_kj)}\]</span>
+全部位于单位圆内，且零点和极点关于单位圆对称： <span
+class="math display">\[z_k=\frac{2+T_d(-a_k+b_kj)}{2-T_d(-a_k+b_kj)}
+=\left(\frac{2+T_d(a_k-b_kj)}{2-T_d(a_k-b_kj)}\right)^{-1},\]</span>
+满足全通滤波器的性质。</p></li>
+<li><p>脉冲响应不变法将连续时间滤波器的零点 <span
+class="math inline">\(s_k\)</span> 映射成离散时间滤波器的零点 <span
+class="math inline">\(e^{s_kT_d}\)</span>。</p>
+<p>只有极点按左半平面到单位圆内的方式映射。</p></li>
+</ul>
+<p>双线性变换法的另一种推导： <span
+class="math display">\[z=e^{sT}=\frac{e^{sT/2}}{e^{-sT/2}}\approx\frac{1+sT/2}{1-sT/2}=\frac{2+Ts}{2-Ts},
+\qquad
+s=\frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}.\]</span></p>
+<p>关于双线性变换法设计 IIR 滤波器错误的说法是</p>
+<ul>
+<li><p>如果原型连续时间滤波器是常数群延迟，则离散时间滤波器也具有常数群延迟。</p>
+<p>错误，双线性变换法频率不是线性的。</p></li>
+<li><p>能保证离散时间滤波器和原型连续时间滤波器的频率响应满足 <span
+class="math inline">\(H(e^{j\omega})\big|_{\omega=0}=H_c(j\Omega)\big|_{\Omega=0}\)</span>；</p></li>
+<li><p>如果三个原型连续时间系统满足 <span
+class="math inline">\(H_c(s)=H_{c1}(s)H_{c2}(s)\)</span>，则分别变换得到的离散时间系统满足
+<span class="math inline">\(H(z)=H_1(z)H_2(z)\)</span>；</p></li>
+<li><p>如果三个原型连续时间系统满足 <span
+class="math inline">\(H_c(s)=H_{c1}(s)+H_{c2}(s)\)</span>，则分别变换得到的离散时间系统满足
+<span class="math inline">\(H(z)=H_1(z)+H_2(z)\)</span>。</p></li>
+</ul>
+<p>离散时间系统是采用双线性变换法设计得到的截止频率为 <span
+class="math inline">\(0.3\pi\)</span>
+弧度的低通滤波器，则整个等效连续时间系统的截止频率是（<span
+class="math inline">\(0.3\pi/T\)</span>）。</p>
+<p>解：离散时间系统与等效连续时间系统的频响关系始终线性，与离散时间系统是
+IIR 还是 FIR、以及用什么方法设计无关。</p>
+<p>关于窗函数法设计 FIR 滤波器，错误的说法是</p>
+<ul>
+<li><p>增加窗长可以减小过渡带宽；</p></li>
+<li><p>增加窗长可以增加阻带衰减；</p></li>
+<li><p>改变窗形状可以改变阻带衰减；</p></li>
+<li><p>改变窗形状可以改变过渡带宽。</p></li>
+</ul>
+<p>关于离散时间滤波器的设计，正确的说法是</p>
+<ul>
+<li><p>脉冲响应不变法不能设计高通 IIR 滤波器是因为系统函数在 <span
+class="math inline">\(z=-1\)</span>
+处有零点（不是这个原因，而是高频产生混叠）；</p></li>
+<li><p>不能采用 II 类广义线性相位 FIR
+滤波器设计高通滤波器是因为频率响应有混叠（也不是这个原因，而是因为在
+<span class="math inline">\(z=-1\)</span> 有零点）；</p></li>
+<li><p>相同技术指标下，采用 IIR 滤波器可用比 FIR
+滤波器更低的阶数；</p></li>
+<li><p>只要设计方法得当，FIR 和 IIR
+滤波器都能得到真正的广义线性相位（IIR
+的无限冲激响应特性使其很难实现真正意义上的广义线性相位）。</p></li>
+</ul>
+<p>IIR 滤波器的直接 II 型实现结构与直接 I 型实现结构比较，优势是</p>
+<ul>
+<li><p>乘法次数较少；</p></li>
+<li><p>加法次数较少；</p></li>
+<li><p>延迟较少；</p></li>
+<li><p>易于调整零点和极点。</p></li>
+</ul>
+<h2 class="unnumbered" id="章末往年题-5">章末往年题</h2>
+<ol>
+<li><div id="pq:p4q1">
+
+</div>
+<p>（2020）判断并改正：双线性变换的模拟频率与数字频率之间是线性关系。</p>
+<p><a href="#pa:p4q1"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q3">
+
+</div>
+<p>（2020）已知低通 FIR
+的通阻带边界与衰减指标，说明窗函数法设计步骤。</p>
+<p><a href="#pa:p4q3"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q6">
+
+</div>
+<p>（2023）模拟滤波器零点 <span class="math inline">\(s=\pm
+j\)</span>、极点 <span
+class="math inline">\(s=-1/2,-1/3\)</span>，零频增益 1，双线性变换 <span
+class="math inline">\(T=2\)</span>，求 <span
+class="math inline">\(H(z)\)</span>。</p>
+<p><a href="#pa:p4q6"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q8">
+
+</div>
+<p>（2024）表面肌电 0—500 Hz，<span
+class="math inline">\(f_s=1500\)</span> Hz，通带 1 dB，700 Hz 以上 30
+dB，双线性法设计巴特沃斯低通。</p>
+<p><a href="#pa:p4q8"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q9">
+
+</div>
+<p>（2024）实系数线性相位 FIR 满足 <span
+class="math inline">\(H(z)=(1-4z^{-1}+8z^{-2})G(z)\)</span>、<span
+class="math inline">\(h[n]=-h[N-n]\)</span>，最低阶求 <span
+class="math inline">\(G\)</span> 零点与 <span
+class="math inline">\(H\)</span>，标出单位圆零点。</p>
+<p><a href="#pa:p4q9"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q15">
+
+</div>
+<p>（2025）<span class="math inline">\(44.1\)</span> kHz 采样，音高间隔
+10 Hz，求 DFT 点数与最小基 2 FFT 点数；设计巴特沃斯低通：通带 0—3.4
+kHz、3 dB，阻带 10 kHz、20 dB，求阶数、模拟原型与双线性式。</p>
+<p><a href="#pa:p4q15"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p4q20">
+
+</div>
+<p>（未标注）采样率 8000 Hz，抑制 1000 Hz 与 2000 Hz，原型 <span
+class="math inline">\(h[n]=\delta[n]-2\cos\omega_0\delta[n-1]+\delta[n-2]\)</span>，设计陷波系统，写差分方程与冲激响应，判线性相位，核对群延迟小于
+0.3 ms，与长度 10 移动平均比较。</p>
+<p><a href="#pa:p4q20"><strong>查看解答</strong></a></p></li>
+</ol>
+<h1 id="第七部分系统框图与滤波器结构">第七部分系统框图与滤波器结构</h1>
+<p><strong>滤波器的表征</strong></p>
+<ul>
+<li><p><u>差分方程</u>：<span class="math inline">\(\displaystyle
+y(n)=\sum_{k=0}^{M}b_kx(n-k)-\sum_{k=1}^{N}a_ky(n-k)\)</span>。</p></li>
+<li><p>系统函数： <span class="math display">\[\begin{cases}
+\displaystyle
+H(z)=\frac{\sum_{k=0}^{M}b_kz^{-k}}{1+\sum_{k=1}^{N}a_kz^{-k}}, &amp;
+\text{有递归结构，IIR},\\[3mm]
+H(z)=\displaystyle\sum_{k=0}^{M}b_kz^{-k}, &amp; \text{无递归结构，FIR}.
+\end{cases}\]</span> IIR 有零点和极点，FIR 只有零点。</p></li>
+<li><p>实现方式：加、乘、延时单元。</p></li>
+</ul>
+<p>滤波器设计是确定一个可实现的传输函数来逼近指定指标；滤波器实现是选择一种合适的结构形式实现该传输函数。本章从框图出发，讨论如何由框图求传输函数、如何判断结构等效，以及不同结构的计算复杂度。各类结构的具体画法见本章最后一节。</p>
+<h2 id="框图与流图">框图与流图</h2>
+<p><strong>定义 .（框图与流图）</strong></p>
+<p>LTI
+数字滤波器的可计算算法可以用框图表示。框图的基本运算器件包括：加法器、乘法器、单位延迟和节点。</p>
+<ul>
+<li><p><strong>系统框图</strong>：用方框表示乘法与延时，用箭头表示信号流向；</p></li>
+<li><p><strong>系统流图</strong>：在框图基础上省略方框，只保留支路与节点，支路增益写在箭头上。</p></li>
+</ul>
+<p>两者描述同一差分方程，可以互相转换。</p>
+<p>框图表示法的优点：</p>
+<ol>
+<li><p>根据框图可以较容易写出滤波器的计算算法；</p></li>
+<li><p>通过分析框图较容易确定输出与输入之间的关系；</p></li>
+<li><p>调整传输函数时，可以容易得到等效框图；</p></li>
+<li><p>很容易确定系统的硬件需求。</p></li>
+</ol>
+<h2 id="由框图求传输函数">由框图求传输函数</h2>
+<p><strong>定理 .（由框图求传输函数）</strong></p>
+<p>按以下两步求解：</p>
+<ol>
+<li><p>以输入信号和的形式写出每个加法器的输出信号表达式，得到一组以中间变量关联输入、输出的方程；</p></li>
+<li><p>消去不需要的中间变量，得到 <span
+class="math inline">\(Y(z)\)</span> 与 <span
+class="math inline">\(X(z)\)</span> 的关系即传输函数。</p></li>
+</ol>
+<p><strong>例题一</strong> 设框图中有两个子系统 <span
+class="math inline">\(G_1(z),G_2(z)\)</span>，定义中间信号 <span
+class="math display">\[E(z)=X(z)+G_2(z)Y(z),\qquad
+Y(z)=G_1(z)E(z).\]</span> 消去 <span
+class="math inline">\(E(z)\)</span>： <span
+class="math display">\[Y(z)=G_1(z)\big[X(z)+G_2(z)Y(z)\big]
+\ \Rightarrow\
+Y(z)\big[1-G_1(z)G_2(z)\big]=G_1(z)X(z),\]</span> <span
+class="math display">\[H(z)=\frac{Y(z)}{X(z)}=\frac{G_1(z)}{1-G_1(z)G_2(z)}.\]</span></p>
+<p><strong>例题二</strong> 设中间变量满足 <span
+class="math display">\[W_1=X-\alpha z^{-1}W_3,\qquad W_2=W_1-\delta
+z^{-1}W_2,\]</span> <span
+class="math display">\[W_3=z^{-1}W_2+\varepsilon W_2,\qquad Y=\gamma
+z^{-1}W_3+\beta W_1.\]</span> 由第二式 <span
+class="math display">\[W_2=\frac{W_1}{1+\delta z^{-1}},\]</span>
+代入第三式 <span
+class="math display">\[W_3=\frac{(z^{-1}+\varepsilon)W_1}{1+\delta
+z^{-1}}.\]</span> 将 <span class="math inline">\(W_3\)</span>
+代入第一式求出 <span class="math inline">\(W_1\)</span> 与 <span
+class="math inline">\(X\)</span> 的关系，再代入第四式，可得 <span
+class="math display">\[H(z)=\frac{Y}{X}
+=\frac{\beta+z^{-1}(\beta\delta+\gamma\varepsilon)+z^{-2}\gamma}
+{1+z^{-1}(\delta+\alpha\varepsilon)+z^{-2}\alpha}.\]</span></p>
+<h2 id="等效结构">等效结构</h2>
+<p><strong>性质 .（等效结构）</strong></p>
+<p>如果两个不同的滤波器结构具有相同的传输函数，则称它们为<strong>等效结构</strong>。同一个传输函数可能存在无限多个等效结构。</p>
+<p>基本代数关系： <span class="math display">\[H=AB=BA,\qquad
+H=AB+CB=(A+C)B.\]</span></p>
+<p><strong>转置运算</strong>是生成等效结构的一种简单方法：</p>
+<ol>
+<li><p>倒转所有路径；</p></li>
+<li><p>交换加法器和节点；</p></li>
+<li><p>交换输入和输出节点。</p></li>
+</ol>
+<p>以三抽头 FIR 为例，原结构输出 <span
+class="math display">\[Y=b_1X+b_2z^{-1}X+b_3z^{-2}X,\]</span>
+转置后仍为同一传输函数，说明二者等效。</p>
+<p><strong>级联与并联的等效</strong>：若 <span
+class="math display">\[H(z)=H_1(z)H_2(z),\]</span>
+则两种级联次序等效；若 <span
+class="math display">\[H(z)=H_1(z)+H_2(z),\]</span>
+则两种并联次序等效。实际实现中需要根据灵敏度、有限字长和计算量选择较优者。</p>
+<p><strong>典范结构</strong>：框图表示中单位延迟的数目等于差分方程（传输函数）的阶数，称为典范结构；否则称为非典范结构。直接
+II 型是典范结构，直接 I 型一般不是。</p>
+<h2 id="滤波器结构的计算复杂度">滤波器结构的计算复杂度</h2>
+<p><strong>性质 .（计算复杂度）</strong></p>
+<p>以乘法器、加法器数量衡量（<span class="math inline">\(N\)</span>
+为滤波器长度）：</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">类别</th>
+<th style="text-align: center;">结构类型</th>
+<th style="text-align: center;">乘法器数量</th>
+<th style="text-align: center;">加法器数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="3" style="text-align: center;"><span
+class="math inline">\(N-1\)</span> 阶 FIR</td>
+<td style="text-align: center;">直接型</td>
+<td style="text-align: center;"><span
+class="math inline">\(N\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(N-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">级联型</td>
+<td style="text-align: center;"><span
+class="math inline">\(N\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(N-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">线性相位</td>
+<td style="text-align: center;"><span
+class="math inline">\(\left\lfloor\dfrac{N+1}{2}\right\rfloor\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(N-1\)</span></td>
+</tr>
+<tr>
+<td rowspan="3" style="text-align: center;"><span
+class="math inline">\(N\)</span> 阶 IIR</td>
+<td style="text-align: center;">直接 I 型、直接 II 型</td>
+<td style="text-align: center;"><span
+class="math inline">\(2N+1\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(2N\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">级联型</td>
+<td style="text-align: center;"><span
+class="math inline">\(2N+1\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(2N\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">并联型</td>
+<td style="text-align: center;"><span
+class="math inline">\(2N+1\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(2N\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>线性相位结构利用冲激响应的几何对称性，使乘法器数量约减半；直接 II
+型通过共享延迟单元，使延迟单元数最少。级联型和并联型对系数量化的敏感度较低，但分别存在误差逐级累计、零点调整不便的问题。</p>
+<h2 id="滤波器结构">滤波器结构</h2>
+<p><strong>定义 .（滤波器结构）</strong></p>
+<p>研究不同结构在下列指标上的表现：</p>
+<ul>
+<li><p>计算复杂性：乘法、加法、延时次数；</p></li>
+<li><p>存储量；</p></li>
+<li><p>运算误差（量化误差）；</p></li>
+<li><p>频率响应调节的方便程度（调节零点和极点）。</p></li>
+</ul>
+<h3 id="iir-滤波器结构">IIR 滤波器结构</h3>
+<p><strong>定义 .（IIR 滤波器结构）</strong></p>
+<p>分为全极点型与零极点型。</p>
+<ul>
+<li><p><strong>直接 I 型</strong>，需要 <span
+class="math inline">\(N+M\)</span> 个延时单元。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_698ac483d3d2f5f54496e95bacdb78a9.png"
+style="width:70.0%" alt="image" /></p>
+</div></li>
+<li><p><strong>直接 II 型（典范型）</strong>，需要 <span
+class="math inline">\(N\)</span> 个延时单元。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_fe0ec32d44b275316945069c0d2bf9a5.png"
+style="width:62.0%" alt="image" /></p>
+</div>
+<ul>
+<li><p>延迟单元最少；</p></li>
+<li><p>系数对极点和零点的控制作用不明显，调整频率响应比较困难；</p></li>
+<li><p>乘法运算的量化误差较大。</p></li>
+</ul></li>
+<li><p><strong>级联型结构</strong>，分解为一阶、二阶基本节，注意提取常数
+<span class="math inline">\(G\)</span>。 <span
+class="math display">\[H(z)=G\prod_kH_k(z),\]</span> <span
+class="math display">\[H_k(z)=\frac{1+\beta_{1k}z^{-1}}{1+\alpha_{1k}z^{-1}},\qquad
+H_k(z)=\frac{1+\beta_{1k}z^{-1}+\beta_{2k}z^{-2}}{1+\alpha_{1k}z^{-1}+\alpha_{2k}z^{-2}}.\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_cda4005e26c3200161834989b422a991.png"
+style="width:36.0%" alt="image" /></p>
+</div>
+<ul>
+<li><p>调整零、极点方便直观；</p></li>
+<li><p>对系数量化的敏感度比直接型结构低；</p></li>
+<li><p>量化误差、运算误差逐级累计。</p></li>
+</ul></li>
+<li><p><strong>并联型结构</strong>，使用分式展开： <span
+class="math display">\[H(z)=\sum_{k=1}^{K}H_k(z)+\sum_{k=0}^{M-N}C_kz^{-k},\]</span>
+<span
+class="math display">\[H_k(z)=\frac{B_{0k}+B_{1k}z^{-1}}{1+A_{1k}z^{-1}+A_{2k}z^{-2}}.\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_f2073dd184866862467317bf18f63eaa.png"
+style="width:34.0%" alt="image" /></p>
+</div>
+<ul>
+<li><p>调整极点方便，调整零点不方便；</p></li>
+<li><p>对系数量化误差的敏感度低；</p></li>
+<li><p>量化误差不会累计。</p></li>
+</ul></li>
+<li><p><strong>转置型结构</strong>：所有支路方向翻转，支路增益不变，输入输出交换位置。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_896ba6a36cbac64efa92b604ad5fe9b4.png"
+style="width:62.0%" alt="image" /></p>
+</div>
+<blockquote>
+<p>证明： <span
+class="math display">\[\frac{Y(z)}{X(z)}=\frac{\sum_{k=0}^{M}b_kz^{-k}}{1+\sum_{k=1}^{N}a_kz^{-k}},
+\qquad
+\frac{X(z)}{Y(z)}=\frac{1+\sum_{k=1}^{N}a_kz^{-k}}{\sum_{k=0}^{M}b_kz^{-k}}.\]</span></p>
+</blockquote></li>
+</ul>
+<p><strong>典范结构与非典范结构</strong>：框图表示中单位延迟的数目等于差分方程（传输函数）的阶数，称为典范结构；否则称为非典范结构。直接
+II 型是典范结构，直接 I
+型一般不是。转置运算的规则为：倒转所有路径；交换加法器和节点；交换输入和输出节点。</p>
+<h3 id="fir-滤波器结构">FIR 滤波器结构</h3>
+<p><strong>定义 .（FIR 滤波器结构）</strong></p>
+<ul>
+<li><p><strong>直接型（横截型、卷积型）结构</strong>，系统参数是单位冲激响应序列。
+<span class="math display">\[\begin{aligned}
+y(n)&amp;=\sum_{k=0}^{M}b_kx(n-k)\\
+&amp;=\sum_{m=0}^{N-1}\underbrace{b_m}_{h(m)}x(n-m).
+\end{aligned}\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_d1cc9591257eca856f0243ba434f60fa.png"
+style="width:62.0%" alt="image" /></p>
+</div></li>
+<li><p><strong>级联型结构</strong> <span
+class="math display">\[H(z)=\sum_{k=0}^{M}b_kz^{-k}=\prod_{k=1}^{K}\left(\beta_{0k}+\beta_{1k}z^{-1}+\beta_{2k}z^{-2}\right).\]</span></p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_6cdd9f7865a3d3d509515fa078e29da5.png"
+style="width:50.0%" alt="image" /></p>
+</div></li>
+<li><p><strong>频率抽样型结构</strong> <span
+class="math display">\[H(z)=\frac{1-z^{-N}}{N}\sum_{k=0}^{N-1}\frac{H(e^{j\frac{2\pi}{N}k})}{1-e^{j\frac{2\pi}{N}k}z^{-1}}.\]</span>
+可以看成一个 FIR 系统级联一个 <span class="math inline">\(N\)</span> 个
+IIR 子网络并联形成的 IIR 系统。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_739f5e596b008b4eec84cc2be8301cce.png"
+style="width:62.0%" alt="image" /></p>
+</div></li>
+<li><p><strong>快速卷积结构</strong>，是直接型结构的快速型实现。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_a514b0a8ac42e66632694bc94b6f675c.png"
+style="width:62.0%" alt="image" /></p>
+</div></li>
+<li><p><strong>线性相位 FIR 滤波器结构</strong></p>
+<p><u>分奇偶对称性讨论</u>。当单位抽样响应 <span
+class="math inline">\(h(n),\ 0\le n\le N-1\)</span> 为实数且满足</p>
+<ul>
+<li><p>偶对称性：<span class="math inline">\(h(n)=h(N-1-n),\ 0\le n\le
+N-1\)</span>；或</p></li>
+<li><p>奇对称性：<span class="math inline">\(h(n)=-h(N-1-n),\ 0\le n\le
+N-1\)</span>，</p></li>
+</ul>
+<p>则系统频率响应是严格线性的，即 <span
+class="math inline">\(\arg[H(e^{j\omega})]=\alpha\omega\)</span>。相位函数为
+<span
+class="math inline">\(H(\omega)=\alpha\omega+\omega_0\)</span>。</p>
+<p><u>分长度 <span class="math inline">\(N\)</span>
+奇偶性讨论</u>，具有不同的实现方式，可以减少一半乘法次数。</p>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_4e2b5f196db8e6e730a568c17fd026c2.png"
+style="width:62.0%" alt="image" /></p>
+</div>
+<div class="center">
+<p><img src="../assets/notes/digital-signal-processing/upload_2d92b1839507e9375e4430e6e4df6a97.png"
+style="width:62.0%" alt="image" /></p>
+</div></li>
+</ul>
+<h2 id="本章小结">本章小结</h2>
+<ul>
+<li><p>框图与流图是描述滤波器算法的直观工具，可据此直接写出计算流程；</p></li>
+<li><p>由框图求传输函数的关键是设中间变量、列方程组、消元；</p></li>
+<li><p>转置、级联次序交换、并联分解都可以产生等效结构，等效结构在计算量、存储量、灵敏度和有限字长效应上不同；</p></li>
+<li><p>典范结构以延迟单元数等于阶数为标志，直接 II
+型是最常用的典范结构；</p></li>
+<li><p>选结构时需综合权衡乘法/加法次数、存储量、系数量化灵敏度和实时性。</p></li>
+</ul>
+<h2 class="unnumbered" id="章末往年题-6">章末往年题</h2>
+<ol>
+<li><div id="pq:p4q4">
+
+</div>
+<p>（2023）判断 FIR 叙述：结构有输出到输入反馈；全部极点在原点；在 <span
+class="math inline">\(0&lt;|z|&lt;\infty\)</span> 有极点。</p>
+<p><a href="#pa:p4q4"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p5q1">
+
+</div>
+<p>（2023）<span
+class="math inline">\(h_2[n]=\delta[n]+2\delta[n-1]+3\delta[n-2]+2\delta[n-3]+\delta[n-4]\)</span>，求同幅度不同冲激响应的
+<span class="math inline">\(H_3(z)\)</span>，画 <span
+class="math inline">\(h_2\)</span> 的直接型结构。</p>
+<p><a href="#pa:p5q1"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p5q2">
+
+</div>
+<p>（2023）稳定系统 <span
+class="math inline">\(H(z)=\dfrac{4-2z^{-1}}{(z+1/3)(z-2/3)}\)</span>，画直接
+II 型，求 <span class="math inline">\(h[n]\)</span> 与频率响应。</p>
+<p><a href="#pa:p5q2"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p5q3">
+
+</div>
+<p>（2025）<span
+class="math inline">\(H(z)=\dfrac{1+2z^{-1}+z^{-2}}{1-1.2z^{-1}+0.35z^{-2}}\)</span>，画直接
+II 型并转级联型。</p>
+<p><a href="#pa:p5q3"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p5q4">
+
+</div>
+<p>（2025）以 44.1 kHz
+采样的数字调音师，画出输入输出均为模拟信号的完整数字处理系统，并说明 DFT
+点数与最小基 2 FFT 点数。</p>
+<p><a href="#pa:p5q4"><strong>查看解答</strong></a></p></li>
+<li><div id="pq:p5q5">
+
+</div>
+<p>（2020）用 DFT 模块、共轭与比例乘法器构造 IDFT 框图。</p>
+<p><a href="#pa:p5q5"><strong>查看解答</strong></a></p></li>
+</ol>
+<h1 class="unnumbered" id="往年题解答">往年题解答</h1>
+<h2 class="unnumbered"
+id="第一部分离散时间信号与系统-1">第一部分离散时间信号与系统</h2>
+<p><span id="pa:p1q1"><strong>第一部分 题 1</strong></span> <a
+href="#pq:p1q1"><em>返回题目</em></a></p>
+<p>错。<span class="math inline">\(\cos(\omega_0n+\phi)\)</span>
+为周期序列的充要条件是 <span
+class="math inline">\(\omega_0/(2\pi)\)</span>
+为有理数；否则非周期，例如 <span class="math inline">\(\cos(\sqrt2\pi
+n)\)</span>。</p>
+<p><span id="pa:p1q3"><strong>第一部分 题 2</strong></span> <a
+href="#pq:p1q3"><em>返回题目</em></a></p>
+<p>对。LTI 系统 BIBO 稳定的充要条件是 <span
+class="math inline">\(\sum_n|h[n]|&lt;\infty\)</span>。</p>
+<p><span id="pa:p1q5"><strong>第一部分 题 3</strong></span> <a
+href="#pq:p1q5"><em>返回题目</em></a></p>
+<p>线性：<span
+class="math inline">\(T(ax_1+bx_2)=aT(x_1)+bT(x_2)\)</span>；时不变：<span
+class="math inline">\(T(x[n-m])=y[n-m]\)</span>；因果：<span
+class="math inline">\(y[n_0]\)</span> 只依赖 <span
+class="math inline">\(x[n],n\le n_0\)</span>，LTI 下等价于 <span
+class="math inline">\(h[n]=0,n&lt;0\)</span>；稳定：有界输入有界输出，LTI
+下等价于 <span class="math inline">\(\sum|h[n]|&lt;\infty\)</span>。</p>
+<p><span id="pa:p1q6"><strong>第一部分 题 4</strong></span> <a
+href="#pq:p1q6"><em>返回题目</em></a></p>
+<p><span class="math inline">\(1+\cos(\pi n/64)\)</span>：<span
+class="math inline">\(N=128\)</span>；<span
+class="math inline">\(\cos(\sqrt2\pi n)\)</span>：非周期；<span
+class="math inline">\(\cos(0.1n+0.2\pi)\)</span>：非周期；<span
+class="math inline">\(u[n-4]\)</span>：非周期。</p>
+<p><span id="pa:p1q7"><strong>第一部分 题 5</strong></span> <a
+href="#pq:p1q7"><em>返回题目</em></a></p>
+<p><span class="math inline">\(x_2[1]=2\)</span>，<span
+class="math inline">\(x_2[0]=1\)</span>，<span
+class="math inline">\(x_2[-1]=1\)</span>，其余为零。相当于先翻转再右移一位。</p>
+<p><span id="pa:p1q8"><strong>第一部分 题 6</strong></span> <a
+href="#pq:p1q8"><em>返回题目</em></a></p>
+<p>系统时变。直接代入得 <span
+class="math inline">\(y[n]=2(n+1)\delta[n-2]\)</span>，即 <span
+class="math inline">\(y[2]=6\)</span>。不能用卷积；卷积会给出 <span
+class="math inline">\(4\delta[n-2]\)</span>，与真实输出不符。</p>
+<p><span id="pa:p1q9"><strong>第一部分 题 7</strong></span> <a
+href="#pq:p1q9"><em>返回题目</em></a></p>
+<p>线性、因果；<span class="math inline">\(n_0\)</span> 有限时变，<span
+class="math inline">\(n_0=-\infty\)</span>
+时不变；两种情形都不稳定（常输入或阶跃输入使输出无界）。</p>
+<p><span id="pa:p1q13"><strong>第一部分 题 8</strong></span> <a
+href="#pq:p1q13"><em>返回题目</em></a></p>
+<p>(1)线性、时变、因果、不稳定；(2)非线性、时不变、因果、稳定；(3)线性、时变、因果、稳定；(4)线性、时变、非因果、稳定；(5)线性、时变、非因果、稳定。</p>
+<p><span id="pa:p1q15"><strong>第一部分 题 9</strong></span> <a
+href="#pq:p1q15"><em>返回题目</em></a></p>
+<p><span class="math inline">\(\cos(3\pi n/5-\pi/4)\)</span>：<span
+class="math inline">\(N=10\)</span>；两指数之和：<span
+class="math inline">\(N_1=3,N_2=5\)</span>，公共周期 <span
+class="math inline">\(15\)</span>；有限长矩形序列：非周期；<span
+class="math inline">\(e^{2n}\)</span>：非周期。</p>
+<p><span id="pa:p1q16"><strong>第一部分 题 10</strong></span> <a
+href="#pq:p1q16"><em>返回题目</em></a></p>
+<p><span class="math inline">\(h[n]=u[n]\)</span>，因果；<span
+class="math inline">\(\sum|h|=\infty\)</span>，不稳定。</p>
+<p><span id="pa:p1q17"><strong>第一部分 题 11</strong></span> <a
+href="#pq:p1q17"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(h=\{1,1,1,1\}\)</span>；线性、时不变、因果、稳定。若系数时变，则不是
+LTI，<span class="math inline">\(h[n]\)</span> 不能单独刻画，需要 Green
+函数或时变冲激响应。</p>
+<h2 class="unnumbered"
+id="第二部分ctftdtftdft-与-fft-1">第二部分CTFT、DTFT、DFT 与 FFT</h2>
+<p><span id="pa:p3q1"><strong>第二部分 题 1</strong></span> <a
+href="#pq:p3q1"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(X(e^{j\omega})=\dfrac{1}{1-ae^{-j\omega}}\)</span>，收敛条件
+<span class="math inline">\(|a|&lt;1\)</span>（绝对可和）。</p>
+<p><span id="pa:p3q2"><strong>第二部分 题 2</strong></span> <a
+href="#pq:p3q2"><em>返回题目</em></a></p>
+<p><span class="math inline">\(X[k]=X(z)\big|_{z=e^{j2\pi
+k/4}}\)</span>，DFT 是 z 变换在单位圆上的 4 点等间隔采样。</p>
+<p><span id="pa:p3q3"><strong>第二部分 题 3</strong></span> <a
+href="#pq:p3q3"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(y[n]=\sum_{r=0}^{L-1}x[n+rN/L]\)</span>；<span
+class="math inline">\(N=4,L=2\)</span>：<span
+class="math inline">\(y[0]=x[0]+x[2]\)</span>，<span
+class="math inline">\(y[1]=x[1]+x[3]\)</span>。</p>
+<p><span id="pa:p3q4"><strong>第二部分 题 4</strong></span> <a
+href="#pq:p3q4"><em>返回题目</em></a></p>
+<p><span class="math inline">\(y_c[n]=\sum_r y_l[n+rL]\)</span>；当
+<span class="math inline">\(L\ge N+M-1\)</span>
+时无混叠，主值序列等于线性卷积。</p>
+<p><span id="pa:p3q5"><strong>第二部分 题 5</strong></span> <a
+href="#pq:p3q5"><em>返回题目</em></a></p>
+<p>第一级：<span class="math inline">\(x[0]+x[2]\)</span>、<span
+class="math inline">\(x[1]+x[3]\)</span> 与 <span
+class="math inline">\((x[0]-x[2])W_4^0\)</span>、<span
+class="math inline">\((x[1]-x[3])W_4^1\)</span>；第二级做两个 2 点
+DFT，输出按自然序排列。</p>
+<p><span id="pa:p3q6"><strong>第二部分 题 6</strong></span> <a
+href="#pq:p3q6"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(x[n]=\dfrac1N\big[\mathrm{DFT}\{X^*[k]\}\big]^*\)</span>；框图顺序为取共轭、DFT、取共轭、乘
+<span class="math inline">\(1/N\)</span>。</p>
+<p><span id="pa:p3q7"><strong>第二部分 题 7</strong></span> <a
+href="#pq:p3q7"><em>返回题目</em></a></p>
+<p>以 4 为周期折叠：<span
+class="math inline">\(c_0=1+2=3\)</span>，<span
+class="math inline">\(c_1=2+8=10\)</span>，<span
+class="math inline">\(c_2=4\)</span>，<span
+class="math inline">\(c_3=5\)</span>，即 <span
+class="math inline">\(\{3,10,4,5\}\)</span>。</p>
+<p><span id="pa:p3q8"><strong>第二部分 题 8</strong></span> <a
+href="#pq:p3q8"><em>返回题目</em></a></p>
+<p>(1)错，FFT 是 DFT 的快速算法；(2)对；(3)对；(4)对。</p>
+<p><span id="pa:p3q9"><strong>第二部分 题 9</strong></span> <a
+href="#pq:p3q9"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(X(e^{j\omega})=1+2e^{-j\omega}\)</span>；<span
+class="math inline">\(X[k]=1+2e^{-j\pi k/4}\)</span>，<span
+class="math inline">\(k=0,\cdots,7\)</span>。</p>
+<p><span id="pa:p3q10"><strong>第二部分 题 10</strong></span> <a
+href="#pq:p3q10"><em>返回题目</em></a></p>
+<p>线性卷积 <span class="math inline">\(\{-8,-4,-14,1,-4,4\}\)</span>；5
+点圆周卷积 <span class="math inline">\(\{-4,-4,-14,1,-4\}\)</span>。</p>
+<p><span id="pa:p3q11"><strong>第二部分 题 11</strong></span> <a
+href="#pq:p3q11"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(X(e^{j\omega})=e^{-j\omega}+2e^{-j2\omega}+3e^{-j3\omega}\)</span>；<span
+class="math inline">\(X[k]=[6,-2+2j,-2,-2-2j]\)</span>。</p>
+<p><span id="pa:p3q12"><strong>第二部分 题 12</strong></span> <a
+href="#pq:p3q12"><em>返回题目</em></a></p>
+<p><span class="math inline">\(H\)</span> 为截止 <span
+class="math inline">\(0.65\pi\)</span> 的理想低通；<span
+class="math inline">\(G=[1,1,1,0,0,0,0,0]\)</span>；<span
+class="math inline">\(g[n]=\sum_r h[n+8r]=\frac18(1+e^{j\pi n/4}+e^{j\pi
+n/2})\)</span>。</p>
+<p><span id="pa:p3q13"><strong>第二部分 题 13</strong></span> <a
+href="#pq:p3q13"><em>返回题目</em></a></p>
+<p>周期 iff <span
+class="math inline">\(\omega/2\pi\in\mathbb{Q}\)</span>；因果 iff <span
+class="math inline">\(h[n]=0,n&lt;0\)</span>；FIR iff <span
+class="math inline">\(H(z)\)</span> 只有 <span
+class="math inline">\(z=0\)</span>
+极点；加窗后主瓣变窄但阻带衰减由窗型决定；DFT 是 DTFT 的等间隔采样。</p>
+<p><span id="pa:p3q14"><strong>第二部分 题 14</strong></span> <a
+href="#pq:p3q14"><em>返回题目</em></a></p>
+<p>长度须为 <span class="math inline">\(2^m\)</span>；复乘约 <span
+class="math inline">\(\frac N2\log_2N\)</span>、复加 <span
+class="math inline">\(N\log_2N\)</span>；与直接 DFT
+数值一致（仅舍入误差）；可分解为短序列。</p>
+<p><span id="pa:p3q15"><strong>第二部分 题 15</strong></span> <a
+href="#pq:p3q15"><em>返回题目</em></a></p>
+<p>不必为实；实部为偶；频谱以 <span class="math inline">\(2\pi\)</span>
+为周期；实偶序列的 DTFT 为实偶函数。</p>
+<p><span id="pa:p3q16"><strong>第二部分 题 16</strong></span> <a
+href="#pq:p3q16"><em>返回题目</em></a></p>
+<p><span class="math inline">\(X[0]=20\)</span>；<span
+class="math inline">\(X[4]=0\)</span>。</p>
+<p><span id="pa:p3q17"><strong>第二部分 题 17</strong></span> <a
+href="#pq:p3q17"><em>返回题目</em></a></p>
+<p>线性卷积 <span class="math inline">\(\{1,3,4,4,3,1\}\)</span>；4
+点圆周 <span class="math inline">\(\{4,4,4,4\}\)</span>；最少 <span
+class="math inline">\(L=8\)</span>。</p>
+<p><span id="pa:p3q18"><strong>第二部分 题 18</strong></span> <a
+href="#pq:p3q18"><em>返回题目</em></a></p>
+<p>瞬时频率 <span class="math inline">\(\omega_0+\lambda n\)</span>；DFT
+峰对应 <span class="math inline">\(k\approx(\omega_0+\lambda
+N/2)N/(2\pi)\)</span>，数字角频率 <span class="math inline">\(2\pi
+k/N\)</span>。</p>
+<p><span id="pa:p3q19"><strong>第二部分 题 19</strong></span> <a
+href="#pq:p3q19"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(X(e^{j\omega})=\dfrac{1-(ae^{-j\omega})^N}{1-ae^{-j\omega}}\)</span>。</p>
+<p><span id="pa:p3q20"><strong>第二部分 题 20</strong></span> <a
+href="#pq:p3q20"><em>返回题目</em></a></p>
+<p>线性卷积 <span class="math inline">\(\{1,3,4,4,5,5,2\}\)</span>；5
+点圆周 <span class="math inline">\(\{6,5,4,4,5\}\)</span>；最少 8
+点；框图：补零→FFT→相乘→IFFT。</p>
+<p><span id="pa:p3q22"><strong>第二部分 题 21</strong></span> <a
+href="#pq:p3q22"><em>返回题目</em></a></p>
+<p>同 p3q18：瞬时频率 <span class="math inline">\(\omega_0+\lambda
+n\)</span>，<span class="math inline">\(k\approx(\omega_0+\lambda
+N/2)N/(2\pi)\)</span>。</p>
+<p><span id="pa:p3q23"><strong>第二部分 题 22</strong></span> <a
+href="#pq:p3q23"><em>返回题目</em></a></p>
+<p>时域离散对应频域周期；存在条件为绝对可和（一致收敛）或平方可和（均方收敛）；ROC
+含单位圆时 <span
+class="math inline">\(X(e^{j\omega})=X(z)|_{z=e^{j\omega}}\)</span>。</p>
+<p><span id="pa:p3q25"><strong>第二部分 题 23</strong></span> <a
+href="#pq:p3q25"><em>返回题目</em></a></p>
+<p>线性卷积 <span
+class="math inline">\(\{-8,-4,-14,-7,-2,-7\}\)</span>；<span
+class="math inline">\(8\ge6\)</span>，8
+点圆周卷积等于线性卷积（补零后）。</p>
+<p><span id="pa:p3q26"><strong>第二部分 题 24</strong></span> <a
+href="#pq:p3q26"><em>返回题目</em></a></p>
+<p>点 <span class="math inline">\([2,0]\)</span>；4 点 <span
+class="math inline">\([2,1-j,0,1+j]\)</span>；<span
+class="math inline">\(X_2=[2,0,2,0]\)</span>；<span
+class="math inline">\(x_3=x_2[n-1]\)</span>，<span
+class="math inline">\(X_3=[2,0,-2,0]\)</span>。</p>
+<h2 class="unnumbered" id="第三部分z-变换与系统函数-1">第三部分Z
+变换与系统函数</h2>
+<p><span id="pa:p1q2"><strong>第三部分 题 1</strong></span> <a
+href="#pq:p1q2"><em>返回题目</em></a></p>
+<p>错。FIR 的 <span
+class="math inline">\(H(z)=\sum_{n=0}^{N-1}h[n]z^{-n}\)</span> 在 <span
+class="math inline">\(0&lt;|z|&lt;\infty\)</span> 收敛；只有稳定系统的
+ROC 才包含单位圆。</p>
+<p><span id="pa:p1q4"><strong>第三部分 题 2</strong></span> <a
+href="#pq:p1q4"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(X(z)=\dfrac{-1/3}{1-0.5z^{-1}}+\dfrac{4/3}{1-2z^{-1}}\)</span>。<span
+class="math inline">\(|z|&gt;2\)</span>：<span
+class="math inline">\(x[n]=\left[-\frac13(0.5)^n+\frac43
+2^n\right]u[n]\)</span>；<span
+class="math inline">\(0.5&lt;|z|&lt;2\)</span>：<span
+class="math inline">\(x[n]=-\frac13(0.5)^nu[n]-\frac43
+2^nu[-n-1]\)</span>；<span
+class="math inline">\(|z|&lt;0.5\)</span>：<span
+class="math inline">\(x[n]=\frac13(0.5)^nu[-n-1]-\frac43
+2^nu[-n-1]\)</span>。</p>
+<p><span id="pa:p1q10"><strong>第三部分 题 3</strong></span> <a
+href="#pq:p1q10"><em>返回题目</em></a></p>
+<p>分母 <span
+class="math inline">\(=(1+0.3z^{-1})(1+0.6z^{-1})\)</span>，<span
+class="math inline">\(X=\frac{5}{1+0.3z^{-1}}+\frac{2}{1+0.6z^{-1}}\)</span>，ROC
+<span class="math inline">\(|z|&gt;0.6\)</span>，<span
+class="math inline">\(x[n]=[5(-0.3)^n+2(-0.6)^n]u[n]\)</span>。</p>
+<p><span id="pa:p1q11"><strong>第三部分 题 4</strong></span> <a
+href="#pq:p1q11"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(X(z)=\dfrac{1}{1-re^{-j\omega_0}z^{-1}}\)</span>，ROC
+<span class="math inline">\(|z|&gt;r\)</span>。</p>
+<p><span id="pa:p1q12"><strong>第三部分 题 5</strong></span> <a
+href="#pq:p1q12"><em>返回题目</em></a></p>
+<p>分母 <span
+class="math inline">\(=(1-0.5z^{-1})(1-4z^{-1})\)</span>，<span
+class="math inline">\(X=\frac{-2/35}{1-0.5z^{-1}}+\frac{37/35}{1-4z^{-1}}\)</span>。<span
+class="math inline">\(|z|&gt;4\)</span>：<span
+class="math inline">\(x=\left[-\frac{2}{35}(0.5)^n+\frac{37}{35}4^n\right]u[n]\)</span>；<span
+class="math inline">\(0.5&lt;|z|&lt;4\)</span>：<span
+class="math inline">\(x=-\frac{2}{35}(0.5)^nu[n]-\frac{37}{35}4^nu[-n-1]\)</span>；<span
+class="math inline">\(|z|&lt;0.5\)</span>：<span
+class="math inline">\(x=\frac{2}{35}(0.5)^nu[-n-1]-\frac{37}{35}4^nu[-n-1]\)</span>。</p>
+<p><span id="pa:p1q14"><strong>第三部分 题 6</strong></span> <a
+href="#pq:p1q14"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(H(z)=\dfrac{z^{-1}}{1-z^{-1}-z^{-2}}\)</span>，极点
+<span
+class="math inline">\((1\pm\sqrt5)/2\approx1.618,-0.618\)</span>。因果
+ROC <span class="math inline">\(|z|&gt;1.618\)</span>，不稳定。稳定 ROC
+为 <span class="math inline">\(0.618&lt;|z|&lt;1.618\)</span>，此时
+<span class="math inline">\(h[n]\)</span> 为两边序列（含 <span
+class="math inline">\(0.618^{-n}\)</span> 的右支与 <span
+class="math inline">\(1.618^{-n}\)</span> 的左支）。</p>
+<h2 class="unnumbered" id="第四部分变换域-lti-系统-1">第四部分变换域 LTI
+系统</h2>
+<p><span id="pa:p3q21"><strong>第四部分 题 1</strong></span> <a
+href="#pq:p3q21"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(h[n]=\dfrac{\sin(0.6\pi(n-2))-\sin(0.3\pi(n-2))}{\pi(n-2)}\)</span>（<span
+class="math inline">\(n\ne2\)</span>），<span
+class="math inline">\(h[2]=0.3\)</span>；输出 <span
+class="math inline">\(0.8\sin(0.5\pi(n-2))\)</span>。</p>
+<p><span id="pa:p3q24"><strong>第四部分 题 2</strong></span> <a
+href="#pq:p3q24"><em>返回题目</em></a></p>
+<p><span class="math inline">\(h[n]\)</span>
+为实偶序列；不一定最小相位、全通或因果；一般非因果（除非退化为 <span
+class="math inline">\(h[n]=0,n&lt;0\)</span>）。</p>
+<p><span id="pa:p4q2"><strong>第四部分 题 3</strong></span> <a
+href="#pq:p4q2"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(H(z)=K\dfrac{1-\frac12z^{-2}}{1+\frac13z^{-2}}\)</span>；ROC
+<span class="math inline">\(|z|&gt;1/\sqrt3\)</span>，稳定；<span
+class="math inline">\(\omega=0,\pi\)</span> 为 <span
+class="math inline">\(\frac38|K|\)</span>，<span
+class="math inline">\(\omega=\pi/2\)</span> 为 <span
+class="math inline">\(\frac94|K|\)</span>，带通；稳态 <span
+class="math inline">\(A|H|\cos(\omega_0n+\angle H)\)</span>。</p>
+<p><span id="pa:p4q5"><strong>第四部分 题 4</strong></span> <a
+href="#pq:p4q5"><em>返回题目</em></a></p>
+<p>系数对称，具有线性相位；幅度部分 <span
+class="math inline">\(2a_1\cos(3\omega/2)+2a_2\cos(\omega/2)\)</span>
+为实；整体含 <span
+class="math inline">\(e^{j(k-1/2)\omega}\)</span>，一般不是实函数。</p>
+<p><span id="pa:p4q7"><strong>第四部分 题 5</strong></span> <a
+href="#pq:p4q7"><em>返回题目</em></a></p>
+<p>零点 <span class="math inline">\(z=-1\)</span>，极点 <span
+class="math inline">\(z=3,1/3\)</span>；稳定 ROC 为 <span
+class="math inline">\(1/3&lt;|z|&lt;3\)</span>，非因果；<span
+class="math inline">\(\omega=0\)</span> 增益 <span
+class="math inline">\(-1.5\)</span>，<span
+class="math inline">\(\omega=\pi\)</span> 为零，低通；直接 II：<span
+class="math inline">\(b=[1,1]\)</span>，<span
+class="math inline">\(a=[1,-10/3,1]\)</span>。</p>
+<p><span id="pa:p4q10"><strong>第四部分 题 6</strong></span> <a
+href="#pq:p4q10"><em>返回题目</em></a></p>
+<p>零点 <span class="math inline">\(\pm1,0.8\)</span>，极点 <span
+class="math inline">\(z=0\)</span> 三重；FIR，稳定；<span
+class="math inline">\(z=1\)</span> 为零点，直流增益 <span
+class="math inline">\(0\)</span>。</p>
+<p><span id="pa:p4q11"><strong>第四部分 题 7</strong></span> <a
+href="#pq:p4q11"><em>返回题目</em></a></p>
+<p>(1)错，系数不对称；(2)对；(3)对；(4)错，镜像零点只是必要条件，还需系数对称或反对称。</p>
+<p><span id="pa:p4q12"><strong>第四部分 题 8</strong></span> <a
+href="#pq:p4q12"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(H(z)=\dfrac{1-0.6z^{-1}}{1-0.8z^{-1}}\)</span>；<span
+class="math inline">\(H(e^{j\omega})=\dfrac{1-0.6e^{-j\omega}}{1-0.8e^{-j\omega}}\)</span>；<span
+class="math inline">\(y[n]-0.8y[n-1]=x[n]-0.6x[n-1]\)</span>。</p>
+<p><span id="pa:p4q13"><strong>第四部分 题 9</strong></span> <a
+href="#pq:p4q13"><em>返回题目</em></a></p>
+<p>零点 <span
+class="math inline">\(e^{j\pi/3},e^{j\pi},e^{j5\pi/3}\)</span>，极点
+<span class="math inline">\(z=0\)</span> 三重；<span
+class="math inline">\(|H|=2|\cos(3\omega/2)|\)</span>；<span
+class="math inline">\(x_1\)</span> 输出 <span
+class="math inline">\(2\delta[n]+2\delta[n-2]+6\delta[n-3]+2\delta[n-5]+4\delta[n-6]\)</span>；<span
+class="math inline">\(x_2=\sin(\pi n/3)\)</span> 输出 <span
+class="math inline">\(0\)</span>。</p>
+<p><span id="pa:p4q14"><strong>第四部分 题 10</strong></span> <a
+href="#pq:p4q14"><em>返回题目</em></a></p>
+<p>A：极点仅在原点、零点成镜像四元组，为线性相位 FIR
+且稳定；B：零极点关于单位圆镜像，为全通；C：零极点均在单位圆内，为最小相位；D：极点在内、部分零点在外，稳定但非最小相位。</p>
+<p><span id="pa:p4q16"><strong>第四部分 题 11</strong></span> <a
+href="#pq:p4q16"><em>返回题目</em></a></p>
+<p>同 p4q13：零点 <span
+class="math inline">\(e^{j\pi/3},e^{j\pi},e^{j5\pi/3}\)</span>，极点原点三重；<span
+class="math inline">\(|H|=2|\cos(3\omega/2)|\)</span>；输出分别为 <span
+class="math inline">\(2\delta[n]+2\delta[n-2]+6\delta[n-3]+2\delta[n-5]+4\delta[n-6]\)</span>
+与 <span class="math inline">\(0\)</span>。</p>
+<p><span id="pa:p4q17"><strong>第四部分 题 12</strong></span> <a
+href="#pq:p4q17"><em>返回题目</em></a></p>
+<p>零点 <span class="math inline">\(e^{\pm j\pi/3}\)</span>，极点 <span
+class="math inline">\(0.8,0.4\)</span>，稳定；<span
+class="math inline">\(|H(e^{j0})|=25/3\)</span>，相位 <span
+class="math inline">\(0\)</span>；<span
+class="math inline">\(\omega=\pi/3\)</span> 处为零，呈陷波特性。</p>
+<p><span id="pa:p4q18"><strong>第四部分 题 13</strong></span> <a
+href="#pq:p4q18"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(H=\dfrac{1-0.25z^{-1}}{1-0.5z^{-1}}\)</span>，IIR；极点
+<span class="math inline">\(0.5\)</span> 在单位圆内，稳定；零点 <span
+class="math inline">\(0.25\)</span>
+在内，最小相位。相同幅度不唯一，可级联全通 <span
+class="math inline">\((z^{-1}-a)/(1-az^{-1})\)</span>。</p>
+<p><span id="pa:p4q19"><strong>第四部分 题 14</strong></span> <a
+href="#pq:p4q19"><em>返回题目</em></a></p>
+<p>同 p4q17：零点 <span class="math inline">\(e^{\pm
+j\pi/3}\)</span>，极点 <span
+class="math inline">\(0.8,0.4\)</span>；稳定；<span
+class="math inline">\(|H(0)|=25/3\)</span>、相位 <span
+class="math inline">\(0\)</span>；<span
+class="math inline">\(\omega=\pi/3\)</span> 陷波。</p>
+<p><span id="pa:p4q21"><strong>第四部分 题 15</strong></span> <a
+href="#pq:p4q21"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(H=\dfrac{0.1}{1-0.9z^{-1}}\)</span>，<span
+class="math inline">\(h=0.1(0.9)^nu[n]\)</span>，因果稳定；<span
+class="math inline">\(|H(0)|=1\)</span>、相位 <span
+class="math inline">\(0\)</span>；<span
+class="math inline">\(|H(\pi/2)|=0.1/\sqrt{1.81}\approx0.0743\)</span>、相位
+<span class="math inline">\(-0.733\)</span>；输出 <span
+class="math inline">\(100+0.111\cos(\pi
+n/2-0.733)\)</span>，波动被平滑。</p>
+<h2 class="unnumbered" id="第五部分采样与重构-1">第五部分采样与重构</h2>
+<p><span id="pa:p2q1"><strong>第五部分 题 1</strong></span> <a
+href="#pq:p2q1"><em>返回题目</em></a></p>
+<p>低通：<span class="math inline">\(f_s\ge2f_H\)</span>；带通 <span
+class="math inline">\([f_L,f_H]\)</span>、<span
+class="math inline">\(B=f_H-f_L\)</span>、<span
+class="math inline">\(M=\lfloor f_H/B\rfloor\)</span>：<span
+class="math inline">\(\frac{2f_H}{M+1}\le
+f_s\le\frac{2f_L}{M}\)</span>。仅给带宽不够，还必须知道频带位置。</p>
+<p><span id="pa:p2q3"><strong>第五部分 题 2</strong></span> <a
+href="#pq:p2q3"><em>返回题目</em></a></p>
+<p><span class="math inline">\(\omega=2\pi f/f_s\)</span>，支撑为 <span
+class="math inline">\([\pi/15,0.8\pi]\cup[-0.8\pi,-\pi/15]\)</span>。</p>
+<p><span id="pa:p2q4"><strong>第五部分 题 3</strong></span> <a
+href="#pq:p2q4"><em>返回题目</em></a></p>
+<p><span class="math inline">\(k=fN/f_s\)</span>：<span
+class="math inline">\(1\ \mathrm{Hz}\to k=2\)</span>，<span
+class="math inline">\(3\ \mathrm{Hz}\to k=6\)</span>。<span
+class="math inline">\(|X[2]|=|X[14]|=0.7\times8=5.6\)</span>，<span
+class="math inline">\(|X[6]|=|X[10]|=0.9\times8=7.2\)</span>，其余为零。</p>
+<p><span id="pa:p2q5"><strong>第五部分 题 4</strong></span> <a
+href="#pq:p2q5"><em>返回题目</em></a></p>
+<p><span class="math inline">\(15\
+\mathrm{kHz}\to15\pi/8\equiv-\pi/8\)</span>，混叠到 <span
+class="math inline">\(1\ \mathrm{kHz}\)</span>；<span
+class="math inline">\(40\ \mathrm{kHz}\to\pi\)</span>，混叠到 <span
+class="math inline">\(8\
+\mathrm{kHz}\)</span>。前者形成低频啸叫，后者接近奈奎斯特造成高频失真；ADC
+前需截止略高于 <span class="math inline">\(3.4\ \mathrm{kHz}\)</span>
+的低通。</p>
+<h2 class="unnumbered" id="第六部分iir-与-fir-滤波器设计-1">第六部分IIR
+与 FIR 滤波器设计</h2>
+<p><span id="pa:p4q1"><strong>第六部分 题 1</strong></span> <a
+href="#pq:p4q1"><em>返回题目</em></a></p>
+<p>错。<span class="math inline">\(\Omega=\frac2T\tan(\omega/2)\)</span>
+为非线性关系，设计时需频率预畸。</p>
+<p><span id="pa:p4q3"><strong>第六部分 题 2</strong></span> <a
+href="#pq:p4q3"><em>返回题目</em></a></p>
+<p>由阻带衰减 <span class="math inline">\(A_s\)</span>
+选窗型；由过渡带宽定窗长 <span class="math inline">\(N\)</span>；求理想
+<span class="math inline">\(h_d[n]\)</span>；加窗 <span
+class="math inline">\(h=h_dw\)</span>；校验频响。</p>
+<p><span id="pa:p4q6"><strong>第六部分 题 3</strong></span> <a
+href="#pq:p4q6"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(H_a(s)=\frac16\dfrac{s^2+1}{(s+1/2)(s+1/3)}\)</span>；代入
+<span class="math inline">\(s=\frac{1-z^{-1}}{1+z^{-1}}\)</span> 得
+<span
+class="math inline">\(H(z)=\dfrac{1+z^{-2}}{6-5z^{-1}+z^{-2}}\)</span>。</p>
+<p><span id="pa:p4q8"><strong>第六部分 题 4</strong></span> <a
+href="#pq:p4q8"><em>返回题目</em></a></p>
+<p><span class="math inline">\(\omega_p=2\pi/3\)</span>、<span
+class="math inline">\(\omega_s=14\pi/15\)</span>；预畸 <span
+class="math inline">\(\Omega_p=\sqrt3\)</span>、<span
+class="math inline">\(\Omega_s\approx9.514\)</span>；<span
+class="math inline">\(N=3\)</span>、<span
+class="math inline">\(\Omega_c\approx2.17\)</span>；<span
+class="math inline">\(H(z)\approx\dfrac{0.4091(1+z^{-1})^3}{1+1.3106z^{-1}+0.7967z^{-2}+0.1658z^{-3}}\)</span>。</p>
+<p><span id="pa:p4q9"><strong>第六部分 题 5</strong></span> <a
+href="#pq:p4q9"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(G=(1-z^{-1})(1-0.5z^{-1}+0.125z^{-2})\)</span>，零点
+<span class="math inline">\(1,0.25\pm j0.25\)</span>；<span
+class="math inline">\(H=1-5.5z^{-1}+14.625z^{-2}-14.625z^{-3}+5.5z^{-4}-z^{-5}\)</span>；单位圆零点
+<span class="math inline">\(z=1\)</span>。</p>
+<p><span id="pa:p4q15"><strong>第六部分 题 6</strong></span> <a
+href="#pq:p4q15"><em>返回题目</em></a></p>
+<p><span class="math inline">\(N=44100/10=4410\)</span>，基 2 取 <span
+class="math inline">\(8192\)</span>；预畸 <span
+class="math inline">\(\Omega_p\approx0.2469\)</span>、<span
+class="math inline">\(\Omega_s\approx0.860\)</span>，<span
+class="math inline">\(N=2\)</span>、<span
+class="math inline">\(\Omega_c\approx0.247\)</span>；<span
+class="math inline">\(H_a(s)=\dfrac{\Omega_c^2}{s^2+\sqrt2\Omega_c
+s+\Omega_c^2}\)</span>，<span
+class="math inline">\(s=\dfrac{1-z^{-1}}{1+z^{-1}}\)</span>。</p>
+<p><span id="pa:p4q20"><strong>第六部分 题 7</strong></span> <a
+href="#pq:p4q20"><em>返回题目</em></a></p>
+<p>两级级联，<span
+class="math inline">\(\omega_{01}=\pi/4\)</span>、<span
+class="math inline">\(\omega_{02}=\pi/2\)</span>；<span
+class="math inline">\(h=h_1*h_2\)</span> 长度 5，对称故线性相位；群延迟
+2 样本 <span class="math inline">\(=0.25\)</span> ms <span
+class="math inline">\(&lt;0.3\)</span> ms；长度 10 移动平均延迟 4.5 样本
+<span class="math inline">\(=0.5625\)</span> ms，且零点在 <span
+class="math inline">\(800k\)</span> Hz，不能对准 1000/2000 Hz。</p>
+<h2 class="unnumbered"
+id="第七部分系统框图与滤波器结构-1">第七部分系统框图与滤波器结构</h2>
+<p><span id="pa:p4q4"><strong>第七部分 题 1</strong></span> <a
+href="#pq:p4q4"><em>返回题目</em></a></p>
+<p>(1)错，FIR 无反馈；(2)对，<span class="math inline">\(H(z)\)</span>
+的极点只在 <span class="math inline">\(z=0\)</span>；(3)错。</p>
+<p><span id="pa:p5q1"><strong>第七部分 题 2</strong></span> <a
+href="#pq:p5q1"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(H_2=1+2z^{-1}+3z^{-2}+2z^{-3}+z^{-4}\)</span>，零点
+<span class="math inline">\(e^{\pm j2\pi/3}\)</span>（二重）；取 <span
+class="math inline">\(H_3=H_2\dfrac{z^{-1}-a}{1-az^{-1}}\)</span>（<span
+class="math inline">\(|a|&lt;1\)</span>）即同幅度不同 <span
+class="math inline">\(h\)</span>；直接型抽头 <span
+class="math inline">\(1,2,3,2,1\)</span>。</p>
+<p><span id="pa:p5q2"><strong>第七部分 题 3</strong></span> <a
+href="#pq:p5q2"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(H=\dfrac{4z^{-2}-2z^{-3}}{1-\frac13z^{-1}-\frac29z^{-2}}\)</span>，<span
+class="math inline">\(b=[0,0,4,-2]\)</span>、<span
+class="math inline">\(a=[1,-1/3,-2/9]\)</span>；<span
+class="math inline">\(h[n]=9\delta[n-1]-10(-\frac13)^{n-1}u[n-1]+(\frac23)^{n-1}u[n-1]\)</span>；<span
+class="math inline">\(H(e^{j\omega})=\dfrac{4e^{-j2\omega}-2e^{-j3\omega}}{1-\frac13e^{-j\omega}-\frac29e^{-j2\omega}}\)</span>。</p>
+<p><span id="pa:p5q3"><strong>第七部分 题 4</strong></span> <a
+href="#pq:p5q3"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(H=\dfrac{(1+z^{-1})^2}{(1-0.5z^{-1})(1-0.7z^{-1})}\)</span>；直接
+II：<span class="math inline">\(b=[1,2,1]\)</span>、<span
+class="math inline">\(a=[1,-1.2,0.35]\)</span>；级联为两个一阶节 <span
+class="math inline">\(\frac{1+z^{-1}}{1-0.5z^{-1}}\cdot\frac{1+z^{-1}}{1-0.7z^{-1}}\)</span>。</p>
+<p><span id="pa:p5q4"><strong>第七部分 题 5</strong></span> <a
+href="#pq:p5q4"><em>返回题目</em></a></p>
+<p>模拟输入→抗混叠低通→ADC→DSP（FFT/处理/IFFT）→DAC→重建低通→模拟输出；<span
+class="math inline">\(N=4410\)</span>，基 2 取 <span
+class="math inline">\(8192\)</span>。</p>
+<p><span id="pa:p5q5"><strong>第七部分 题 6</strong></span> <a
+href="#pq:p5q5"><em>返回题目</em></a></p>
+<p><span
+class="math inline">\(x[n]=\frac1N[\mathrm{DFT}\{X^*[k]\}]^*\)</span>；顺序为共轭→DFT→共轭→乘
+<span class="math inline">\(1/N\)</span>。</p>
+
+</div>
+    </article>
+  </main>
+</body>
+</html>

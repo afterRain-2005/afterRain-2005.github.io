@@ -1,31 +1,87 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8c1515">
   <title>Yiwei Liu</title>
   <link rel="stylesheet" href="assets/live2d.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <main>
-    <div class="home">
-      <h1>Yiwei Liu</h1>
-      <p class="affiliation">
-        Electronic Information School, Wuhan University<br>
-        B.Eng. candidate in Telecommunications Engineering, Class of 2024
-      </p>
-      <p class="interests">
-        <span class="interests-label">Interests:</span>
-        <span>Audio Generation, Embodied AI, Embedded System, ML Sys, Agentic System.</span>
-      </p>
-
-      <div class="home-links">
-        <a href="https://github.com/afterRain-2005">GitHub</a>
-        <a href="about.html">About (CV)</a>
-      </div>
+<body class="home layout-frame">
+  <aside class="sidebar">
+    <h1 class="rail-name">Yiwei Liu</h1>
+    <div class="rail-search">
+      <input id="noteSearch" type="search" placeholder="Search notes…" autocomplete="off" spellcheck="false" aria-label="Search notes">
     </div>
+    <p class="rail-affiliation">
+      Electronic Information School, Wuhan University<br>
+      B.Eng. candidate in Telecommunications Engineering, Class of 2024
+    </p>
+    <p class="rail-interests">
+      Interests: Audio Generation, Embodied AI, Embedded System, ML Sys, Agentic System.
+    </p>
+    <div class="side-foot">
+      <a href="https://www.zhihu.com/people/afterrainnn" title="Zhihu" aria-label="Zhihu" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.685 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></svg>
+      </a>
+      <a href="https://github.com/afterRain-2005" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </aside>
+  <div class="divider"></div>
+
+  <div class="topbar">
+    <h2 class="page-title">Blog</h2>
+  </div>
+  <div class="navband">
+  <nav class="top-nav">
+      <a class="on" href="index.html">home</a>
+      <a href="#blog">blog</a>
+      <a href="about.html">about</a>
+    </nav>
+  </div>
+
+  <main class="home-main">
+    <ul class="ftree" id="blog">
+      <li>
+        <details open>
+          <summary><span class="fn">Junior · Fall Semester</span></summary>
+          <ul>
+            <li><a class="file" href="notes/information-theory.html"><span class="fn">Information Theory</span></a></li>
+            <li><a class="file" href="notes/communication-principles.html"><span class="fn">Communication Principles</span></a></li>
+            <li><a class="file" href="notes/microprocessor.html"><span class="fn">Microprocessor</span></a></li>
+            <li><a class="file" href="notes/digital-signal-processing.html"><span class="fn">Digital Signal Processing</span></a></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details open>
+          <summary><span class="fn">Mathematical Foundations</span></summary>
+          <ul>
+            <li><a class="file" href="notes/complex-analysis-for-engineering.html"><span class="fn">Complex Analysis for Engineering</span></a></li>
+            <li><a class="file" href="notes/transforms.html"><span class="fn">Transforms</span></a></li>
+          </ul>
+        </details>
+      </li>
+    </ul>
   </main>
+
+  <script>
+    (function () {
+      var q = document.getElementById('noteSearch');
+      var files = document.querySelectorAll('#blog a.file');
+      if (!q) return;
+      q.addEventListener('input', function () {
+        var v = q.value.trim().toLowerCase();
+        files.forEach(function (a) {
+          var hit = !v || a.textContent.toLowerCase().indexOf(v) >= 0;
+          a.parentNode.style.display = hit ? '' : 'none';
+        });
+      });
+    })();
+  </script>
   <script src="assets/live2d-widget.js"></script>
 </body>
 </html>

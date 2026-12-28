@@ -1,0 +1,519 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8c1515">
+  <title>Microprocessor — Yiwei Liu</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="note-page layout-frame">
+  <aside class="sidebar">
+    <h1 class="rail-name">Yiwei Liu</h1>
+    <div class="rail-search">
+      <input type="search" placeholder="Search notes…" autocomplete="off" spellcheck="false" aria-label="Search notes">
+    </div>
+    <p class="rail-affiliation">
+      Electronic Information School, Wuhan University<br>
+      B.Eng. candidate in Telecommunications Engineering, Class of 2024
+    </p>
+    <div class="side-foot">
+      <a href="https://www.zhihu.com/people/afterrainnn" title="Zhihu" aria-label="Zhihu" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.685 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></svg>
+      </a>
+      <a href="https://github.com/afterRain-2005" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </aside>
+  <div class="divider"></div>
+
+  <div class="topbar">
+    <h1 class="page-title">Microprocessor</h1>
+  </div>
+  <div class="navband">
+  <nav class="top-nav">
+      <a href="../index.html">home</a>
+      <a class="on" href="../index.html#blog">blog</a>
+      <a href="../about.html">about</a>
+    </nav>
+  </div>
+
+  <main class="note-main">
+    <article class="note">
+      <div class="note-body">
+<h2>微处理器系统设计（C51）</h2>
+<h2>CH2 51单片机的结构</h2>
+<p>笔者特别不愿意在这种古代单片机上花费时间（电赛时都是使用M0或STM32）。迫于考试，让我用最快的速度过一遍这个课，也造福一下以后的迫于教育体系之落后而需要学习C51与8051汇编的大学生。</p>
+<p>1.微处理器（CPU）包括：运算器（累加器ACC、寄存器B、程序状态寄存器PSW）、控制器（程序计数器PC、指令寄存器IR、定时与控制逻辑）2.片内存储器包括：程序存储器（内部ROM，4kB）000H~0FFFH数据存储器（内部RAM，128kB）00H~7FH特殊功能寄存器（SFR）21个，统一编址于80H~FFH存储器结构：•  普林斯顿结构（冯诺依曼结构）程序和数据共用一个存储器空间•  哈佛结构：程序存储器和数据存储器相互独立51单片机是哈佛结构的，具有四个存储器空间（片内片外 × 程序数据）</p>
+<p>51的程序存储器配置PC是16位的计数器，所以能寻址64KB的ROM程序存储器配置：通过EA信号来区分片内和片外程序存储器。</p>
+<p>1</p>
+<img src="../assets/notes/microprocessor/fig001.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig002.jpeg" alt="">
+<p>数据存储器配置：</p>
+<p>3.外设包括：四个8位并行口、一个全双工的串行口2个16位定时计数器、一个中断系统</p>
+<p>IO情况：•  P0 作为总线时可驱动8个TTL负载，漏极开路的双向IO口，当系统拓展外部存储器或IO时，做低八位地址和数据总线的分时复用•  P1驱动4个TTL负载的8位准双向IO口•  P2同P1•  P3（重点记忆）0 1 2 3 4 5 6 7RXD TXD INT0 INT1 TIMER0 TIMER1 WR RD</p>
+<p>寄存器情况：运算相关寄存器：ACC，8位累加寄存器B，8位，用于乘除运算程序状态字寄存器PSW（Program State Word），8位</p>
+<p>2</p>
+<img src="../assets/notes/microprocessor/fig003.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig004.jpeg" alt="">
+<h2>CH3 8051汇编指令系统</h2>
+<p>指针相关寄存器：SP栈顶指针，常设在30H~7FH；堆栈区向地址增大方向生成的DPTR数据指针，16位，分为DPH和DPL，用来存放16位地址，访问片外RAM或ROMIO相关寄存器：并行P0~P3：8位串行口数据缓冲寄存器SBUF串行口控制寄存器SCON中断相关寄存器：中断允许寄存器IE中断优先级控制寄存器IP定时计数相关寄存器：TH0，TL0：定时器0计数的初值寄存器TH1，TL1：定时器1计数的初值寄存器定时/计数器的工作方式寄存器TMOD定时/计数器的控制寄存器TCON5.时序与复位初始化操作： 把PC初始化为0000H复位信号及其产生： RST引脚上持续24个振荡周期(即2T)以上高电平机器周期的公式： 𝑇𝑐𝑦= 12</p>
+<p>𝑓𝑜𝑠𝑐</p>
+<p>重点记忆：可位寻址寄存器-</p>
+<p>3</p>
+<img src="../assets/notes/microprocessor/fig005.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig006.jpeg" alt="">
+<p>可位寻址的SFR：P0、P1、P2、P3、TCON、SCON、IE、IP、PSW、ACC、B。片内RAM的20H~2FH也可位寻址，位地址为00H~7FH。</p>
+<p>寻址方式：寄存器寻址：INC R0直接寻址：MOV A，3AH立即寻址：MOV DPTR,#8000H寄存器间接寻址：MOVX A,@DPTR ；A ← ((DPTR))寄存器间接寻址的寻址范围：⑴片内RAM的低128单元，只能采用R0或R1为间址寄存器，其形式为@Ri （i＝0，1）⑵片外RAM 的64 KB单元，使用DPTR作为间址寄存器，其形式为＠DPTR， 例:MOVX A，＠DPTR⑶片外RAM低256单元，除了可使用DPTR作为间址寄存器外，也可用R0 或R1作间址寄存器。例：MOVX A，＠R0⑷堆栈区：堆栈操作指令（PUSH和POP）也应算作是寄存器间接寻址，即 以堆栈指针（SP）作间址寄存器的间接寻址方式变址寻址：以DPTR或PC作基址寄存器，累加器A作变址寄存器，以两者内 容相加,形成的16位程序存储器地址作为操作数地址，MOVC A，＠A＋DPTR</p>
+<p>⑴只能对程序存储器进行寻址 是专门针对程序存储器的寻址方式⑵变址寻址指令只有三条 MOVC A，@A＋DPTR MOVC A，＠A＋PC JMP @A＋DPTR⑶这三条指令都是单字节指令⑷用于查表操作或散转操作</p>
+<p>4</p>
+<img src="../assets/notes/microprocessor/fig007.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig008.jpeg" alt="">
+<h2>CH4 C51语言编程</h2>
+<p>相对寻址 JC 75H例题：求A中数据的平方数（远程查表法）MOV DPTR, #TABLEMOVC A,@A+DPTR ;MOVC用于查ROM表MOV 20H,AHERE: SJMP HERE;原地死循环TABLE: DB 00H,01H,04H,09HDB 16H,25H,36HDB 49H,64H,81H汇编指令汇总：数据传送：MOV、MOVX、MOVC、PUSH、POP、XCH、XCHD。算术和逻辑：ADD、ADDC、SUBB、INC、DEC、MUL、DIV、DA、ANL、ORL、XRL、CLR、CPL、RL、RR、RLC、RRC、SWAP。转移和位操作：SJMP、AJMP、LJMP、CJNE、DJNZ、ACALL、LCALL、RET、RETI、SETB、JB、JNB、JBC。</p>
+<p>1. 扩充的数据类型：bit位 sfr特殊功能寄存器，取值范围0~255 sfr16特殊功能寄存器，取值范围0~65535 sbit可寻址位2. 存储器类型：</p>
+<p>变量定义格式：(存储种类)+数据类型+存储器类型+变量名。3.__at__关键字_at_用于给全局变量指定绝对地址，例如：</p>
+<p>unsigned char data dat _at_ 0x30;unsigned char xdata rx_buf[16] _at_ 0x1000;</p>
+<p>4.中断函数的句柄中断函数：void 函数名(void) interrupt 中断号，外部中断0、T0、外部中断1、T1、串口依次为0~4。</p>
+<p>5</p>
+<img src="../assets/notes/microprocessor/fig009.jpeg" alt="">
+<h2>CH5 中断系统</h2>
+<p>volatile bit int0_flag;</p>
+<p>void INT0_ISR(void) interrupt 0{int0_flag = 1;}</p>
+<p>5.例题总结（来自往年题）片内BCD码转二进制见2023年第11题，片外RAM查找数据见2022年第11题，外部数据转BCD码见2021年第6题。</p>
+<p>51单片机的中断系统含有5个中断源，2个优先级，可实现2级中断嵌套。简答题：51单片机的CPU是怎么响应中断的？其前提条件是什么？以中断0为例条件：P3.2上有有效请求，EA=1，EX0=1，且无同级或更高优先级的中断正在服务。IT0=0为低电平触发，IT0=1为下降沿触发。响应：CPU采样请求，执行完当前指令后将断点压栈，转到0003H。服务程序保护现场、处理中断、恢复现场，最后用RETI返回。中断源分别为：</p>
+<p>中断矢量 是中断服务程序的入口地址。</p>
+<p>6</p>
+<img src="../assets/notes/microprocessor/fig010.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig011.jpeg" alt="">
+<p>中断控制：TCON中断控制寄存器：</p>
+<p>IT0（TCON.0），外部中断0触发方式控制位•  当IT0=0时，为电平触发方式•  当IT0=1时，为边沿触发方式（下降沿有效）IE0（TCON.1），外部中断0中断请求标志TF0、TF1:T0、T1溢出中断请求标志SCON中断请求标志寄存器：</p>
+<p>RI（SCON.0）、TI（SCON.1）由硬件置位。必须由软件清除IE中断允许控制寄存器：</p>
+<p>IP中断优先级控制寄存器：</p>
+<p>7</p>
+<img src="../assets/notes/microprocessor/fig012.png" alt="">
+<img src="../assets/notes/microprocessor/fig013.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig014.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig015.jpeg" alt="">
+<p>内部顺序：外部中断0&gt;T0&gt;外部中断1&gt;T1&gt;串口试编写设置外部中断INT0和串行接口中断为高优先级，外部中断 INT1为低优先级。屏蔽T0和T1中断请求的初始化程序段。</p>
+<p>ORGSJMPORG0000HMAIN0003HLJMP INT0INT ；设外部中断中断矢量ORG 0013HLJMP INT1INT ；设外部中断中断矢量ORG0023HLJMP SIOINT ；设串行口中断矢量ORG0030HMAIN：…MOV IP，#00010001B ；设INT0和串口中断为高优先级MOV IE, #10010101B；允许INT0、INT1、串口中断，开CPU中断MOVTCON，#00000101B；设INT0和INT1为边沿触发方式</p>
+<p>例:中断程序设计举例 外部中断源编程: 设外部中断信号为负脉冲， 接入到外中断1引脚。要求 每中断一次,从 P1.4~P1.7读入外部开 关状态,并将这些状态从 P1.0~P1.3由LED指示</p>
+<p>外部中断源的扩展方法：1.采用OC门经线或后实现</p>
+<p>8</p>
+<img src="../assets/notes/microprocessor/fig016.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig017.jpeg" alt="">
+<h2>CH6 定时计数器</h2>
+<p>INT0的中断服务程序如下：</p>
+<p>重要控制寄存器TMOD：C/T：0 定时器模式；1 计数器模式D7 D6 D5 D4 D3 D2 D1 D0GATE1 C/T 1 M1_1 M0_1 GATE0 C/T 0 M1_0 M0_0</p>
+<p>其中M1M0以其二进制值选择工作方式工作方式0：13位计数器工作方式1：16位计数器工作方式2：自动重装在8位计数器，用于串口工作方式3：T0分为两个8位计数器，T1停止计数TCON：8FH 8EH 8DH 8CH 8BH 8AH 89H 88HTF1 TR1 TF0 TR0 IE1 IT1 IE0 IT0</p>
+<p>TCON是一批寄存器，分布如上图所示。为了控制定时计数器，我们当然要1）确定我在控制哪个定时计数器。也就是决定我们后续控制的是0/1的问题</p>
+<p>9</p>
+<img src="../assets/notes/microprocessor/fig018.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig019.jpeg" alt="">
+<h2>CH7 51串行口</h2>
+<p>2）以定时器0为例，需要配置：TH0,TL0-装入计数值。如果不是方式2，注意如果需要多次计数，每次重新手动装载TMOD-配置工作方式IE：配置EA（中断允许）、ET0、ET1定时器中断允许中断矢量（记）T0=000BH，T1=001BH，T2=002BHIP：PT0、PT1两位时间常数的计算：定时：Tcy=12/fosc，N=t/Tcy。计数：N取外部脉冲数。方式0、方式1、方式2的初值分别为8192-N、65536-N、256-N。方式0将初值的低5位送TLx，其余送THx。例：12MHz下Tcy=1μs，方式1定时1ms，N=1000，初值=65536-1000=FC18H，TH0=FCH，TL0=18H。例：配置定时器0为方式1</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>void Timer0_Init() {TMOD &amp;= 0xF0;   // 先清零T0的低4位，保留T1的配置TMOD |= 0x01;   // 设置T0为方式1（M1=0, M0=1），定时器模式（C/T=0），软件启动（GATE=0）</p>
+<p>TH0 = 0xFC;     // 装载初值高8位（此例为12MHz晶振下约1ms定时）TL0 = 0x18;     // 装载初值低8位</p>
+<p>TR0 = 1;        // 启动定时器0（TR0是TCON寄存器中的运行控制位）// 若需中断，还需配置：ET0 = 1; EA = 1;}</p>
+<p>RS-232C接口标准（数据终端设备（DTE）与数据通信设备（DCE）之间的物理接口标准）：传输距离短速率低，有电平偏移，抗干扰能力差</p>
+<p>RS-422A接口</p>
+<p>10</p>
+<img src="../assets/notes/microprocessor/fig020.jpeg" alt="">
+<p>RS-485接口用于半双工的差分驱动/接收器信号传输采用两线间的电压来表示逻辑1和逻辑0。传输线采用差动信道，所以它的干扰抑制性极好，传输距离可达1200米，传 输速率可达1Mbps。</p>
+<p>串行口的控制寄存器：SCON：串行口状态控制寄存器SCON重点在SM0，SM1串行口工作方式选择位。注意SM1是低位。SM2 方式2、3中的多处理机通信位。</p>
+<p>REN——允许串行接收位 1允许，0禁止TB8——方式2和方式3中要发送的第九位数据</p>
+<p>11</p>
+<img src="../assets/notes/microprocessor/fig021.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig022.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig023.jpeg" alt="">
+<p>在通信协议中，常常规定TB8为奇偶校验位，多极通信中，则常常用来表示数据帧是地址还是数据RB8——方式2和方式3中要接受的第九位数据方式1中接收到的是停止位，方式0中不适用这一位。TI——发送中断标志位RI——接收中断标志位PCON——电源控制寄存器SBUF——串行数据寄存器。读指令：mov A,SBUF 写指令 mov SBUF，A方式0：同步移位寄存器输入输出方式主要用于拓展并行输入或输出接口。数据RXD = P3.0 输入或输出同步移位脉冲 由TXD（P3.1）引脚输出接收和发送位8位数据，波特率为 𝑓𝑜𝑠𝑐</p>
+<p>12方式0 输出</p>
+<p>方式0 输入</p>
+<p>12</p>
+<img src="../assets/notes/microprocessor/fig024.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig025.jpeg" alt="">
+<p>方式1：10位数据异步通信口发送或接收一帧位10位，起始0+数据八位+终止1，采用T1作为串行口接收和发送的波特率发生器方式2和3：11位数据异步通信口方式2的波特率固定的，为振荡器频率的1/32或1/64；方式3的波特率从定时器/计数器T1的溢出率决定。帧格式：起始位+数据位（低~高）+RB8/TB8+停止位</p>
+<p>扩展并行IO口：方式0配合串转并74LS164双机通信：点对点的通信</p>
+<p>void uart_init(void){TMOD = 0x20; //0010 0000 定时器T1，工作方式2TH1=0xFD;//11.0592Mhz下，波特率9600bpsTL1= 0xFD;PCON = 0x00;SCON = 0x40;//串口方式1，不允许接收//SCON = 0x50;//串口方式2，允许接收TR1 = 1;}void send_byte(uchar dat){SBUF = dat;while(!TI);TI = 0;}uchar recv_byte(void){uchar dat;REN = 1;while(!RI);</p>
+<p>13</p>
+<img src="../assets/notes/microprocessor/fig026.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig027.jpeg" alt="">
+<h2>CH7 附录</h2>
+<p>dat = SBUF;return dat;}</p>
+<p>多机通信所有从机的SM2 = 1，只响应主机的地址帧。主机发送地址帧（TB8=1地址帧，TB8=0数据帧）。所有从机接收到地址帧后，均终端各自CPU与从机地址比较被寻址的从机SM2置为0开始数据传送，传送完后该从机又设置SM2 = 1规定：系统中允许接由255台从机，他们的地址为00H~FEH地址FFH是对所有从机命令：SM2 = 1主机发送的的控制命令代码为 ：00发送给从机，01接收从机 ，其余为非法命令数据块长度为16字节从机状态字格式为</p>
+<p>//c51编程学习</p>
+<p>//CH5 中断//中断编程需要EXi = 1，EA1=1，例如，允许定时器中断0的代码为：ET0  = 1;                   /* 先开T0中断 */EA   = 1;//允许外部中断0的代码为：EX0 = 1;EA = 1;//这些位为IE寄存器的一些位。//允许串口终端的代码为：ES = 1;EA  =1;//中断配置还需要配置中断优先级，1为高优先级，0为低优先级//配置方式：PT2,PT1,PT0,PX1,PX0,PS//TCON   寄存器，地址88H，可位寻址，主要配置外部中断的触发方式。//0为低电平触发，1为下降沿触发。IT0，IT1，例如配置外部中断0为低电平触发的语句为IT0 = 0;EX0 = 1;EA = 1;//配置定时器中断的方式则为（以定时器0，方式1为例）TMOD &amp;= 0xF0;//清除T0 配置TMOD |=0x01;// 0000 0001,配置T0为方式1TH0 = 0x3C;TL0 = 0xB0;</p>
+<p>ET0 = 1;EA = 1;</p>
+<p>TR0 = 1; //启动定时器0//串口中断的配置方式为：/*0：外部中断0</p>
+<p>1：定时器0</p>
+<p>14</p>
+<img src="../assets/notes/microprocessor/fig028.png" alt="">
+<p>2：外部中断1</p>
+<p>3：定时器1</p>
+<p>4：串口中断*/</p>
+<p>//定时器0中断程序举例：void T0_ISR(void) interrupt 1{TH0 = 0x3C;TL0 = 0xB0;//装入定时器初值//中断处理程序}//外部中断0终端服务程序举例void EX0_ISR(void) interrupt 0{//}</p>
+<p>//中断服务程序C51语法//CH6 定时器//与定时器相关的寄存器/*TMOD 工作方式寄存器，地址89H不可寻址：GATE 门控C/T 模式选择，0为定时数内部时钟，1为数外部引脚脉冲。M1，M0为方式选择00：13位定时器01：16位定时器10：8位自动重装（常常用于串口）11：T0拆成2个8位，T1停止TCON 工作控制寄存器，地址88H可位寻址TF0/TF1 溢出标志TR0/TR1 运行控制（1启动，0 停止）IE 中断允许。分为EA ET0 ET1IP 中断优先级控制，PT0 PT1</p>
+<p>*///例题1 定时器0做一个50ms中断#include &lt;reg51.h&gt;void Timer0_Init(void){TMOD &amp;= 0xF0;TMOD |= 0x01; //0000 0001//装入初值TH0 = 0x3C;TL0 = 0xB0;</p>
+<p>ET0 = 1;EA = 1;</p>
+<p>TR0 = 1;}void Timer0_ISR(void) interrupt 1{TH0 = 0x3C;TL0 = 0xB0;//业务部分</p>
+<p>}//例题2 用定时器1 作串口波特率发生器//CH7 串口//串口初始化//void uart_init(void){TMOD = 0x20; //0010 0000 定时器T1，工作方式2TH1=0xFD;//11.0592Mhz下，波特率9600bps</p>
+<p>15</p>
+<h2>CH8 系统拓展</h2>
+<p>TL1= 0xFD;PCON = 0x00;SCON = 0x40;//串口方式1，不允许接收//SCON = 0x50;//串口方式2，允许接收TR1 = 1;}void UART_Init(void){// 1. 设定定时器1工作方式2（8位自动重装），用于产生波特率TMOD &amp;= 0x0F;TMOD |= 0x20;</p>
+<p>// 2. 装载波特率初值（11.0592MHz，9600波特率）TH1 = 0xFD;TL1 = 0xFD;</p>
+<p>// 3. 设定串口方式1，允许接收（REN=1）SCON = 0x50;</p>
+<p>// 4. 启动定时器1TR1 = 1;</p>
+<p>// 5. 配置中断（收发数据建议用中断）ES = 1;EA = 1;}//中断服务程序void UART_ISR(void) interrupt 4{if(RI){RI = 0;rx_buf  = SBUF;}if(TI){TI = 0;}}// 系统拓展</p>
+<p>双机接收：RI=1后先读SBUF，再清RI。</p>
+<p>并行扩展法：</p>
+<p>片选信号的产生：线选法、译码器法</p>
+<p>16</p>
+<img src="../assets/notes/microprocessor/fig029.jpeg" alt="">
+<p>例如：3/8译码器串行扩展法：i2c，spi（专栏有相关章节）必须掌握的外设驱动编写：1）存储器拓展程序存储器：当EA＝l时，51单片机片内程序存储器有效当EA＝0时，51单片机只能访问片外程序存储器</p>
+<p>i）2764 8KB13位地址总线，7位数据总线ROM</p>
+<p>ORG 0000HSJMP MAINORG 0030HMAIN:MOV DPTR, #0100H    ; 将 16 位地址 (0100H) 赋给数据指针 DPTR; (此时 P2 输出高 8 位 01H，P0 准备输出低 8 位 00H)CLR A               ; 累加器 A 清零（作为偏移量，表示不偏移）MOVC A, @A+DPTR     ; 读外部程序存储器！硬件自动拉低 PSEN，将 0100H 处的数据读入 AMOV 30H, A          ; 将读到的数据存入内部 RAM 的 30H 单元备用SJMP $              ; 停机死循环END</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>void main(void) {// 定义一个指向外部RAM地址 0x0100 的指针unsigned char xdata *ram_ptr = (unsigned char xdata *)0x0100;</p>
+<p>unsigned char dat;</p>
+<p>// 读取 0x0100 地址处的数据dat = *ram_ptr;</p>
+<p>while(1); // 停机}</p>
+<p>ii）6264：8KB 静态 RAM（注意，38译码器的C是高位，A是低位）</p>
+<p>17</p>
+<img src="../assets/notes/microprocessor/fig030.jpeg" alt="">
+<p>iii）62256：62256为32KB静态RAM，地址线A0~A14，数据线D0~D7。映射到0000H~7FFFH时，/CE接A15，/OE接/RD，/WE接/WR。A0~A7由74LS373锁存，A8~A14接P2.0~P2.6。2）ADC0809 我们在愚蠢的微机原理课程中学习过它</p>
+<p>ADC0809的芯片引脚排布：IN0~IN7： 8路模拟输入（每次选通一位）ABC：地址锁存译码器ALE：地址锁存允许START：启动AD转换时，向此引脚输出一个正脉冲，上升沿复位内部逐次逼近寄存器，下降沿后开始AD转换CLK：时钟信号输入EOC：转换结束时由低变高OE：输出允许控制端</p>
+<p>18</p>
+<img src="../assets/notes/microprocessor/fig031.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig032.jpeg" alt="">
+<p>MAIN：MOV  R1，#DATA；置数据区首地址MOV  DPTR，#7FF8H ；指向０通道MOV  R7，#08H；置通道数LOOP：MOVX  @DPTR，A ；启动A/D转换HER：JB   P3.3，HER；查询A/D转换结束MOVX  A，@DPTR ；读取A/D转换结果MOV  @R1，A；存储数据INC   DPTRINC   R1DJNZ  R7，LOOP… …；指向下一个通道；修改数据区指针；８个通道转换完否？ORG   0013H；中断服务程序入口AJMP  PINT1ORG   0030HMAIN：MOV   R1,  #DATA   ；置数据区首地址MOV  R7，#08H；置通道数SETB   IT1SETB   EASETB   EX1；为边沿触发方式；开中断；允许中断MOV   DPTR，#7FF8H ；指向IN0通道MOVX  @DPTR，A ；启动A/D转换LOOP：NOP；等待中断AJMP   LOOPORG   0100HPINT1：PUSH   PSW；中断服务程序入口；保护现场MOVX  A，@DPTR ；读取转换后数据MOV   @R1，A；数据存入RAM中INC    R1INC    DPTR；修改数据区指针；修改通道MOVX  @DPTR，A ；再次启动A/D转换DJNZ  R7，EXIT</p>
+<p>19</p>
+<img src="../assets/notes/microprocessor/fig033.jpeg" alt="">
+<p>MOV   R7,#08HMOV  R1，#DATA；置数据区首地址MOV  DPTR，#7FF8H ；指向０通道EXIT：POP    PSWRETI；恢复现场；中断返回</p>
+<p>3）DAC0832DAC0832芯片具有双缓冲、单缓冲和直通模式芯片的结构如下图所示：</p>
+<p>20</p>
+<img src="../assets/notes/microprocessor/fig034.jpeg" alt="">
+<img src="../assets/notes/microprocessor/fig035.jpeg" alt="">
+<p>DAC0832驱动程序举例：•  DI0~DI7：8位数字数据输入端，通常接单片机P0口。•  CS：片选信号，低电平有效。•  WR1：输入寄存器写信号，低电平有效。与ILE、CS共同控制输入寄存器锁存。•  WR2：DAC寄存器写信号，低电平有效。与XFER共同控制DAC寄存器。•  XFER：数据传输控制信号，低电平有效。•  ILE：输入寄存器允许信号，高电平有效（通常接VCC）。•  VREF：参考电压输入（范围 -10V ~ +10V），决定输出满量程。•  IOUT1 / IOUT2：电流输出端，通常需外接运算放大器转换为电压。•  RFB：内部反馈电阻接线端，接运放输出端。</p>
+<p>#include &lt;reg51.h&gt;#include &lt;math.h&gt;</p>
+<p>#define uchar unsigned char#define uint unsigned int</p>
+<p>// 假设CS与WR1连接至P2.0，WR2与XFER接地，ILE接VCCsbit DAC_CTRL = P2^0;   // 控制CS和WR1的组合引脚</p>
+<p>/*** @brief 向DAC0832写入一个字节数据（单缓冲方式）* @param value 待转换的8位数字量 (0~255)*/void DAC0832_Write(uchar value) {P0 = value;           // 1. 将数据送到P0口（DI0~DI7）DAC_CTRL = 0;         // 2. 拉低控制脚（CS=0, WR1=0），写入输入寄存器DAC_CTRL = 1;         // 3. 拉高控制脚，锁存数据。因DAC寄存器直通，转换立即开始}</p>
+<p>// 简单延时函数void delay(uint ms) {uint i, j;for(i = ms; i &gt; 0; i--)for(j = 110; j &gt; 0; j--);}</p>
+<p>void main() {uchar i;while(1) {// --- 生成锯齿波：0 -&gt; 255 -&gt; 0 循环 ---for(i = 0; i &lt; 255; i++) {DAC0832_Write(i);// 此处可加微小延时来控制波形频率}DAC0832_Write(255);</p>
+<p>// --- 生成三角波：0 -&gt; 255 -&gt; 0 ---// 上升沿for(i = 0; i &lt; 255; i++) {DAC0832_Write(i);}// 下降沿for(i = 255; i &gt; 0; i--) {DAC0832_Write(i);}}}</p>
+<p>21</p>
+<h2>往年题汇总</h2>
+<p>2023简答：1.介绍51单片机内部的主要功能模块中央处理器（CPU）（包括运算器与控制器）、存储器（程序ROM与数据RAM）、并行I/O口、定时器/计数器、串行通信口、中断系统以及时钟电路。2.说明引脚RST、RD、WR、ALE、T0功能RST：复位引脚，RD：片外读允许引脚（低电平有效），WR：片外写允许引脚（低电平有效），ALE：地址所存允许，T0：定时/计数器0外部输入端3.外部中断0产生的条件和CPU对其的响应条件：EX0 = 1允许外部中断0。EA=1允许中断。P3.2引脚上出现有效的触发信号（IT0=1边沿触发，IT0=0电平触发）。无更高优先级中断正在执行。CPU响应过程：CPU在当前指令结束后响应INT0，将下一条指令地址压栈，PC转到0003H。执行中断服务程序后用RETI恢复断点。4.两个51单片机之间传送数据的原理和硬件图</p>
+<p>┌─────────────┐           ┌─────────────┐│  单片机 1    │           │  单片机 2    ││             │           │             ││   TXD (P3.1)├───────────┤RXD (P3.0)   ││             │           │             ││   RXD (P3.0)├───────────┤TXD (P3.1)   ││             │           │             ││   GND       ├───────────┤GND          │└─────────────┘           └─────────────┘</p>
+<p>两机波特率和帧格式一致。发送端写SBUF，TI=1后清TI；接收端置REN=1，RI=1后读SBUF并清RI。5.简述51单片机的系统开发流程需求分析 → 硬件选型与电路设计 → 软件编写与调试 → 软硬件联调 → 验证。判断：6.内部RAM位寻址区智能按照位寻址，不能按照字节寻址。错误。 51单片机内部RAM的位寻址区为 20H～2FH（共16字节，128位），这个区域既可以按字节寻址，也可以按位寻址，并不是只能位寻址。7.同时同级多个中断会造成阻塞，CPU无法进行响应。错误。 多个同级中断同时请求时，CPU不会“无法响应”，而是按自然优先级选择其中一个先响应；同级中断不能嵌套，但可以按优先级依次处理。8.PC提供数据存储器的读写地址错误。PC（程序计数器）提供的是程序存储器地址，用于取指令。数据存储器的读写地址通常由 DPTR、R0/R1 等提供。9.MCS-51的一个机器周期为1us错误。机器周期长度取决于晶振频率。若晶振为 12MHz，则一个机器周期为 1μs；但并非所有MCS-51系统都固定为1μs。题目若未说明12MHz，则不能直接说一定为1μs。10.DPTR由DPH和DPL两个寄存器组成正确。 DPTR是16位数据指针，物理上由高8位 DPH 和低8位 DPL 组成。11.将20H~2FH存储单元的BCD码转换为二进制码，存储在40H为首地址的存储空间中。</p>
+<p>22</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>unsigned char data src[16] _at_ 0x20;   // 源区：20H~2FHunsigned char data dst[16] _at_ 0x40;   // 目标区：40H~4FH</p>
+<p>void main(void){unsigned char i;unsigned char bcd, tens, ones;</p>
+<p>for (i = 0; i &lt; 16; i++){bcd  = src[i];tens = (bcd &gt;&gt; 4) &amp; 0x0F;ones = bcd &amp; 0x0F;dst[i] = tens * 10 + ones;}</p>
+<p>while (1);}</p>
+<p>ORG     0000HLJMP    MAIN</p>
+<p>ORG     0030HMAIN:MOV     R0, #20H      ; R0指向源数据首地址20HMOV     R1, #40H      ; R1指向目标数据首地址40HMOV     R2, #16       ; 共16个字节</p>
+<p>LOOP:MOV     A, @R0        ; 取一个BCD码字节MOV     R3, A         ; 暂存原BCD码</p>
+<p>ANL     A, #0FH       ; 取低4位，即个位MOV     R4, A         ; R4保存个位</p>
+<p>MOV     A, R3SWAP    A             ; 高低4位交换ANL     A, #0FH       ; 取原高4位，即十位</p>
+<p>MOV     B, #10MUL     AB            ; A = 十位 × 10</p>
+<p>ADD     A, R4         ; A = 十位×10 + 个位MOV     @R1, A        ; 存入40H起始的目标区</p>
+<p>INC     R0            ; 源地址加1INC     R1            ; 目标地址加1DJNZ    R2, LOOP      ; 循环16次</p>
+<p>SJMP    $             ; 程序结束，原地停留</p>
+<p>END</p>
+<p>12.分析程序：MOV A #0FFHMOV R2,#10HMOV R0,#50HL1:MOV @R0,A ;把累加器 A 的内容送到以 R0 的内容为地址的内部 RAM 单元中INC A</p>
+<p>23</p>
+<p>INC R0DJNZ R2,L1RET程序执行后，（50H）= FFH（51H）=00H，R2=000H,R0=60H,A=0FH综合：13.8051外部接K1,K2,K3三个开关，检测开关的状态。若K1K2K3=111,则每一秒将P1.0取反，以此输出秒信号；若K1K2K3=000，则使P1.0输出时长为1个机器周期的高电平脉冲信号。使用定时器0的工作方式1实现。（1）硬件图（2）编程</p>
+<p>VCC ── +5V                   GND ── 地/EA ── +5VXTAL1 ── 12MHz晶体 ── XTAL2XTAL1、XTAL2各经约30pF接地+5V ── 10μF ── RST ── 10kΩ ── 地VCC ── 0.1μF ── 地P3.0 ── K1 ── 地    P3.1 ── K2 ── 地    P3.2 ── K3 ── 地三个输入各用10kΩ上拉至+5V，断开为1，闭合为0P1.0 ── 输出端，测量时与单片机共地</p>
+<p>#include &lt;reg51.h&gt;sbit K1 = P3^0;sbit K2 = P3^1;sbit K3 = P3^2;sbit OUT = P1^0;</p>
+<p>unsigned char cnt = 0;void T0_ISR(void) interrupt 1{TH0=0x3C;TL0=0xB0;//一个机器周期1us，从65536-50000=15536=0x3CB0向上计数cnt ++;if(cnt&gt;=20){cnt = 0;OUT=~OUT;}}void main(void){unsigned char keys;unsigned char last_keys = 0xFF;</p>
+<p>//必须记住TMOD= 0x01// 高位0000：T1不配置 低位0001-&gt;GATE0=0门控关闭；C/T0=0，定时模式对内部机器周期计数//M1M0=01：方式1，16位定时器向上计数TH0=0x3C;TL0=0xB0;//配置初始值OUT  = 0;                   /* 输出初态为0 */TR0  = 0;                   /* 先停止T0 */ET0  = 0;                   /* 先关T0中断 */EA   = 0;                   /* 先关总中断 */while(1){keys = P3 &amp; 0x07;switch(keys){case 0x07:if (!TR0)           /* 定时器未启动，则初始化并启动 */{TH0 = 0x3C;TL0 = 0xB0;cnt = 0;TF0 = 0;TR0 = 1;ET0 = 1;</p>
+<p>24</p>
+<p>EA  = 1;}break;case 0x00:TR0 = 0;ET0 = 0;EA  = 0;TF0 = 0;</p>
+<p>if (last_keys != 0x00)   /* 刚进入000状态，发一次脉冲 */{OUT = 0;OUT = 1;             /* 高电平约1个机器周期 */OUT = 0;}else                    /* 其他状态：停止秒信号 */{TR0 = 0;ET0 = 0;EA  = 0;TF0 = 0;}last_keys = keys;break;}}}</p>
+<p>完整程序：</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>sbit OUT = P1^0;unsigned char count_50ms;</p>
+<p>void Timer0_ISR(void) interrupt 1{TH0 = 0x3C;TL0 = 0xB0;if (++count_50ms == 20) {count_50ms = 0;OUT = !OUT;}}</p>
+<p>void main(void){unsigned char keys, last_keys = 0xFF;</p>
+<p>P3 |= 0x07;OUT = 0;TMOD = (TMOD &amp; 0xF0) | 0x01;EA = 1;</p>
+<p>while (1) {keys = P3 &amp; 0x07;if (keys == 0x07) {if (!TR0) {TH0 = 0x3C;TL0 = 0xB0;count_50ms = 0;TF0 = 0;ET0 = 1;TR0 = 1;}} else {</p>
+<p>25</p>
+<p>ET0 = 0;TR0 = 0;TF0 = 0;OUT = 0;if (keys == 0 &amp;&amp; last_keys != 0) {OUT = 1;       /* SETB P1.0 */OUT = 0;       /* CLR P1.0 */}}last_keys = keys;}}</p>
+<p>14.ADC0809 用74LS138译码外接扩展RAM 6264ADC0809的通道地址：7FF8H~7FFFHRAM 6264的首地址：0000H采集数据并将数据存在6264首地址开始 轮流采集10次。（1）画图（2）编程</p>
+<p>P0.0~P0.7 ──┬── 74LS373 D0~D7└── ADC0809 D0~D751的ALE ──────── 74LS373 LE，/OE接地74LS373 Q0~Q2 ─ ADC0809 A、B、CA13、A14、A15 ─ 74LS138 A、B、C74LS138 G1接+5V，/G2A、/G2B接地ADC选中S = (Y3=0) 且 (A12~A3=全1)S 与 /WR取反 ── ADC0809 ALE、STARTS 与 /RD取反 ── ADC0809 OEADC0809 EOC ─── P1.0IN0~IN7 ─────── 八路模拟输入CLK ── 640kHz；VCC、VREF+ ── +5VGND、VREF- ── 地6264 D0~D7 ── P0.0~P0.76264 A0~A7 ── 74LS373 Q0~Q76264 A8~A12 ─ P2.0~P2.46264 /CS1 ── 74LS138 Y0，CS2接+5V6264 /OE ─── /RD，/WE ─── /WR</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>/* ADC0809 通道 IN0 地址，IN0~IN7 对应 0x7FF8~0x7FFF */#define ADC_BASE  ((unsigned char xdata *)0x7FF8)</p>
+<p>/* 6264 首地址 */#define RAM_BASE  ((unsigned char xdata *)0x0000)</p>
+<p>sbit EOC = P1^0;            /* ADC0809 转换结束标志接 P1.0 */</p>
+<p>/* 简单短延时 */void delay_us(unsigned int n){while(n--);}</p>
+<p>/* 启动指定通道并读取一次 A/D 结果 */unsigned char adc0809_read(unsigned char ch){unsigned int timeout = 0;unsigned char dat;</p>
+<p>/* 写 ADC 地址：Y3=0、WR=0，经 NOR 产生 START/ALE 正脉冲 */ADC_BASE[ch] = 0x00;</p>
+<p>26</p>
+<p>/* 稍等，让 EOC 先变低，再查询等待转换结束 */delay_us(20);</p>
+<p>/* 等待 EOC 变高，加入超时防止死循环 */while(EOC == 0){if(++timeout &gt; 60000) break;}</p>
+<p>/* 读 ADC 地址：Y3=0、RD=0，经 NOR 产生 OE 高电平，读结果 */dat = ADC_BASE[ch];return dat;}</p>
+<p>void main(void){unsigned char round, ch, dat;unsigned int  idx = 0;</p>
+<p>for(round = 0; round &lt; 10; round++)      /* 轮流采集 10 次 */{for(ch = 0; ch &lt; 8; ch++)            /* 每次依次采集 IN0~IN7 */{dat = adc0809_read(ch);          /* 启动并读取该通道 */RAM_BASE[idx] = dat;             /* 存入 6264 */idx++;                           /* 6264 地址递增 */}}</p>
+<p>while(1);                                /* 采集完成 */}</p>
+<p>查询EOC：写通道地址启动后，先等EOC变低，再等EOC变高。10轮共80字节，存入6264的0000H~004FH。</p>
+<p>20221.简述单片机是怎么拓展总线的扩展总线的方法分为串行扩展和并行扩展和二者同时采用的方式。把单片机内部的地址、数据、控制信号引到外部，经锁存、缓冲和译码后形成标准三总线，再挂接外部存储器或 I/O 芯片。2.外部中断INT0响应的条件及中断响应过程中断响应条件：EA = 1 打开中断总允许EX0 = 1 打开外部中断0允许P3.2 有中断信号（由IT0决定边沿/电平触发）没有其他更高或同优先级的中断中断响应过程：中断源发出请求--保护断点--转入中断入口--执行中断服务程序--中断返回3. 单片机开发的步骤需求分析--硬件选型与设计--软件编写与调试--系统联调4. 异步串行数据发送接收存在故障，分析可能的原因 ？波特率不相同，帧协议不一致5.单片机出现故障如何检测先查电源和地，再查RST、晶振、EA和程序烧录。用最小程序测试I/O，最后查外设连线、片选和读写波形。</p>
+<p>27</p>
+<p>判断题：6.R7 =00H ;DJNZ R7， rel ;标识循环次数为256次。正确7. 特殊功能寄存器既可以直接寻址，也可以寄存器寻址 错8.PC是可以寻址的特殊寄存器；错9.有的伪指令也有可执行的机器码 错10.89s51的指针有sp、dptr、Ri（i=0，1）错11.在外部RAM4012H~4021H中存放有数据，判断数据中是否存在0AAH内容，若存在，将30H单元内容置0FFH，不存在则清0</p>
+<p>#define DESTINATION ((unsigned char data *)0x0030H)#define RAM_BASE_OUT ((unsigned char xdata*)0x4012H)int main(){char flag = 0;for(int i =0;i&lt;16&amp;&amp;flag == 0;i++){if(RAM_BASE_OUT[i]==0x0AA){*DESTINATION = 0X0FF;flag = 1;}}if(!flag) *DESTINATION = 0;while(1);}</p>
+<p>12.SP=60H，LCALL RENTUN，RENTUN首地址为，程序执行前，SP=60H，程序执行后，SP=62H，PC=RENTUN，（60H）=原本栈顶内容，（61H）= RENTUN的 低八位子程序入口为0300H。若LCALL指令首地址为L，执行后PC=0300H，SP=62H，(60H)不变，(61H)=(L+3)低8位，(62H)=(L+3)高8位。•  LCALL 是 3 字节指令；•  执行时先把 下一条指令地址（返回地址 = LCALL 指令首地址 + 3） 压栈；•  压栈顺序：先压返回地址低 8 位，再压高 8 位；•  每压一个字节，SP 先加 1。13. 设计一个51单片机系统，使用8个开关控制LED灯。先令T0工作在计数模式，m个脉冲后转定时（m由开关控制）；定时1S，即控制LED亮灯时间为1S，再转为计数模式。以此方式循环</p>
+<p>VCC ── +5V                   GND ── 地/EA ── +5VXTAL1 ── 12MHz晶体 ── XTAL2XTAL1、XTAL2各经约30pF接地+5V ── 10μF ── RST ── 10kΩ ── 地VCC ── 0.1μF ── 地P1.0~P1.7各接一个开关到地，断开为1，闭合为0外部计数脉冲 ── P3.4(T0)，脉冲源与单片机共地+5V ── 各680Ω ── LED阳极LED阴极接74HCT244输出，输入接P2，两个/OE接地</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>#define LED P2#define SW  P1</p>
+<p>#define T50MS_H 0x3C#define T50MS_L 0xB0</p>
+<p>28</p>
+<p>volatile unsigned int  m_pulse;    /* 开关设定的脉冲数 m */volatile unsigned char i_1;        /* T1 50ms 中断次数 */volatile unsigned char flag1;      /* 0:计数阶段  1:定时阶段 */</p>
+<p>/* 读开关，得到 m */void read_m(void){SW = 0xFF;                      /* 读 P1 前先写 1 */m_pulse = (unsigned char)(~SW); /* 开关闭合为 1 */if(m_pulse == 0)m_pulse = 256;              /* 约定 00H 表示 256 个脉冲 */}</p>
+<p>/* 启动 T0 计数模式 */void start_count_mode(void){unsigned int reload;</p>
+<p>TR0 = 0;TR1 = 0;</p>
+<p>/* T1方式1定时，T0方式1计数：TMOD = 0x15 */TMOD = 0x15;</p>
+<p>read_m();</p>
+<p>reload = 65536 - m_pulse;TH0 = reload &gt;&gt; 8;TL0 = reload &amp; 0xFF;</p>
+<p>flag1 = 0;i_1 = 0;</p>
+<p>LED = 0xFF;                     /* 低电平点亮：先熄灭 */TF0 = 0;TR0 = 1;                        /* 启动 T0 计数 */}</p>
+<p>/* 启动 T1 定时模式 */void start_timing_mode(void){TR0 = 0;                        /* 停止 T0 计数 */TR1 = 0;</p>
+<p>/* 只改 T1 为定时方式1，T0 保持原配置即可 */TMOD = (TMOD &amp; 0x0F) | 0x10;    /* T1方式1定时 */</p>
+<p>TH1 = T50MS_H;                  /* 50ms 初值 */TL1 = T50MS_L;</p>
+<p>i_1 = 0;flag1 = 1;</p>
+<p>LED = 0x00;                     /* 点亮 LED */TF1 = 0;TR1 = 1;                        /* 启动 T1 定时 */}</p>
+<p>void Timer0_Init(void){ET0 = 1;ET1 = 1;EA  = 1;</p>
+<p>start_count_mode();</p>
+<p>29</p>
+<p>}</p>
+<p>void main(void){Timer0_Init();</p>
+<p>while(1){/* 状态切换在中断中完成 */}}</p>
+<p>/* T0 中断：计满 m 个脉冲后进入 */void Timer0_ISR(void) interrupt 1{if(flag1)return;</p>
+<p>start_timing_mode();            /* 转定时模式，LED 亮 */}</p>
+<p>/* T1 中断：每 50ms 一次，20 次为 1s */void Timer1_ISR(void) interrupt 3{if(!flag1)return;</p>
+<p>TH1 = T50MS_H;                  /* 方式1需要重装初值 */TL1 = T50MS_L;</p>
+<p>i_1++;</p>
+<p>if(i_1 &gt;= 20)                   /* 50ms × 20 = 1s */{i_1 = 0;LED = 0xFF;                 /* 熄灭 LED */start_count_mode();         /* 重新读开关，回计数模式 */}}</p>
+<p>T0在计数与定时之间切换：</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>volatile bit timing;unsigned char ticks;</p>
+<p>void start_count(void){unsigned int m, reload;</p>
+<p>TR0 = 0;TMOD = (TMOD &amp; 0xF0) | 0x05;m = (unsigned char)~P1;     /* 开关闭合为1 */if (m == 0) m = 256;reload = 0U - m;TH0 = reload &gt;&gt; 8;TL0 = (unsigned char)reload;timing = 0;P2 = 0xFF;TF0 = 0;TR0 = 1;}</p>
+<p>void Timer0_ISR(void) interrupt 1{</p>
+<p>30</p>
+<p>if (timing &amp;&amp; ++ticks == 20) {start_count();return;}</p>
+<p>TR0 = 0;if (!timing) {timing = 1;ticks = 0;TMOD = (TMOD &amp; 0xF0) | 0x01;P2 = 0x00;}TH0 = 0x3C;TL0 = 0xB0;TF0 = 0;TR0 = 1;}</p>
+<p>void main(void){P1 = 0xFF;P3 |= 0x10;                /* T0外部计数输入 */start_count();ET0 = 1;EA = 1;while (1);}</p>
+<p>14. 某系统有8个独立电池组，用单片机与ADC0809设计一个电压检测系统，要求以查询方式实现，ADC0809的通道地址范围为2000H~2007H（1）设计实现上述功能的硬件电路，画出单片机与ADC0809的接口电路</p>
+<p>P0.0~P0.7 ──┬── 74LS373 D0~D7└── ADC0809 D0~D751的ALE ──────── 74LS373 LE，/OE接地74LS373 Q0~Q2 ─ ADC0809 A、B、CA13、A14、A15 ─ 74LS138 A、B、C74LS138 G1接+5V，/G2A、/G2B接地ADC选中S = (Y1=0) 且 (A12~A3=全0)S 与 /WR取反 ── ADC0809 ALE、STARTS 与 /RD取反 ── ADC0809 OEADC0809 EOC ─── P1.0IN0~IN7 ─────── 八路模拟输入CLK ── 640kHz；VCC、VREF+ ── +5VGND、VREF- ── 地</p>
+<p>（2）将采样数据存储到片内RAM以30H为起始地址的连续单元中，试编写程序实现</p>
+<p>#include &lt;reg51.h&gt;#define RAM_BASE ((unsigned char data *)0x0030)#define ADC_BASE ((unsigned char xdata *)0x2000)sbit EOC = P1^0;void delay_us(unsigned int n){while(n--);}unsigned char adc0809_read(unsigned char ch){unsigned int timeout = 0;unsigned char dat;ADC_BASE[ch] = 0x00;//写ADC地址，Y3=0，WR = 0，NOR产生一个START/ALE脉冲delay_us(20);while(!EOC){}dat = ADC_BASE[ch];return dat;}</p>
+<p>void main(void){unsigned char round,ch,dat;unsigned int idx = 0;</p>
+<p>31</p>
+<p>for(round = 0;round &lt; 10;round ++){for (ch = 0 ;ch&lt;8;ch++0{dat = adc0809_read(ch);RAM_BASE[idx]=dat;idx ++;})}while(1){}}</p>
+<p>完整程序：</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>#define ADC ((volatile unsigned char xdata *)0x2000)#define RAM ((unsigned char data *)0x30)sbit EOC = P1^0;</p>
+<p>void main(void){unsigned char ch;</p>
+<p>EOC = 1;for (ch = 0; ch &lt; 8; ch++) {ADC[ch] = 0;while (EOC);while (!EOC);RAM[ch] = ADC[ch];}while (1);}</p>
+<p>20211.写出89s51单片机中所有可以用来作地址指针的寄存器名称并说明他们的作用我想想。SP，PC，DPTR，R0，R1PC给出取指地址，SP指向栈顶，DPTR给出16位地址，用于访问片外数据和查表。R0、R1可作8位间接地址指针。2.简述51单片机的工作原理与开发步骤工作原理：•  CPU通过取指-译码-执行工作，必要时进入中断•  通过特殊功能寄存器SFR，可以对外设进行配置•  通过外接晶振，可以为单片机系统提供时钟，从而形成机器周期•  外设或外部信号产生中断请求，满足条件后CPU响应中断，保存断点并转中断服务程序，执行完返回。开发步骤：•  明确工程目标和系统指标•  硬件选型和设计•  软件开发与调试•  系统联调与验证这种题目我真不知道有什么意义。。。3.简述51单片机CPU检测和响应中断的过程（怎么年年考）CPU在每个机器周期内对中断请求指令进行采样，并将当前指令执行完后查询是否有中断请求。当满足：中断被允许时发来请求，且无更高或同等优先级的中断正在执行时，启动中断响应：保护断电，清除软件中断标志，跳转到中断服务程序执行，返回主程序4.画出3个51单片机应用系统间串口通信连接的硬件电路图</p>
+<p>32</p>
+<p>略，见串口章节对应图</p>
+<p>主机 TXD ───┬── 从机1 RXD└── 从机2 RXD</p>
+<p>从机1 TXD ──┐├── 74HC08与门 ── 主机 RXD从机2 TXD ──┘</p>
+<p>主机 GND ─── 从机1 GND ─── 从机2 GND</p>
+<p>主机用方式2或3发地址帧，TB8=1。被选中的从机清SM2，接收后续TB8=0的数据帧。应答时只有被选中的从机发送，其余TXD保持空闲高电平。</p>
+<p>MOV R7,#00H;将“00H”写入R7寄存器MOV DPTR,#3000H;将“3000H”写入DPTRMOV R6,#00H;将00H写入R6LOOP:MOVX A @DPTR;把外部RAM地址3000H的内容读入ACJNE A,#00H,NEXT;A不等于00H则跳NEXTINC R6;R6+1NEXT:INC DPTR;DPTR+1DJNZ R7,LOOP;; R7先减1，若R7≠0则跳回LOOP继续循环</p>
+<p>从片外 RAM 地址 3000H 开始，连续读取 256 个字节（地址范围 3000H～30FFH ），统计其中内容为00H 的字节个数，并把统计结果存放在 R6 中。执行完毕：R7=00H，DPTR=3100H，R6=00H数据个数的低8位。6.试编写程序，将外部数据 RAM 中从地址 1000H 开始的 20 个二进制数（值在 00H 至 63H 之间）逐一取出，转换为 BCD 码后放到单片机内部 RAM 30H 开始的单元。（画出流程图）流程：i=0 → 读取片外(1000H+i) → 除以10求商和余数 → (商&lt;&lt;4)|余数存片内(30H+i) → i加1 → i=20时结束。</p>
+<p>#include &lt;reg51.h&gt;#define RAM_BASE_EXT ((unsigned char xdata *)0x1000)#define RAM_BASE_INT((unsigned char data *)0x0030)</p>
+<p>void main(void){unsigned char i;for (i = 0; i &lt; 20;i++){int tmp = RAM_BASE_EXT[i];</p>
+<p>33</p>
+<img src="../assets/notes/microprocessor/fig036.jpeg" alt="">
+<p>int tens = tmp/10;int ones = tmp%10;RAM_BASE_INT[2*i]=tens;RAM_BASE_INT[2*i+1]=ones;}while(1);}</p>
+<p>压缩BCD：</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>#define SRC ((unsigned char xdata *)0x1000)#define DST ((unsigned char data *)0x30)</p>
+<p>void main(void){unsigned char i, value;for (i = 0; i &lt; 20; i++) {value = SRC[i];DST[i] = ((value / 10) &lt;&lt; 4) | (value % 10);}while (1);}</p>
+<p>7.试为 51 单片机设计一键盘及字符显示接口电路。设键盘为 3*3 矩阵，字符为 1-9 数字，要求画出其硬件原理图，编写按键检测程序，并将按键编号（1-9）输出至字符显示器显示。（设共阴极数码管显示字形 0-9 的段码为：3FH, 06H, 5BH, 4FH, 66H, 6DH, 7DH, 07H, 7FH, 6FH）</p>
+<p>P1.3     P1.4     P1.5P1.0（第1行）       K1       K2       K3P1.1（第2行）       K4       K5       K6P1.2（第3行）       K7       K8       K9每个按键跨接所在行与所在列</p>
+<p>P1.3~P1.5各用10kΩ上拉至+5VP0.0~P0.7各用4.7kΩ上拉至+5V，再接74HCT244输入74HCT244输出 ── 各680Ω ── 数码管a~g、dp74HCT244两个/OE接地，数码管公共阴极接地</p>
+<p>#include &lt;reg51.h&gt;#define KEY_PORT P1#define SEG_PORT P0code unsigned char seg_code[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66,0x6D, 0x7D, 0x07, 0x7F, 0x6F};void delay_ms(unsigned int ms){unsigned int i,j;for(i=0;i&lt;ms;i++)for(j = 0;j&lt;ms;j++);}unsigned char key_scan(void){unsigned char row,col,key = 0;unsigned char row_code[3] = {0xFE, 0xFD, 0xFB};for(row=0;row&lt;3;row++){KEY_PORT = row_code[row];delay_ms(1);col = KEY_PORT &amp; 0x38;if(col != 0x38){if (col == 0x30)key =1;else if(col == 0x28)key =2;else if(col == 0x18)key = 3;else key =0;}if(!key){key = row*3+key;while((KEY_PORT &amp; 0x38)!=0x38);}</p>
+<p>34</p>
+<p>break;}KEY_PORT = 0xFF;return key;}void display(unsigned char num){if(num &gt; 9)num = 0;SEG_PORT = seg_code[num];}</p>
+<p>void main(void){unsigned char k;KEY_PORT = 0xFF;display(0);while(1){k = key_scan();if(k&gt;0&amp;&amp;k&lt;10)display(k);}}</p>
+<p>完整扫描函数和显示：</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>#define KEY_PORT P1#define SEG_PORT P0</p>
+<p>unsigned char code seg_code[10] ={0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};unsigned char code row_code[3] = {0xFE,0xFD,0xFB};</p>
+<p>void delay_ms(unsigned char ms){volatile unsigned char i;while (ms--) for (i = 0; i &lt; 110; i++);}</p>
+<p>unsigned char key_scan(void){unsigned char row, col, key;</p>
+<p>for (row = 0; row &lt; 3; row++) {KEY_PORT = row_code[row];col = KEY_PORT &amp; 0x38;if (col == 0x38) continue;delay_ms(10);if ((KEY_PORT &amp; 0x38) != col) continue;</p>
+<p>if (col == 0x30) key = 1;else if (col == 0x28) key = 2;else if (col == 0x18) key = 3;else continue;</p>
+<p>while ((KEY_PORT &amp; 0x38) != 0x38);delay_ms(10);KEY_PORT = 0xFF;return row * 3 + key;}KEY_PORT = 0xFF;return 0;}</p>
+<p>void main(void){unsigned char key;KEY_PORT = 0xFF;SEG_PORT = seg_code[0];while (1) {key = key_scan();</p>
+<p>35</p>
+<p>if (key) SEG_PORT = seg_code[key];}}</p>
+<p>8.试以 89S51 单片机最小系统为基础设计一开关状态检测系统。开关状态由 K7-K0 八个开关来设置，直接与 P1 口相连（开关拨到下方时为“0”，拨到上方时为“1”），要求每秒钟对开关状态检测一次，将检测状态用 8 个 LED 指示（开关为“1”时对应的 LED 亮）。设系统时钟频率为 12MHz。 1）画出完整的硬件电路原理图（要求含最小系统、开关、LED 及接口）。（10 分） 2）用定时器中断方式产生秒信号并完成检测与显示，画出相应的软件流程图并编写实现程序。（10 分）</p>
+<p>VCC ── +5V                   GND ── 地/EA ── +5VXTAL1 ── 12MHz晶体 ── XTAL2XTAL1、XTAL2各经约30pF接地+5V ── 10μF ── RST ── 10kΩ ── 地VCC ── 0.1μF ── 地K0~K7用双掷开关：上端接+5V，下端接地K0~K7公共端分别接P1.0~P1.7P2.0~P2.7 ── 74HCT244 ── 各330Ω ── LED阳极LED阴极接地，74HCT244两个/OE接地</p>
+<p>流程：T0方式1装入3CB0H → 启动T0 → 每50ms中断重装 → 计满20次置秒标志 → 主程序读P1、写P2、清秒标志。</p>
+<p>#define KEYS P1#define LEDS P2volatile unsigned char cnt = 0;volatile bit flag_1s = 0;void Timer0_ISR(void) interrupt 1{TL0 = 0xB0;TH0 = 0x3C;if(++cnt &gt;=20){cnt = 0;flag_1s =1;}}void main(void){TMOD &amp;= 0xF0;TMOD |= 0x01;TL0 = 0xB0;TH0 = 0x3C;ET0 = 1;</p>
+<p>EA = 1;</p>
+<p>TR0 = 1;while(1) {if(flag_1s){flag_1s = 0;//LEDS = KEYS;}}}</p>
+<p>9.某系统有 8 个独立的电池组（其电压范围在 0 至 5V），要求用 89S51 单片机与 ADC0809 构成电压监测系统，以中断方式依次将采样数据存储到片内 RAM 以 30H 为起始地址的连续单元中，通道地址范围为2000H~2007H。 1）设计实现上述功能的硬件电路，画出单片机与 ADC0809 的接口电路。（10 分） 2）画出实现该功能的程序流程图，并编写程序。（10 分）</p>
+<p>P0.0~P0.7 ──┬── 74LS373 D0~D7└── ADC0809 D0~D751的ALE ──────── 74LS373 LE，/OE接地74LS373 Q0~Q2 ─ ADC0809 A、B、C</p>
+<p>36</p>
+<p>A13、A14、A15 ─ 74LS138 A、B、C74LS138 G1接+5V，/G2A、/G2B接地ADC选中S = (Y1=0) 且 (A12~A3=全0)S 与 /WR取反 ── ADC0809 ALE、STARTS 与 /RD取反 ── ADC0809 OEADC0809 EOC ─── 74HCT04反相 ── INT0(P3.2)IN0~IN7 ─────── 八路模拟输入CLK ── 640kHz；VCC、VREF+ ── +5VGND、VREF- ── 地</p>
+<p>流程：CH=0 → 启动转换 → EOC上升，经反相触发INT0 → 读结果存(30H+CH) → CH加1 → 未满8路则启动下一路，否则关EX0。</p>
+<p>#define ADC_BASE ((unsigned char *xdata)0x2000)volatile unsigned char ch = 0;volatile unsigned char *p = (unsigned char data *)0x30;void INT0_ISR(void) interrupt 0{unsigned char val;val = ADC_BASE[ch];*p++ val;ch++;if(ch&lt;8){ADC_BASE[ch] = 0;}else EX0 = 0;</p>
+<p>}void main(void){unsigned char i;IT0 = 1;EX0 = 1;EA = 1;ADC_BASE[0]=0;while(1);}</p>
+<p>完整程序：</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>#define ADC ((volatile unsigned char xdata *)0x2000)#define RAM ((unsigned char data *)0x30)</p>
+<p>sbit EOC_N = P3^2;unsigned char ch;</p>
+<p>void INT0_ISR(void) interrupt 0{RAM[ch] = ADC[ch];if (++ch &lt; 8) ADC[ch] = 0;else EX0 = 0;}</p>
+<p>void main(void){P3 |= 0x04;IT0 = 1;ADC[0] = 0;        /* 上电先完成一次转换 */while (!EOC_N);while (EOC_N);IE0 = 0;EX0 = 1;EA = 1;ADC[0] = 0;while (1);}</p>
+<p>37</p>
+<p>2020（部分回忆版）判断1.MCS-51的定时/计数器对外部脉冲进行计数时，要求输入的技术脉冲高电平或低电平的持续时间不小于一个机器周期（错）外部计数每机器周期采样一次。高、低电平均须维持至少1个机器周期，最高计数频率为fosc/24。2.区分外部存储器和数据存储器的最可靠办法是看其被WR还是PSEN连接（对）---为什么？片外程序存储器用/PSEN读选通；片外数据存储器用/RD和/WR读写选通。3.各中断源发出中断请求信号会被标记在MCS-51的TCON寄存器中（错）外部中断及T0、T1标志在TCON中；串口标志RI、TI在SCON中。简答</p>
+<p>1.补充知识：RET ：子程序返回指令。依次从堆栈弹出 16 位断点地址（先低 8 位给 PCL，后高 8 位给PCH）。所以，执行完指令后，（PCH） = 34H，（PCL）=12H，（DPH）=80H，（DPL）=50H2.补充算法：机器周期Tcy=12/f。Tcy=12/6M=2us定时2ms，需要向上计数1000所以，N=65536-1000=64536 = 0xFC183.51单片机通过PSEN和EA选中外部程序存储器，用RD/WR选中内部数据存储器，且汇编指令用MOVX和MOV区分4.EA 是外部程序存储器访问允许控制引脚/EA=0时全部从片外取指；/EA=1时先使用片内程序空间，超出片内范围再访问片外。5.硬件自动清除的中断源：•  定时器/计数器 0、1 中断：响应中断时，硬件自动清除 TF0、TF1 标志位。•  边沿触发的外部中断 0、1：响应中断时，硬件自动清除 IE0、IE1 标志位（注意：如果是电平触发方式，则需在外部中断源撤销电平信号时自动清除）。必须用软件清除的中断源：•  串行口中断（RI/TI）。•  原因：串行口有两个中断标志位 RI（接收中断）和 TI（发送中断），它们共用一个中断向量。硬件响应中断时无法判断是 RI 还是 TI 引起了中断，因此不会自动清零。必须在中断服务程序中由用户用软件判断并清零（如执行 CLR RI 或 CLR TI ），否则会陷入死循环反复进入中断。</p>
+<p>38</p>
+<img src="../assets/notes/microprocessor/fig037.jpeg" alt="">
+<p>1.一个机器周期=6个状态=12个节拍=12个震荡周期机器周期=2.5μs/2=1.25μs，状态周期=1.25μs/6≈0.2083μs，节拍周期=1.25μs/12≈0.1042μs，晶振频率=9.6MHz。2.</p>
+<p>ORG 0000HSJMP MAIN</p>
+<p>ORG 0030HMAIN:MOV A,50HLCALL SQRMOV R2,AMOV A,51HLCALL SQRADD A,R2MOV 52H,ACCSJMP $ ;停机SQR:MOV DPTR,#TABMOVC A,@A+DPTRRETTAB:DB 00H,01H,04H,09H,10H,19H,24H,31H,40H,51HEND</p>
+<p>#include&lt;reg51.h&gt;#define START_RAM ((unsigned char data*) 0x50)code unsigned char squared[10]={0x00H,0x01H,0x04H,0x09H,0x10H,0x19H,0x24H,0x31H,0x40H,0x51H};</p>
+<p>void main(void){unsigned char a = START_RAM[0];unsigned char b = START_RAM[1];</p>
+<p>39</p>
+<img src="../assets/notes/microprocessor/fig038.jpeg" alt="">
+<p>START_RAM[2]=squared[a]+squared[b];while(1);}</p>
+<p>3.</p>
+<p>//ORG 0x00HSJMP MAINORG 0x30HMAIN:JB P3.0,EXITMOV A,40HCJNE A,41H,COMP;循环MARQUEE:MOV A,#0FEHMOV R2,#8LOOP_M:JB P3.0,EXITMOV P1,ALCALL DELAYRL ADJNZ R2,LOOP_MSJMO MAINCOMP:JC LESS;MOV P1,#0AAHLCALL DELAYSJMP MAINLESS:MOV P1,#0FFHSJMP MAINEXIT:SJMP $</p>
+<p>流程：P3.0=1时退出；P3.0=0时比较40H、41H。相等则循环亮，大于则隔位亮，小于则全灭。</p>
+<p>ORG 0000HSJMP MAINORG 0030HMAIN:   SETB P3.0CHECK:  JB P3.0,EXITMOV A,40HCJNE A,41H,DIFFMOV A,#0FEHMOV R2,#08HLOOP:   JB P3.0,EXITMOV P1,APUSH ACCPUSH 02HLCALL DELAYPOP 02HPOP ACCRL ADJNZ R2,LOOPSJMP CHECKDIFF:   JC LESSMOV P1,#0AAHSJMP CHECKLESS:   MOV P1,#0FFHSJMP CHECKEXIT:   MOV P1,#0FFHSJMP $</p>
+<p>40</p>
+<p>硬件：P3.0用10kΩ上拉到+5V并接开关到地，P1.0~P1.7经74HCT244接各LED阴极，阳极经680Ω接+5V。4. 硬件连接：</p>
+<p>VCC ── +5V                   GND ── 地/EA ── +5VXTAL1 ── 6MHz晶体 ── XTAL2XTAL1、XTAL2各经约30pF接地+5V ── 10μF ── RST ── 10kΩ ── 地VCC ── 0.1μF ── 地</p>
+<p>P0.0~P0.7 ──┬── 74LS373 D0~D7└── ADC0809 D0~D751的ALE ──────── 74LS373 LE，/OE接地74LS373 Q0~Q2 ─ ADC0809 A、B、CA13、A14、A15 ─ 74LS138 A、B、C74LS138 G1接+5V，/G2A、/G2B接地ADC选中S = (Y2=0) 且 (A12~A3=全0)S 与 /WR取反 ── ADC0809 ALE、STARTS 与 /RD取反 ── ADC0809 OEADC0809 EOC ─── P1.0IN0~IN7 ─────── 八路模拟输入CLK ── 640kHz；VCC、VREF+ ── +5VGND、VREF- ── 地6264 D0~D7 ── P0.0~P0.76264 A0~A7 ── 74LS373 Q0~Q76264 A8~A12 ─ P2.0~P2.46264 /CS1 ── 74LS138 Y0，CS2接+5V6264 /OE ─── /RD，/WE ─── /WR</p>
+<p>三：</p>
+<p>P1.0 ── 74HCT244 ── 330Ω ── LED0阳极P1.1 ── 74HCT244 ── 330Ω ── LED1阳极P1.2 ── 74HCT244 ── 330Ω ── LED2阳极LED阴极及74HCT244的/OE接地</p>
+<p>41</p>
+<img src="../assets/notes/microprocessor/fig039.jpeg" alt="">
+<p>流程：读片内20H、30H的有符号数 → 相等时亮LED0，大于时亮LED1，小于时亮LED2。</p>
+<p>#include&lt;reg51.h&gt;#define RAM_1 ((unsigned char data*)0x20)#define RAM_2 ((unsigned char data*)0x30)sbit LED0=P1^0;sbit LED1=P1^1;sbit LED2=P1^2;void main(void){LED0 = 0;LED1 = 0;LED2 = 0;if(*RAM_1==*RAM_2) LED0 = 1;else if(*RAM_1&gt;*RAM_2)LED1=1;else LED2=1;while(1);}</p>
+<p>有符号比较：</p>
+<p>#include &lt;reg51.h&gt;#define A20 (*(signed char data *)0x20)#define A30 (*(signed char data *)0x30)</p>
+<p>void main(void){unsigned char led;</p>
+<p>if (A20 == A30) led = 0x01;else if (A20 &gt; A30) led = 0x02;else led = 0x04;</p>
+<p>P1 = (P1 &amp; 0xF8) | led;while (1);}</p>
+<p>四：12MHz下，每5ms将P1.0取反。T0方式1初值=65536-5000=EC78H。查询方式：</p>
+<p>#include &lt;reg51.h&gt;sbit OUT = P1^0;</p>
+<p>void main(void){TMOD = (TMOD &amp; 0xF0) | 0x01;OUT = 0;while (1) {TR0 = 0;TH0 = 0xEC;TL0 = 0x78;TF0 = 0;TR0 = 1;while (!TF0);OUT = !OUT;}}</p>
+<p>中断方式：</p>
+<p>#include &lt;reg51.h&gt;sbit OUT = P1^0;</p>
+<p>void Timer0_ISR(void) interrupt 1{</p>
+<p>42</p>
+<p>TH0 = 0xEC;TL0 = 0x78;OUT = !OUT;}</p>
+<p>void main(void){OUT = 0;TMOD = (TMOD &amp; 0xF0) | 0x01;TH0 = 0xEC;TL0 = 0x78;ET0 = 1;EA = 1;TR0 = 1;while (1);}</p>
+<p>五：</p>
+<p>8031 P0.0~P0.7 ───┬── 74LS373 D0~D7├── 2764 D0~D7└── 6264 D0~D78031 ALE ───────────── 74LS373 LE，/OE接地74LS373 Q0~Q7 ─────── 2764及6264 A0~A78031 P2.0~P2.4 ────── 2764及6264 A8~A12A13~A15译码为000 ──── 2764 /CE、6264 /CS18031 /PSEN ─────────── 2764 /OE8031 /RD ───────────── 6264 /OE8031 /WR ───────────── 6264 /WE8031 /EA接地，6264 CS2接+5V2764 VPP、/PGM在读模式均接+5V</p>
+<p>六：</p>
+<p>甲机 P3.1(TXD) ───────── 乙机 P3.0(RXD)甲机 GND      ───────── 乙机 GND</p>
+<p>T1方式2，SMOD=0。N=6000000/(384×1200)≈13，TH1=TL1=256-13=F3H，实际波特率约1201.9bps。</p>
+<p>#include &lt;reg51.h&gt;</p>
+<p>void uart_init(void){TR1 = 0;PCON &amp;= 0x7F;TMOD = (TMOD &amp; 0x0F) | 0x20;TH1 = TL1 = 0xF3;SCON = 0x50;TR1 = 1;}</p>
+<p>void send_byte(unsigned char dat)    /* 甲机 */{TI = 0;SBUF = dat;while (!TI);TI = 0;}</p>
+<p>unsigned char recv_byte(void)        /* 乙机 */{unsigned char dat;while (!RI);dat = SBUF;</p>
+<p>43</p>
+<h2>作业题</h2>
+<p>RI = 0;return dat;}</p>
+<p>1.MCS-51系列单片机内部有哪些重要的逻辑部件？CPU、片内程序存储器和数据存储器、P0~P3并行口、串行口、定时/计数器、中断系统和时钟电路。2.MCS-51系列单片机的内部程序存储器和数据存储器的作用？程序存储器保存指令和常量；数据存储器保存变量、运算中间结果及堆栈。3.程序存储器是不可寻址的，他和DPTR的作用和区别是什么？PC为16位程序计数器，复位后为0000H，自动给出取指地址。DPTR为16位数据指针，由DPH和DPL组成，可赋值并用于MOVX访存或MOVC查表。4.堆栈有哪些功能?SP的作用是什么？设计程序时为什么要对SP重新赋值？堆栈保存子程序返回地址、中断断点和寄存器现场。SP指向栈顶，入栈先加1，出栈后减1。复位后SP=07H，通常按RAM分配重设SP以避开工作寄存器区和变量区。5.MCS-51系列单片机的拓展系统中，片外存储器和片内存储器的地址可以一样，为什么不会发生冲突？片内数据用MOV，片外数据用MOVX并由/RD、/WR选通。程序空间另行编址，取指和MOVC按程序地址访问，片外程序读用/PSEN选通。6. 指出下列指令中画线的操作数的寻址方式。MOV R0, #55H 立即数寻址MOV A, 2AH 直接寻址MOV A, @R1 寄存器间接寻址MOV @R0, A 寄存器寻址DIV A, B 寄存器寻址（A=A/B，B=A%B）ADD A, R7 寄存器寻址（A=A+R7）MOVX A,@DPTR 寄存器间接寻址MOV DPTR, #0123H 立即数寻址7.已知内部RAM中（A）=35H，（R0）=6FH, (P1)=0FCH, (SP) =0COH,分别写出下列各条指令的执行结果：（1） MOV R0，A ；（2） MOV @R0，A ；（3） MOV A，#90H ；（4） MOV A，90H ；（5） MOV 80H，#81H ；（6） MOVX @R0，A ；（7） PUSH A ；（8） SWAP A ；（9） XCH A，R0 ；第7题各条指令单独执行：</p>
+<p>(1) R0=35H(2) 片内RAM(6FH)=35H(3) A=90H(4) A=FCH(5) P0锁存器=81H(6) 片外RAM[(P2):6FH]=35H(7) SP=C1H。具有256字节片内RAM时，(C1H)=35H；经典8051的128字节片内RAM中无该单元。(8) A=53H(9) A=6FH，R0=35H</p>
+<p>44</p>
+<h2>最终复习重点</h2>
+<p>8. 试编写一段程序，将累加器A的高4位由P1口的高4位输出，P1口低4位保持不变。</p>
+<p>MOV R0,AANL A,#0F0HMOV R1,P1ANL R1,#0FHORL A,R1MOV P1,AMOV A,R0</p>
+<p>C51中用ACC作为累加器A的宏</p>
+<p>#include&lt;reg51,h&gt;void merge_to_P1(void){unsigned char a_save = ACC;P1=(ACC &amp;0xF0)|(P1&amp;0x0F);ACC = a_save;}</p>
+<p>9.试编写一段程序，将R2中的各位倒序排列后送入R3中。在C51中，用unsigned char返回一个8位寄存器的值，unsigned int则返回一个16位的寄存器的值。汇编：</p>
+<p>MOV A,R2MOV R3,#00HMOV R7,#08HLOOP:   RRC AXCH A,R3RLC AXCH A,R3DJNZ R7,LOOP</p>
+<p>1.可位寻址/不可位寻址可位寻址：内部RAM——20H~2FHSFRs不可位寻址：内部RAM——工作寄存器区00H~1FH，用户RAM30H~7FHSP，DPL，DPH，PCON，TMOD，TL0，TH0，TL1，TH12.中断号0 1 2 3 4 5外部中断0 定时器0 外部中断1 定时器1 UART串口 T2</p>
+<p>3.汇编的所有常见指令操作码 常用示例 功能解释MOV A, #55H 传递数据（最核心指令，支持大部</p>
+<p>MOV</p>
+<p>MOV R0, A 分寻址方式）。MOVX A, @DPTR 访问片外 RAM 或扩展 IO 口（必须</p>
+<p>MOVX</p>
+<p>MOVX @R0, A 用 DPTR 或 Ri）。查表指令（专门用于读取</p>
+<p>MOVC MOVC A, @A+DPTR</p>
+<p>ROM/Code 区的常数）。将数据压入堆栈（常用于保护现</p>
+<p>PUSH PUSH ACC</p>
+<p>场）。</p>
+<p>45</p>
+<p>从堆栈弹出数据（常用于恢复现</p>
+<p>POP POP ACC</p>
+<p>场）。XCH XCH A, R0 交换 A 和另一个寄存器的内容。仅交换低 4 位（半字节），常用于</p>
+<p>XCHD XCHD A, @R0</p>
+<p>BCD 码处理。给 16 位数据指针赋值（查表和外部</p>
+<p>MOV DPTR MOV DPTR, #0123H</p>
+<p>总线必备）。MOV A, @Ri MOV A, @R0 寄存器间接寻址取值。MOV @Ri, A MOV @R1, A 寄存器间接寻址存值。MOV direct MOV 30H, A 直接寻址，读写内部 RAM。MOV direct, direct MOV 30H, 40H 内部 RAM 单元之间直接传值。</p>
+<p>操作码 常用示例 功能解释ADD ADD A, R7 加法（不带进位）。ADDC ADDC A, #10H 带进位加法（多字节加法必用）。带借位减法（51没有不带借位的减</p>
+<p>SUBB SUBB A, R0</p>
+<p>法，做减法前通常要 CLR C）。INC A 加 1 操作（常用于循环计数或指针</p>
+<p>INC</p>
+<p>INC DPTR 递增）。DEC DEC R2 减 1 操作。无符号乘法（A × B，结果高 8 位在</p>
+<p>MUL MUL AB</p>
+<p>B，低 8 位在 A）。无符号除法（A ÷ B，商在 A，余数</p>
+<p>DIV DIV AB</p>
+<p>在 B）。十进制调整（必须紧跟在DA DA A ADD/ADDC 之后，用于 BCD 码加法）。</p>
+<p>操作码 常用示例 功能解释逻辑与（常用于屏蔽高 4 位或低 4</p>
+<p>ANL ANL A, #0FH</p>
+<p>位）。逻辑或（常用于合并两个数据的</p>
+<p>ORL ORL A, R1</p>
+<p>位）。XRL XRL A, #0FFH 逻辑异或（常用于将 A 取反）。将 A 清零（比 MOV A, #00H 快且</p>
+<p>CLR CLR A</p>
+<p>省空间）。CPL CPL A 将 A 按位取反。RL RL A 循环左移（跑马灯常用）。RR RR A 循环右移。带进位循环左移（多字节移位常</p>
+<p>RLC RLC A</p>
+<p>用）。RRC RRC A 带进位循环右移。高低 4 位互换（处理 BCD 码或十六</p>
+<p>SWAP SWAP A</p>
+<p>进制显示超好用）。</p>
+<p>操作码 常用示例 功能解释短跳转（-128 ~ +127 字节内），</p>
+<p>SJMP SJMP $</p>
+<p>最常用作死循环。</p>
+<p>46</p>
+<p>LJMP LJMP MAIN 长跳转（64K 空间任意跳）。绝对跳转（2K 页面内跳转，省空</p>
+<p>AJMP AJMP NEXT</p>
+<p>间）。A 等于 0 则跳转（Jump if</p>
+<p>JZ JZ NEXT</p>
+<p>Zero）。A 不等于 0 则跳转（Jump if Not</p>
+<p>JNZ JNZ NEXT</p>
+<p>Zero）。进位标志 CY = 1 则跳转（常用于判</p>
+<p>JC JC NEXT</p>
+<p>断无符号数大小）。JNC JNC NEXT 进位标志 CY = 0 则跳转。比较不相等则跳转（核心比较指</p>
+<p>CJNE CJNE A, #10H, NEXT</p>
+<p>令，执行时隐含减法，影响 CY）。寄存器减 1，不为 0 则跳转（最标</p>
+<p>DJNZ DJNZ R2, LOOP</p>
+<p>准的循环指令）。LCALL LCALL DELAY 长调用子程序（64K 内任意调）。绝对调用子程序（2K 内调，省空</p>
+<p>ACALL ACALL DELAY</p>
+<p>间）。RET RET 子程序返回。中断服务程序返回（不仅恢复 PC，</p>
+<p>RETI RETI</p>
+<p>还会恢复中断逻辑）。</p>
+<p>操作码 常用示例 功能解释将某一位置 1（如关闭/点亮</p>
+<p>SETB SETB P1.0</p>
+<p>LED）。CLR CLR P1.0 将某一位清 0（同上）。将某一位取反（如按键翻转</p>
+<p>CPL CPL P1.0</p>
+<p>LED）。JB JB P3.0, NEXT 位为 1 则跳转（Jump if Bit set）。位为 0 则跳转（Jump if Bit Not</p>
+<p>JNB JNB P3.0, NEXT</p>
+<p>set）。JBC JBC P3.2, NEXT 位为 1 则跳转，且将该位清 0。ANL C, bit ANL C, P1.0 进位标志与某一位相与。MOV C, bit MOV C, P1.0 将某一位的值读入进位标志 CY。</p>
+<p>4.adc0809，dac0832，6264存储器、键盘驱动、uart接口5.查表法的汇编6.中断号7.IO口外接（例如LED）8.波特率的配置方式1、3用T1方式2时，TH1=TL1=256-(2^SMOD×fosc)/(384×波特率)。11.0592MHz、9600bps、SMOD=0，初值为FDH。</p>
+<p>47</p>
+</div>
+    </article>
+  </main>
+</body>
+</html>
