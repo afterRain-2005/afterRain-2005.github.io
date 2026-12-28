@@ -1,9 +1,9 @@
-/* Live2D widget — anchored to the bottom-right corner. */
+/* Live2D widget — anchored to the bottom-left corner. */
 
 .live2d-widget {
   position: fixed;
-  bottom: -40px;
-  right: 0;
+  bottom: -33px;
+  left: 0;
   z-index: 200;
   pointer-events: auto;
   display: flex;

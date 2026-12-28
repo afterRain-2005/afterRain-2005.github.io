@@ -24,32 +24,357 @@
       Electronic Information School, Wuhan University<br>
       B.Eng. candidate in Telecommunications Engineering, Class of 2024
     </p>
-    <div class="side-foot">
+  </aside>
+  <div class="divider"></div>
+
+  <div class="topbar">
+    <h1 class="page-title">Transforms</h1>
+    <div class="topbar-icons">
       <a href="https://www.zhihu.com/people/afterrainnn" title="Zhihu" aria-label="Zhihu" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.685 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></svg>
       </a>
       <a href="https://github.com/afterRain-2005" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
+    
     </div>
-  </aside>
-  <div class="divider"></div>
-
-  <div class="topbar">
-    <h1 class="page-title">Transforms</h1>
   </div>
   <div class="navband">
   <nav class="top-nav">
-      <a href="../index.html">home</a>
-      <a class="on" href="../index.html#blog">blog</a>
-      <a href="../about.html">about</a>
+      <a data-t="home" href="../index.html">home</a>
+      <a class="on" data-t="blog" href="../index.html#blog">blog</a>
+      <a data-t="about" href="../about.html">about</a>
     </nav>
   </div>
 
   <main class="note-main">
     <article class="note">
-      <div class="note-body"></div>
+      <div class="note-body">
+<h2>1、Fourier 变换</h2>
+
+<h3>1.1 什么是积分变换？</h3>
+<p>对于已知的函数 \(f(t)\)，如果</p>
+<p>\[ F(p)=\int f(t)K(t,p)\,dt, \]</p>
+<p>则称 \(F(p)\) 为 \(f(t)\) 的像函数，反之称 \(f(t)\) 为像原函数，其变换是可逆的。\(K(t,p)\) 是已知的二元函数，称为积分变换的核函数。</p>
+<p>评述：积分变换的共同套路，就是选一个核函数 \(K(t,p)\)，把函数 \(f(t)\) 投影到另一组“坐标”上。Fourier 变换、Laplace 变换的区别，本质上就是核函数和积分区域不同。</p>
+
+<h3>1.2 Fourier 级数</h3>
+<p>1.2.1 三角函数系的正交性</p>
+<p>函数系</p>
+<p>\[ \{1,\cos x,\sin x,\dots,\cos nx,\sin nx,\dots\} \]</p>
+<p>称为基本三角函数系。容易证明，函数系内任何两个不同函数的乘积在区间 \([-\pi,+\pi]\) 上的积分为 0。这个性质称为三角函数系的正交性。</p>
+<p>具体地说，</p>
+<p>\[ \int_{-\pi}^{\pi}\cos mx\cos nx\,dx=0\quad(m\neq n), \]</p>
+<p>\[ \int_{-\pi}^{\pi}\sin mx\sin nx\,dx=0\quad(m\neq n), \]</p>
+<p>\[ \int_{-\pi}^{\pi}\cos mx\sin nx\,dx=0, \]</p>
+<p>\[ \int_{-\pi}^{\pi}\cos^2 nx\,dx=\pi,\qquad\int_{-\pi}^{\pi}\sin^2 nx\,dx=\pi,\qquad\int_{-\pi}^{\pi}1^2\,dx=2\pi. \]</p>
+<p>评述：将函数展开，其实就是将函数在函数空间中某一组基下求投影。由于三角函数系是正交的（和幂函数一样），可以将一些特定的函数展开成三角级数。</p>
+
+<p>1.2.2 Fourier 级数与Euler-Fourier 公式</p>
+<p>设 \(f(x)\) 以 \(2\pi\) 为周期，想把它写成</p>
+<p>\[ f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx). \]</p>
+<p>为此，进一步假设级数在 \([-\pi,+\pi]\) 上逐项可积，则</p>
+<p>\[ \int_{-\pi}^{+\pi}f(x)\,dx=\frac{a_0}{2}\cdot2\pi, \]</p>
+<p>所以</p>
+<p>\[ a_0=\frac{1}{\pi}\int_{-\pi}^{+\pi}f(x)\,dx. \]</p>
+<p>类似地，分别求 \(\int f(x)\cos nx\,dx\)、\(\int f(x)\sin nx\,dx\)，利用正交性即可得到Euler-Fourier 公式：</p>
+<p>\[ a_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\cos nx\,dx,\qquad n=0,1,2,\dots, \]</p>
+<p>\[ b_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\sin nx\,dx,\qquad n=1,2,\dots. \]</p>
+<p>这个级数称为Fourier 级数。</p>
+
+<p>1.2.3 Dirichlet 条件与收敛定理</p>
+<p>如果一个周期为 \(2l\) 的实函数 \(f(x)\) 在 \([-l,l]\) 内满足Dirichlet 条件：</p>
+<p>（1）连续或只有有限个第一类间断点；</p>
+<p>（2）只有有限个极值点；</p>
+<p>则函数充分地能够展开为Fourier 级数</p>
+<p>\[ f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(a_n\cos\frac{n\pi x}{l}+b_n\sin\frac{n\pi x}{l}\right), \]</p>
+<p>其中</p>
+<p>\[ a_n=\frac{1}{l}\int_{-l}^{l}f(x)\cos\frac{n\pi x}{l}\,dx,\qquad n=0,1,2,\dots, \]</p>
+<p>\[ b_n=\frac{1}{l}\int_{-l}^{l}f(x)\sin\frac{n\pi x}{l}\,dx,\qquad n=1,2,\dots. \]</p>
+<p>在间断点处，级数收敛到 \(\frac{f(x+0)+f(x-0)}{2}\)。</p>
+
+<p>1.2.4 Fourier 级数的复数形式</p>
+<p>令 \(\omega_n=\frac{n\pi}{l}\)，由Euler 公式可以把三角形式改写成复指数形式：</p>
+<p>\[ f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}\frac{a_n-jb_n}{2}e^{j\omega_n x}+\sum_{n=1}^{\infty}\frac{a_n+jb_n}{2}e^{-j\omega_n x}. \]</p>
+<p>记</p>
+<p>\[ c_0=\frac{a_0}{2},\qquad c_n=\frac{a_n-jb_n}{2},\qquad c_{-n}=\frac{a_n+jb_n}{2}\qquad(n=1,2,\dots), \]</p>
+<p>则</p>
+<p>\[ f(x)=\sum_{n=-\infty}^{+\infty}c_n e^{j\omega_n x}. \]</p>
+<p>把 \(a_n,b_n\) 的表达式代入，得到统一的系数公式</p>
+<p>\[ c_n=\frac{1}{2l}\int_{-l}^{+l}f(\xi)e^{-j\omega_n\xi}\,d\xi,\qquad n=0,\pm1,\pm2,\dots. \]</p>
+
+<h3>1.3 从Fourier 级数到Fourier 变换</h3>
+<p>对于非周期函数，可以取充分大的 \(l\)，先把函数在 \([-l,l]\) 内看成周期为 \(2l\) 的函数，展开成Fourier 级数，再让 \(l\to\infty\)。</p>
+<p>记 \(\omega_n=\frac{n\pi}{l}\)，\(\Delta\omega=\omega_n-\omega_{n-1}=\frac{\pi}{l}\)，则</p>
+<p>\[ f(x)=\sum_{n=-\infty}^{+\infty}c_n e^{j\omega_n x}=\sum_{n=-\infty}^{+\infty}\left[\frac{1}{2\pi}\int_{-l}^{l}f(\xi)e^{-j\omega_n\xi}d\xi\right]e^{j\omega_n x}\Delta\omega. \]</p>
+<p>当 \(l\to\infty\) 时，\(\Delta\omega\to0\)，和式趋于积分：</p>
+<p>\[ f(x)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(\xi)e^{-j\omega\xi}d\xi\right]e^{j\omega x}d\omega. \]</p>
+<p>定义</p>
+<p>\[ F(\omega)=\int_{-\infty}^{+\infty}f(t)e^{-j\omega t}dt, \]</p>
+<p>则</p>
+<p>\[ f(t)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}F(\omega)e^{j\omega t}d\omega. \]</p>
+<p>定义 称 \(F(\omega)\) 为 \(f(t)\) 的Fourier 变换（频谱），记作</p>
+<p>\[ F(\omega)=\mathcal{F}[f(t)]. \]</p>
+<p>称 \(f(t)\) 为 \(F(\omega)\) 的Fourier 反变换，记作</p>
+<p>\[ f(t)=\mathcal{F}^{-1}[F(\omega)]. \]</p>
+<p>存在条件 若 \(f(t)\) 在 \((-\infty,+\infty)\) 上绝对可积，即</p>
+<p>\[ \int_{-\infty}^{+\infty}|f(t)|\,dt&lt;+\infty, \]</p>
+<p>且在任何有限区间上只有有限个第一类间断点和有限个极值点，则 \(F(\omega)\) 存在。工程上遇到的信号大多满足这一条件；对于不满足的常用信号，可以借助 \(\delta\) 函数在广义意义下处理。</p>
+<p>\(F(\omega)\) 一般是复函数，可以写成</p>
+<p>\[ F(\omega)=|F(\omega)|e^{j\varphi(\omega)}. \]</p>
+<p>其中 \(|F(\omega)|\) 称为幅度谱，\(\varphi(\omega)\) 称为相位谱。</p>
+<p>评述：不同教材对 \(1/(2\pi)\) 的位置和指数上的正负号约定不同，本质上是同一件事；本书采用信号与系统里常用的形式，做题时只要前后一致即可。</p>
+
+<h3>1.4 常用Fourier 变换</h3>
+<p>1. 矩形脉冲：</p>
+<p>\[ f(t)=\begin{cases}1, &amp; |t|&lt;\frac{\tau}{2}\\ 0, &amp; |t|&gt;\frac{\tau}{2}\end{cases}\qquad F(\omega)=\frac{\tau\sin(\omega\tau/2)}{\omega\tau/2}. \]</p>
+<p>说明：矩形脉冲的频谱是sinc 型，第一个零点在 \(\omega=2\pi/\tau\)。脉冲越窄，主瓣越宽，这就是时域压缩、频域展宽的直观体现。</p>
+<p>2. 单边指数信号：</p>
+<p>\[ f(t)=e^{-at}u(t),\qquad a&gt;0,\qquad F(\omega)=\frac{1}{a+j\omega}. \]</p>
+<p>3. 双边指数信号：</p>
+<p>\[ f(t)=e^{-a|t|},\qquad a&gt;0,\qquad F(\omega)=\frac{2a}{a^2+\omega^2}. \]</p>
+<p>4. 单位冲激信号：</p>
+<p>\[ \delta(t)\longleftrightarrow1. \]</p>
+<p>5. 直流信号：</p>
+<p>\[ 1\longleftrightarrow2\pi\delta(\omega). \]</p>
+<p>6. 单位阶跃信号：</p>
+<p>\[ u(t)\longleftrightarrow\pi\delta(\omega)+\frac{1}{j\omega}. \]</p>
+<p>7. 余弦、正弦信号：</p>
+<p>\[ \cos\omega_0 t\longleftrightarrow\pi\left[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)\right], \]</p>
+<p>\[ \sin\omega_0 t\longleftrightarrow\frac{\pi}{j}\left[\delta(\omega-\omega_0)-\delta(\omega+\omega_0)\right]. \]</p>
+<p>8. 高斯脉冲：</p>
+<p>\[ e^{-at^2}\longleftrightarrow\sqrt{\frac{\pi}{a}}\,e^{-\frac{\omega^2}{4a}},\qquad a&gt;0. \]</p>
+
+<h3>1.5 Fourier 变换的性质</h3>
+<p>设</p>
+<p>\[ f(t)\longleftrightarrow F(\omega),\qquad g(t)\longleftrightarrow G(\omega). \]</p>
+<p>1. 线性性质</p>
+<p>\[ af(t)+bg(t)\longleftrightarrow aF(\omega)+bG(\omega). \]</p>
+<p>2. 时移性质</p>
+<p>\[ f(t-t_0)\longleftrightarrow F(\omega)e^{-j\omega t_0}. \]</p>
+<p>说明：时域延迟 \(t_0\)，幅度谱不变，相位谱增加 \(-j\omega t_0\)。</p>
+<p>3. 频移性质</p>
+<p>\[ f(t)e^{j\omega_0 t}\longleftrightarrow F(\omega-\omega_0). \]</p>
+<p>说明：时域乘 \(e^{j\omega_0 t}\)，频谱整体右移 \(\omega_0\)。这就是调制的基本原理。</p>
+<p>4. 尺度变换</p>
+<p>\[ f(at)\longleftrightarrow\frac{1}{|a|}F\left(\frac{\omega}{a}\right),\qquad a\neq0. \]</p>
+<p>说明：时域压缩，频域展宽；时域展宽，频域压缩。</p>
+<p>5. 时间反转</p>
+<p>\[ f(-t)\longleftrightarrow F(-\omega). \]</p>
+<p>6. 对称性质 若 \(f(t)\) 为实函数，则</p>
+<p>\[ F(-\omega)=\overline{F(\omega)}. \]</p>
+<p>特别地，若 \(f(t)\) 为实偶函数，则 \(F(\omega)\) 为实偶函数；若 \(f(t)\) 为实奇函数，则 \(F(\omega)\) 为虚奇函数。</p>
+<p>7. 微分性质</p>
+<p>\[ f'(t)\longleftrightarrow j\omega F(\omega). \]</p>
+<p>一般地，</p>
+<p>\[ f^{(n)}(t)\longleftrightarrow(j\omega)^nF(\omega). \]</p>
+<p>8. 频域微分性质</p>
+<p>\[ tf(t)\longleftrightarrow j\frac{dF(\omega)}{d\omega}. \]</p>
+<p>9. 时域积分性质</p>
+<p>\[ \int_{-\infty}^{t}f(\tau)d\tau\longleftrightarrow\frac{F(\omega)}{j\omega}+\pi F(0)\delta(\omega). \]</p>
+<p>10. 卷积定理</p>
+<p>\[ (f*g)(t)\longleftrightarrow F(\omega)G(\omega), \]</p>
+<p>其中</p>
+<p>\[ (f*g)(t)=\int_{-\infty}^{+\infty}f(\tau)g(t-\tau)d\tau. \]</p>
+<p>说明：时域卷积对应频域相乘。这是线性时不变系统分析里最重要的一条性质。</p>
+<p>11. 频域卷积定理</p>
+<p>\[ f(t)g(t)\longleftrightarrow\frac{1}{2\pi}(F*G)(\omega). \]</p>
+
+<h3>1.6 卷积与线性时不变系统</h3>
+<p>设线性时不变系统的单位冲激响应为 \(h(t)\)，输入为 \(f(t)\)，则输出为</p>
+<p>\[ y(t)=f(t)*h(t)=\int_{-\infty}^{+\infty}f(\tau)h(t-\tau)d\tau. \]</p>
+<p>对两边取Fourier 变换，由卷积定理得</p>
+<p>\[ Y(\omega)=F(\omega)H(\omega). \]</p>
+<p>其中 \(H(\omega)=\mathcal{F}[h(t)]\) 称为系统的频率响应。于是</p>
+<p>\[ |Y(\omega)|=|F(\omega)||H(\omega)|,\qquad\arg Y(\omega)=\arg F(\omega)+\arg H(\omega). \]</p>
+<p>也就是说，系统对输入信号的作用，在频域上就是逐点乘一个复增益：幅度按 \(|H(\omega)|\) 加权，相位按 \(\arg H(\omega)\) 平移。</p>
+<p>评述：卷积定理把“时域卷积”变成了“频域相乘”，这就是为什么工程上喜欢在频域分析系统。</p>
+<p>例 RC 低通滤波器。设</p>
+<p>\[ H(\omega)=\frac{1}{1+j\omega RC}, \]</p>
+<p>则</p>
+<p>\[ |H(\omega)|=\frac{1}{\sqrt{1+(\omega RC)^2}},\qquad\varphi(\omega)=-\arctan(\omega RC). \]</p>
+<p>截止频率为</p>
+<p>\[ \omega_c=\frac{1}{RC}. \]</p>
+<p>当 \(\omega\ll\omega_c\) 时，\(|H(\omega)|\approx1\)，低频信号基本通过；当 \(\omega\gg\omega_c\) 时，\(|H(\omega)|\approx\frac{1}{\omega RC}\)，高频被衰减。这就是“低通”的含义。</p>
+
+<h3>1.7 Gauss 平滑</h3>
+<p>Fourier 反变换写成</p>
+<p>\[ f(t)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}F(\omega)e^{j\omega t}d\omega \]</p>
+<p>时，右边这个积分未必绝对收敛：\(F(\omega)\) 一般只趋于0，乘上 \(e^{j\omega t}\) 也不改变衰减速度。为了把反演讲严格，先引入一个“磨光”工具——Gauss 核。</p>
+<p>定义 对 \(\sigma&gt;0\)，称</p>
+<p>\[ G_\sigma(t)=\frac{1}{\sqrt{2\pi}\,\sigma}e^{-\frac{t^2}{2\sigma^2}} \]</p>
+<p>为Gauss 核（正态分布密度）。</p>
+<p>Gauss 核有三条关键性质：</p>
+<p>（1）非负性：\(G_\sigma(t)&gt;0\)；</p>
+<p>（2）归一性：</p>
+<p>\[ \int_{-\infty}^{+\infty}G_\sigma(t)\,dt=\int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}}e^{-\frac{u^2}{2}}\,du=1\quad\left(u=\frac{t}{\sigma}\right); \]</p>
+<p>（3）集中性：对任何固定的 \(\delta&gt;0\)，</p>
+<p>\[ \int_{|t|&gt;\delta}G_\sigma(t)\,dt=\frac{2}{\sqrt{2\pi}}\int_{\delta/\sigma}^{+\infty}e^{-\frac{u^2}{2}}\,du\longrightarrow0\quad(\sigma\to0^+). \]</p>
+<p>也就是说，\(\sigma\) 越小，Gauss 核的质量越集中在 \(t=0\) 附近，而总质量始终为1。满足这三条的函数族称为好核（approximate identity）。</p>
+<p>定义 称</p>
+<p>\[ (f*G_\sigma)(t)=\int_{-\infty}^{+\infty}f(t-\tau)G_\sigma(\tau)\,d\tau \]</p>
+<p>为 \(f\) 的Gauss 平滑。\(\sigma\) 大时，\(f\) 被抹平；\(\sigma\to0\) 时，平滑结果回到 \(f\) 本身。</p>
+<p>定理（好核收敛） 设 \(f\) 在 \(\mathbb{R}\) 上局部可积且有界。</p>
+<p>（1）若 \(f\) 在 \(t\) 点连续，则</p>
+<p>\[ \lim_{\sigma\to0^+}(f*G_\sigma)(t)=f(t); \]</p>
+<p>（2）若 \(f\) 在 \(t\) 点有第一类间断，则</p>
+<p>\[ \lim_{\sigma\to0^+}(f*G_\sigma)(t)=\frac{f(t+0)+f(t-0)}{2}. \]</p>
+<p>证明 由归一性 \(\int G_\sigma(\tau)d\tau=1\)，有</p>
+<p>\[ (f*G_\sigma)(t)-f(t)=\int_{-\infty}^{+\infty}\left[f(t-\tau)-f(t)\right]G_\sigma(\tau)\,d\tau. \]</p>
+<p>对任意 \(\delta&gt;0\) 拆成两段：</p>
+<p>\[ \int_{|\tau|&lt;\delta}\left[f(t-\tau)-f(t)\right]G_\sigma(\tau)\,d\tau\le\sup_{|\tau|&lt;\delta}\left|f(t-\tau)-f(t)\right| \]</p>
+<p>当 \(\delta\) 足够小时，由连续性（或左右极限）这一项可以任意小；</p>
+<p>\[ \int_{|\tau|\ge\delta}\left[f(t-\tau)-f(t)\right]G_\sigma(\tau)\,d\tau\le2\|f\|_\infty\int_{|\tau|\ge\delta}G_\sigma(\tau)\,d\tau, \]</p>
+<p>由集中性，\(\sigma\to0^+\) 时这一项趋于0。先取 \(\delta\) 再令 \(\sigma\to0^+\)，即得结论。</p>
+<p>此外，对 \(f\in L^1(\mathbb{R})\) 还有整体收敛</p>
+<p>\[ \|f*G_\sigma-f\|_1\longrightarrow0\quad(\sigma\to0^+). \]</p>
+<p>定理 Gauss 核的Fourier 变换为</p>
+<p>\[ \mathcal{F}[G_\sigma](\omega)=\int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}\,\sigma}e^{-\frac{t^2}{2\sigma^2}}e^{-j\omega t}dt=e^{-\frac{\sigma^2\omega^2}{2}}. \]</p>
+<p>证明 配方：</p>
+<p>\[ -\frac{t^2}{2\sigma^2}-j\omega t=-\frac{(t+j\sigma^2\omega)^2}{2\sigma^2}-\frac{\sigma^2\omega^2}{2}. \]</p>
+<p>被积函数 \(e^{-(t+j\sigma^2\omega)^2/(2\sigma^2)}\) 关于 \(t\) 整函数，沿实轴积分与沿水平直线 \(\operatorname{Im}t=-\sigma^2\omega\) 积分相同，于是</p>
+<p>\[ \int_{-\infty}^{+\infty}e^{-\frac{(t+j\sigma^2\omega)^2}{2\sigma^2}}dt=\int_{-\infty}^{+\infty}e^{-\frac{u^2}{2}}du=\sqrt{2\pi}\,\sigma, \]</p>
+<p>代入即得</p>
+<p>\[ \mathcal{F}[G_\sigma](\omega)=e^{-\frac{\sigma^2\omega^2}{2}}. \]</p>
+<p>评述：高斯脉冲的频谱仍是高斯型。\(\sigma\) 越小，时域越窄，频域越宽；两者宽度之积保持不变。这就是“时宽带宽积恒定”的最简单例子，也是不确定性原理的雏形。同时，\(e^{-\sigma^2\omega^2/2}\) 在频域上是一个极快的衰减因子，正好可以用来弥补 \(F(\omega)\) 衰减不够快的问题。</p>
+
+<h3>1.8 Fourier 反演定理</h3>
+<p>定理（Fourier 反演） 设 \(f\in L^1(\mathbb{R})\)，在任何有限区间上只有有限个第一类间断点和有限个极值点，</p>
+<p>\[ F(\omega)=\int_{-\infty}^{+\infty}f(t)e^{-j\omega t}dt. \]</p>
+<p>则</p>
+<p>\[ \lim_{\sigma\to0^+}\frac{1}{2\pi}\int_{-\infty}^{+\infty}F(\omega)e^{j\omega t}e^{-\frac{\sigma^2\omega^2}{2}}d\omega=\frac{f(t+0)+f(t-0)}{2}. \]</p>
+<p>特别地，在 \(f\) 的连续点处</p>
+<p>\[ f(t)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}F(\omega)e^{j\omega t}d\omega. \]</p>
+<p>证明 记带Gauss 因子的反演积分为</p>
+<p>\[ I_\sigma(t)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}F(\omega)e^{j\omega t}e^{-\frac{\sigma^2\omega^2}{2}}d\omega. \]</p>
+<p>把 \(F(\omega)\) 的定义代入：</p>
+<p>\[ I_\sigma(t)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}f(\tau)e^{-j\omega\tau}d\tau\right]e^{j\omega t}e^{-\frac{\sigma^2\omega^2}{2}}d\omega. \]</p>
+<p>由于</p>
+<p>\[ \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}|f(\tau)|e^{-\frac{\sigma^2\omega^2}{2}}d\tau\,d\omega=\|f\|_1\int_{-\infty}^{+\infty}e^{-\frac{\sigma^2\omega^2}{2}}d\omega&lt;+\infty, \]</p>
+<p>二重积分绝对收敛，可以用Fubini 定理交换积分次序：</p>
+<p>\[ I_\sigma(t)=\int_{-\infty}^{+\infty}f(\tau)\left[\frac{1}{2\pi}\int_{-\infty}^{+\infty}e^{j\omega(t-\tau)}e^{-\frac{\sigma^2\omega^2}{2}}d\omega\right]d\tau. \]</p>
+<p>方括号内正是Gauss 核：由上一节的变换对 \(\mathcal{F}[G_\sigma](\omega)=e^{-\sigma^2\omega^2/2}\)，并用反演公式作用于 \(G_\sigma\)（它是绝对可积的），得</p>
+<p>\[ \frac{1}{2\pi}\int_{-\infty}^{+\infty}e^{j\omega(t-\tau)}e^{-\frac{\sigma^2\omega^2}{2}}d\omega=G_\sigma(t-\tau). \]</p>
+<p>于是</p>
+<p>\[ I_\sigma(t)=\int_{-\infty}^{+\infty}f(\tau)G_\sigma(t-\tau)d\tau=(f*G_\sigma)(t). \]</p>
+<p>也就是说：在频域乘一个Gauss 因子，等价于在时域做一次Gauss 平滑。由上一节的好核收敛定理，</p>
+<p>\[ \lim_{\sigma\to0^+}I_\sigma(t)=\frac{f(t+0)+f(t-0)}{2}, \]</p>
+<p>在连续点处就是 \(f(t)\)。</p>
+<p>推论（唯一性） 若 \(f,g\in L^1(\mathbb{R})\) 的Fourier 变换相同，则 \(f=g\) 在一切连续点处成立。</p>
+<p>证明 令 \(h=f-g\)，则 \(\mathcal{F}[h]=0\)，从而对任何 \(\sigma&gt;0\) 有 \(I_\sigma(t)=0\)。由反演定理，\(h\) 在连续点处为0。</p>
+<p>评述：反演定理说明，Fourier 变换没有丢失信息：\(F(\omega)\) 是 \(f\) 在各频率上的复振幅密度，反演就是把所有复指数分量按权重 \(F(\omega)\) 叠加回去。证明的关键有两点：一是用Gauss 因子把可能不绝对收敛的反演积分变成绝对收敛的积分；二是把频域的Gauss 因子翻译成时域的Gauss 平滑，再用“好核收敛”取极限。这套“先乘衰减因子、再令其趋于1”的做法，就是Abel 求和思想在积分变换中的体现。</p>
+<p>对实信号，还有共轭对称性 \(F(-\omega)=\overline{F(\omega)}\)，正、负频率分量成对合并后得到实的余弦分量，这与1.2.4 中Fourier 级数的复数形式完全一致。</p>
+
+<h2>2、Laplace 变换</h2>
+
+<h3>2.1 Laplace 变换的引入</h3>
+<p>评述：Fourier 变换的要求是很高的，尽管我们用 \(\delta\) 函数在一定程度上扩充了Fourier 变换的使用域，但还是有大量函数无法应用Fourier 变换。</p>
+<p>考虑首先通过在 \(f(t)\) 的负半轴通过Heaviside 函数充0，在正半轴通过指数衰减函数 \(e^{-\beta t}\) 来降低“增长”速度。如果 \(H(t)f(t)e^{-\beta t}\) 满足Fourier 积分条件，有</p>
+<p>\[ \mathcal{F}\left[f(t)H(t)e^{-\beta t}\right]=\int_{-\infty}^{+\infty}f(t)H(t)e^{-(\beta+i\omega)t}dt\overset{\beta+i\omega=p}{=\!=\!=}\int_{0}^{+\infty}f(t)e^{-pt}dt=F(p). \]</p>
+<p>这个变换被称为Laplace 变换（算符为 \(\mathcal{L}\)）。</p>
+<p>定理1 （Laplace 变换存在定理）（充分条件）</p>
+<p>在绝大多数实际问题中，\(f(t)\) 都能满足：</p>
+<p>1. \(f(t)\) 在区间 \(0\le t&lt;\infty\) 中除了第一类间断点外都是连续的，而且有连续导数，在任何有限区间中这种间断点的数目是有限的；</p>
+<p>2. \(f(t)\) 有有限的增长指数，即存在正数 \(M&gt;0\) 及 \(s'\ge0\)，使对于任何 \(t\) 值（实际上，只要对于足够大的 \(t\) 值），</p>
+<p>\[ |f(t)|&lt;Me^{s't}. \]</p>
+<p>有以下常用Laplace 变换（熟悉）：</p>
+<p>1）\(\mathcal{L}[e^{\alpha t}]=\frac{1}{p-\alpha}\)，\(\mathcal{L}[H(t)]=\frac{1}{p}\)。</p>
+<p>2）\(\mathcal{L}[\delta(t)]=1\)。</p>
+<p>3）\(\mathcal{L}[t^\alpha]=\frac{\Gamma(\alpha+1)}{p^{\alpha+1}}\)，\(\alpha\in\mathbb{R},\alpha&gt;-1\)。</p>
+<p>若 \(\alpha\in\mathbb{N}\)，则 \(\mathcal{L}[t^\alpha]=\frac{\alpha!}{p^{\alpha+1}}\)。</p>
+<p>4）\(\mathcal{L}[\cos kt]=\frac{p}{p^2+k^2}\)，\(\operatorname{Re}p&gt;0\)。</p>
+<p>5）\(\mathcal{L}[\sin kt]=\frac{k}{p^2+k^2}\)，\(\operatorname{Re}p&gt;0\)。</p>
+
+<h3>2.2 Laplace 变换的性质</h3>
+<p>性质1 线性性质</p>
+<p>Laplace 变换是一个线性变换。</p>
+<p>性质2 解析性质</p>
+<p>若 \(f(t)\) 满足Laplace 变换存在的充分条件，则</p>
+<p>\[ |e^{-pt}f(t)|&lt;Me^{-(s-s_0)t},\qquad s=\operatorname{Re}p. \]</p>
+<p>当 \(s-s_0\ge\delta&gt;0\) 时，</p>
+<p>\[ |e^{-pt}f(t)|&lt;Me^{-\delta t}. \]</p>
+<p>而积分 \(\int_{0}^{\infty}Me^{-\delta t}dt\) 收敛，故积分 \(\int_{0}^{\infty}e^{-pt}f(t)dt\) 在 \(\operatorname{Re}p\ge s_0+\delta\) 上一致收敛，因而在 \(\operatorname{Re}p&gt;s_0\) 的半平面内代表一个解析函数，即 \(F(p)\) 在半平面 \(\operatorname{Re}p&gt;s_0\) 内解析。</p>
+<p>性质3 若 \(f(t)\) 满足Laplace 变换存在的充分条件，则</p>
+<p>\(F(p)\to0\) 当 \(\operatorname{Re}p=s\to+\infty\).</p>
+<p>证明：因为</p>
+<p>\[ |e^{-pt}f(t)|&lt;Me^{-(s-s_0)t},\qquad \operatorname{Re}p=s&gt;s_0, \]</p>
+<p>所以当 \(s=\operatorname{Re}p\to+\infty\) 时，</p>
+<p>\[ \left|\int_{0}^{\infty}f(t)e^{-pt}dt\right|&lt;\frac{M}{s-s_0}\to0. \]</p>
+<p>性质4 原函数导数的Laplace 变换</p>
+<p>\[ \mathcal{L}\left\{f^{(n)}(t)\right\}=p^nF(p)-\sum_{k=0}^{n-1}p^{n-1-k}f^{(k)}(0). \]</p>
+<p>证明手段：先证明 \(n=1\) 的情况，用分部积分；再通过数学归纳法证明。（具体过程从略）</p>
+<p>评述：根据这条性质，可以求解常微分方程（注意到这个公式给出了原函数导数的Laplace 变换对应于像函数的乘法运算，且包含0 处的原函数 \(k\) 阶导数的值）。常用的公式为：（取 \(n=1\)）</p>
+<p>\[ \mathcal{L}\left\{f'(t)\right\}=pF(p)-f(0). \]</p>
+<p>例 LR 串联电路：如图，K 合上前电路中没有电流，求K 合上后电路中的电流。</p>
+<p>\[ E-L\frac{di}{dt}=iR,\qquad i(0)=0. \]</p>
+<p>令 \(i=i(t)\)，s.t. \(Li'+Ri=E\)。</p>
+<p>两边取Laplace 变换，</p>
+<p>\[ Li'+Ri=E\Longrightarrow\mathcal{L}\left[\frac{di(t)}{dt}\right]+R\mathcal{L}[i(t)]=\mathcal{L}(E). \]</p>
+<p>根据微分性质（1），</p>
+<p>\[ \mathcal{L}\left[\frac{di(t)}{dt}\right]=p\mathcal{L}(i)-i(0)=pI(p). \]</p>
+<p>且 \(\mathcal{L}(E)=E/p\)，</p>
+<p>\[ (pL+R)I(p)=E\Longrightarrow I(p)=\frac{E}{pL+R}=\frac{E}{p^2L+pR}. \]</p>
+<p>进行Laplace 反演（见后文），就可以得到 \(i(t)\)。</p>
+<p>\[ I(p)=\frac{E}{p}\cdot\frac{1}{Lp+R}=\frac{E}{R}\left(\frac{1}{p}-\frac{L}{Lp+R}\right), \]</p>
+<p>\[ i(t)=\frac{E}{R}\left(1-e^{-Rt/L}\right). \]</p>
+<p>性质5 原函数积分的Laplace 变换</p>
+<p>设 \(f(t)\) 满足Laplace 变换存在的充分条件，则</p>
+<p>\[ \mathcal{L}\left[\int_{0}^{t}f(\tau)d\tau\right]=\frac{\mathcal{L}(f(t))}{p}=\frac{F(p)}{p}. \]</p>
+<p>评述：注意到这个公式给出了原函数积分的Laplace 变换对应于像函数的除法运算。这可以应用于求解积分方程或变上限积分。</p>
+<p>性质6 平移性质</p>
+<p>\[ \mathcal{L}[f(t-\tau)]=e^{-p\tau}F(p). \]</p>
+<p>评述：这个性质给出了定义在 \(t&gt;\tau\) 上的实函数 \(f(t-\tau)\) 的Laplace 变换。注意此时需要理解为 \(f(t-\tau)=f(t-\tau)H(t-\tau)\)。</p>
+<p>性质7 位移性质</p>
+<p>\[ \mathcal{L}[e^{\alpha t}f(t)]=F(p-\alpha). \]</p>
+<p>性质8 相似性质</p>
+<p>\[ \mathcal{L}[f(at)]=\frac{1}{a}F\left(\frac{p}{a}\right),\qquad a&gt;0. \]</p>
+<p>性质9 初值定理</p>
+<p>\[ \lim_{p\to\infty}pF(p)=f(0^+). \]</p>
+<p>性质10 终值定理</p>
+<p>\[ \lim_{p\to0}pF(p)=f(\infty), \]</p>
+<p>前提是 \(pF(p)\) 的极点都在左半平面（或 \(f(t)\) 的极限存在）。</p>
+
+<h3>2.3 Laplace 变换的反演</h3>
+<p>1）像函数的反演</p>
+<p>唯一性讨论：若 \(\mathcal{L}(f_1)=\mathcal{L}(f_2)=F(p)\)，令</p>
+<p>\[ g(t)\equiv f_1(t)-f_2(t)\neq0,\qquad \mathcal{L}[g(t)]\equiv0. \]</p>
+<p>可以证明，如果限定 \(g(t)\) 连续，则 \(\mathcal{L}[g(t)]\equiv0\Rightarrow g(t)\equiv0\)。反之不一定。</p>
+<p>以下讨论中，约定原函数均为连续函数，并且：</p>
+<p>• \(F(p)\) 在半平面 \(\operatorname{Re}p&gt;s_0\) 内解析；</p>
+<p>• \(\lim_{\operatorname{Re}p\to+\infty}F(p)=0\)；</p>
+<p>• \(F(p)\) 不是周期函数，或 \(F(p)=0\)。</p>
+<p>2）像函数导数的反演</p>
+<p>设 \(f(t)\) 满足Laplace 变换存在的充分条件，\(f(t)\doteq F(p)\)，则 \(F(p)\) 在 \(\operatorname{Re}p\ge s_1&gt;s_0\) 的半平面中解析，因而可以在积分号下求导：</p>
+<p>\[ F^{(n)}(p)=\frac{d^n}{dp^n}\int_{0}^{\infty}f(t)e^{-pt}dt=\int_{0}^{\infty}(-t)^nf(t)e^{-pt}dt. \]</p>
+<p>所以</p>
+<p>\[ F^{(n)}(p)\doteq(-t)^nf(t). \]</p>
+<p>例1：</p>
+<p>\[ \frac{1}{p^2}=-\frac{d}{dp}\frac{1}{p}\doteq t, \]</p>
+<p>\[ \frac{1}{p^3}=\frac{1}{2}\frac{d^2}{dp^2}\frac{1}{p}\doteq\frac{1}{2}t^2. \]</p>
+<p>若 \(F(p)\) 是有理函数，总可通过部分分式求反演：</p>
+<p>\[ \frac{1}{p^3(p+\alpha)}=\frac{1}{\alpha p^3}-\frac{1}{\alpha^2p^2}+\frac{1}{\alpha^3p}-\frac{1}{\alpha^3(p+\alpha)}, \]</p>
+<p>\[ \doteq\frac{1}{2\alpha}t^2-\frac{1}{\alpha^2}t+\frac{1}{\alpha^3}-\frac{1}{\alpha^3}e^{-\alpha t}. \]</p>
+<p>3）像函数积分的反演</p>
+<p>若 \(\int_{p}^{\infty}F(q)dq\) 存在，且当 \(t\to0\) 时，\(|f(t)/t|\) 有界，则</p>
+<p>\[ \int_{p}^{\infty}F(q)dq\doteq\frac{f(t)}{t}. \]</p>
+<p>有些积分可以用这个公式进行计算，例如：</p>
+<p>\[ \int_{0}^{\infty}\frac{\cos at-\cos bt}{t}dt=\int_{0}^{\infty}\left(\frac{p}{p^2+a^2}-\frac{p}{p^2+b^2}\right)dp=\left.\frac{1}{2}\ln\frac{p^2+a^2}{p^2+b^2}\right|_{0}^{\infty}=\ln b-\ln a,\qquad a&gt;0,b&gt;0. \]</p>
+
+<h3>2.4 Laplace 变换的卷积、展开定理</h3>
+<p>问题的引入是为了解决这样的问题：如果已经知道两个像函数的反演，怎么求解像函数乘积的反演？</p>
+<p>设 \(F_1(p)\doteq f_1(t)\)，\(F_2(p)\doteq f_2(t)\)，则</p>
+<p>卷积定理</p>
+<p>\[ F_1(p)F_2(p)\doteq\int_{0}^{t}f_1(\tau)f_2(t-\tau)d\tau. \]</p>
+<p>证明：</p>
+<p>\[ \begin{aligned} F_1(p)F_2(p)&amp;=\int_{0}^{\infty}f_1(\tau)e^{-p\tau}d\tau\int_{0}^{\infty}f_2(\sigma)e^{-p\sigma}d\sigma\\ &amp;=\int_{0}^{\infty}\int_{0}^{\infty}f_1(\tau)f_2(\sigma)e^{-p(\tau+\sigma)}d\tau\,d\sigma\\ &amp;=\int_{0}^{\infty}\left[\int_{0}^{t}f_1(\tau)f_2(t-\tau)d\tau\right]e^{-pt}dt. \end{aligned} \]</p>
+<p>（这不是一个严格的证明，只是我们理解该定理的一种简易做法）</p>
+<p>Laplace 逆变换的公式可以由Fourier 逆变换公式导出，下面直接给出结论：</p>
+<p>\[ f(t)=\lim_{T\to+\infty}\frac{1}{2\pi i}\int_{\gamma-iT}^{\gamma+iT}F(p)e^{pt}dp,\qquad\gamma&gt;\beta. \]</p>
+<p>如果 \(F(p)\) 在半平面 \(\operatorname{Re}p&gt;\beta\) 内解析，且 \(\lim F(p)=0\)，在另外半平面内的奇点为 \(p_n\)，则反演可以由展开公式给出（其证明即构造围道后的反演公式 + 留数定理）：</p>
+<p>\[ f(t)=\sum_{n}\operatorname{Res}\left[F(p)e^{pt},p_n\right]. \]</p>
+      </div>
     </article>
   </main>
+  <script src="../assets/app.js" defer></script>
 </body>
 </html>

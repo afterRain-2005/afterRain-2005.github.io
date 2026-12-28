@@ -24,32 +24,595 @@
       Electronic Information School, Wuhan University<br>
       B.Eng. candidate in Telecommunications Engineering, Class of 2024
     </p>
-    <div class="side-foot">
+  </aside>
+  <div class="divider"></div>
+
+  <div class="topbar">
+    <h1 class="page-title">Complex Analysis for Engineering</h1>
+    <div class="topbar-icons">
       <a href="https://www.zhihu.com/people/afterrainnn" title="Zhihu" aria-label="Zhihu" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.685 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></svg>
       </a>
       <a href="https://github.com/afterRain-2005" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
+    
     </div>
-  </aside>
-  <div class="divider"></div>
-
-  <div class="topbar">
-    <h1 class="page-title">Complex Analysis for Engineering</h1>
   </div>
   <div class="navband">
   <nav class="top-nav">
-      <a href="../index.html">home</a>
-      <a class="on" href="../index.html#blog">blog</a>
-      <a href="../about.html">about</a>
+      <a data-t="home" href="../index.html">home</a>
+      <a class="on" data-t="blog" href="../index.html#blog">blog</a>
+      <a data-t="about" href="../about.html">about</a>
     </nav>
   </div>
 
   <main class="note-main">
     <article class="note">
-      <div class="note-body"></div>
+      <div class="note-body">
+        <h2>1、复变函数及其求导</h2>
+
+        <h3>1.1 复变函数</h3>
+        <p>复变函数：复平面 \(z\) 上的点到复平面 \(w\) 上的点的映射。</p>
+        <p>评述：实际上，一个复变函数就是</p>
+        <p>\[ f(z) = u(x, y) + v(x, y)i = \begin{pmatrix} u(x, y) & v(x, y) \end{pmatrix} \]</p>
+
+        <h3>1.2 复变函数求导</h3>
+        <p>1、导数存在的条件</p>
+        <p>定义一　复变函数的导数：极限</p>
+        <p>\[ \frac{df}{dz} = \lim_{\Delta z \to 0} \frac{f(z + \Delta z) - f(z)}{\Delta z} \]</p>
+        <p>在 \(\Delta z\) 以任何方式沿着任何方向趋于 0 时都存在，则称函数在 \(z\) 点可导，并称此极限值为函数的导数。</p>
+        <p>为了研究导数存在的条件，我们选取两条特殊的方式：沿 \(x\) 轴或 \(y\) 轴方向的导数必相等，由此可以得到：</p>
+        <p>\[ \frac{df}{dz} = \frac{df}{dx} = \frac{1}{i}\frac{df}{dy}, \]</p>
+        <p>\[ \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x} = \frac{\partial v}{\partial y} - i\frac{\partial u}{\partial y}, \]</p>
+        <p>\[ \frac{\partial u}{\partial x} - \frac{\partial v}{\partial y} = 0, \qquad \frac{\partial v}{\partial x} + \frac{\partial u}{\partial y} = 0. \]</p>
+        <p>其中后两个式子被称为 Cauchy–Riemann 方程。</p>
+        <p>评述：这个方程告诉我们：可导的复变函数，其实部与虚部存在关联，而不是随意两个实函数都能组成可导的复变函数。C-R 方程给出了这两个实函数关系的微分表达形式，我们在后续的复变积分学中将学到这种关系的积分表达形式。为此，我们定义：</p>
+        <p>定义二　解析函数：若复变函数在区域 \(G\) 内处处可导，则称之为 \(G\) 上的解析函数。</p>
+        <p>解析函数实部与虚部之间的关系，可以用微分形式和积分形式来描画。其中 C-R 方程就是微分形式的一种表达。</p>
+        <p>例如，因为</p>
+        <p>\[ dv = \frac{\partial v}{\partial x}dx + \frac{\partial v}{\partial y}dy = -\frac{\partial u}{\partial y}dx + \frac{\partial u}{\partial x}dy, \]</p>
+        <p>所以，已知解析函数的实部，可以通过对上式进行积分</p>
+        <p>\[ v(x, y) = \int^{(x, y)} -\frac{\partial u}{\partial y}dx + \frac{\partial u}{\partial x}dy \]</p>
+        <p>来得到解析函数的虚部。（常数项由初始值确定）</p>
+        <p>而且，通过解析函数的实部或虚部，可以直接求出其导数。</p>
+        <p>评述：注意！不是所有二元实函数都可以作为解析函数的实部或虚部。</p>
+        <p>例如，取 \(u(x, y) = x^2 + y^2\)，则</p>
+        <p>\[ dv = -\frac{\partial u}{\partial y}dx + \frac{\partial u}{\partial x}dy = -2y\,dx + 2x\,dy, \]</p>
+        <p>这不是一个全微分方程。</p>
+        <p>接下来的问题是：什么样的实部和虚部可以用作解析函数的实部和虚部？</p>
+        <p>2、共轭调和函数对</p>
+        <p>可以证明解析函数的实部和虚部的二阶偏导都连续（可由 Cauchy 积分公式证明），由此由 C-R 方程可以导出</p>
+        <p>\[ \nabla^2 u = \nabla^2 v = 0. \]</p>
+        <p>此方程称为二维 Laplace 方程。满足这个方程的函数称为调和函数。</p>
+        <p>注意：调和函数是实函数。</p>
+        <p>满足 C-R 方程的两个调和函数，称为调和函数对。一个解析函数的实部和虚部是调和函数对，反之亦然。</p>
+        <p>根据算子关系（可用 \(x = \frac{z + \bar z}{2}, y = \frac{z - \bar z}{2i}\) 导出）</p>
+        <p>\[ \frac{\partial}{\partial z} = \frac{1}{2}\left(\frac{\partial}{\partial x} - i\frac{\partial}{\partial y}\right), \qquad \frac{\partial}{\partial \bar z} = \frac{1}{2}\left(\frac{\partial}{\partial x} + i\frac{\partial}{\partial y}\right), \]</p>
+        <p>可以得到调和条件：</p>
+        <p>\[ \nabla^2 u = 0 \iff \frac{\partial^2 u}{\partial z\,\partial \bar z} = 0. \]</p>
+        <p>应用：</p>
+        <p>证明：\(u(z) = \ln|z|\) 是复平面上的调和函数（\(z = 0\) 除外）。</p>
+        <p>\(u(z) = \ln|z| = \ln\sqrt{x^2 + y^2}\) (注意：这是一个实函数，只有实函数才讨论调和函数) \(= \frac{1}{2}\ln(z\bar z)\),</p>
+        <p>则</p>
+        <p>\[ \frac{\partial^2 u}{\partial z\,\partial \bar z} = \frac{\partial}{\partial \bar z}\left(\frac{\partial u}{\partial z}\right) = \frac{\partial}{\partial \bar z}\left(\frac{1}{2z}\right) = 0. \]</p>
+
+        <h2>2、初等函数的复域推广</h2>
+
+        <h3>2.1 单值函数</h3>
+        <p>1、幂函数</p>
+        <p>\(f(z) = z^n\)（不做过多讲述）</p>
+        <p>2、指数函数</p>
+        <p>\[ f(z) = e^z = e^{x + iy} = e^x(\cos y + i\sin y), \]</p>
+        <p>\[ |e^z| = e^x, \qquad \arg(e^z) = y. \]</p>
+        <p>在 \(y\) 方向上，指数函数是周期函数，周期为 \(2\pi i\)。</p>
+        <p>3、三角函数与双曲函数</p>
+        <p>\[ \sin z = \frac{e^{iz} - e^{-iz}}{2i}, \qquad \cos z = \frac{e^{iz} + e^{-iz}}{2}, \]</p>
+        <p>\[ \tan z = \frac{\sin z}{\cos z} = \frac{e^{iz} - e^{-iz}}{i(e^{iz} + e^{-iz})}, \qquad \cos z \neq 0. \]</p>
+        <p>\[ \sinh z = \frac{e^z - e^{-z}}{2}, \qquad \cosh z = \frac{e^z + e^{-z}}{2}, \]</p>
+        <p>\[ \tanh z = \frac{\sinh z}{\cosh z} = \frac{e^z - e^{-z}}{e^z + e^{-z}}, \qquad \cosh z \neq 0. \]</p>
+        <p>恒等关系式（to name but a few）：</p>
+        <p>\[ \sin(iz) = i\sinh z, \qquad \cos(iz) = \cosh z, \qquad \sinh(iz) = i\sin z, \qquad \cosh(iz) = \cos z. \]</p>
+
+        <h3>2.2 多值函数及其分析方法</h3>
+        <p>以根式函数为例，我们来研究一下多值函数的研究方法：研究单值分支的性质。</p>
+
+        <h3>2.2.1 多值性的来源：宗量幅角的多值性</h3>
+        <p>复数 \(z\) 在复平面上不仅可以用直角坐标 \(z = x + iy\) 表示，还可以用极坐标 \(z = re^{i\theta}\) 表示。其中模长 \(r = |z|\) 是唯一确定的，但幅角 \(\theta = \arg(z)\) 并不是唯一的，它可以加上 \(2\pi\) 的任意整数倍，即</p>
+        <p>\[ \arg(z) = \theta + 2k\pi, \qquad k \in \mathbb{Z}. \]</p>
+        <p>当我们定义根式函数时：</p>
+        <p>\[ w = \sqrt[n]{z - a} = \sqrt[n]{r}\, e^{i\frac{2k\pi + \arg z}{n}}. \]</p>
+        <p>以下以 \(n = 2\) 为例：</p>
+        <p>由于 \(\theta = \mathrm{Arg}\, z = \arg z + 2k\pi\) 不是唯一的，那么 \(e^{i\theta/2}\) 的值也就不是唯一的。</p>
+        <p>当 \(k = 0\) 时，</p>
+        <p>\[ w_0 = \sqrt{r}\, e^{i\theta/2}. \]</p>
+        <p>当 \(k = 1\) 时，\(\theta\) 变为 \(\theta + 2\pi\)，此时</p>
+        <p>\[ w_1 = \sqrt{r}\, e^{i(\theta + 2\pi)/2} = \sqrt{r}\, e^{i\theta/2}e^{i\pi} = -w_0. \]</p>
+        <p>当 \(k = 2\) 时，\(\theta\) 变为 \(\theta + 4\pi\)，此时</p>
+        <p>\[ w_2 = \sqrt{r}\, e^{i(\theta + 4\pi)/2} = \sqrt{r}\, e^{i\theta/2}e^{i2\pi} = w_0. \]</p>
+        <p>我们发现，函数值在两个不同的值 \(w_0\) 和 \(w_1\) 之间交替出现。因此，\(w = \sqrt{z}\) 是一个双值函数，对于每一个非零的 \(z\)，它都有两个可能的函数值。</p>
+        <p>定义三　枝点：考虑一个点 \(a\) 和一条围绕 \(a\) 点的简单闭合曲线。让动点 \(z\) 从某点 \(z_0\) 出发，沿这条曲线逆时针环绕一周回到 \(z_0\)。如果函数值 \(f(z)\) 也从一个分支连续地变化到了另一个分支，那么点 \(a\) 就称为函数 \(f(z)\) 的一个枝点。</p>
+        <p>对于 \(w = \sqrt{z}\)：</p>
+        <p>\(z = 0\)，是枝点：绕 \(z = 0\) 一圈，幅角 \(\theta\) 增加 \(2\pi\)，导致 \(\sqrt{z}\) 的幅角增加 \(\pi\)，函数值从 \(w_0\) 变为 \(w_1 = -w_0\)。再绕一圈，又从 \(w_1\) 变回 \(w_0\)。</p>
+        <p>\(z = \infty\) 也是枝点：在复球面上，绕无穷远点一圈等价于绕原点一圈（但方向相反），同样会引起函数分支的交换。</p>
+        <p>如果一个有限闭合路径同时包围了 0 和 \(\infty\)（这是不可能的，因为在复球面上 0 和 \(\infty\) 是相对的两极），那么净效果相当于没有环绕任何枝点，函数值不会改变。</p>
+
+        <h3>2.2.2 黎曼面：固定幅角范围得到单值分支</h3>
+        <p>对于 \(w = \sqrt{z}\)，它的黎曼面由两层复平面构成。</p>
+        <p>我们想象在第一层（Sheet I）上，我们固定幅角 \(\theta \in [0, 2\pi)\)，并定义函数值为 \(w_0 = \sqrt{r}\, e^{i\theta/2}\)。这一层称为主支。</p>
+        <p>在第二层（Sheet II）上，我们固定幅角 \(\theta \in [2\pi, 4\pi)\)，并定义函数值为 \(w_1 = \sqrt{r}\, e^{i\theta/2}\)。</p>
+        <p>关键操作——枝割线：我们在 \(z\) 平面上从 \(z = 0\) 到 \(z = \infty\) 作一条射线（通常取负实轴），称为枝割线。它就像是黎曼面上各层之间的“连接线”。</p>
+        <p>连接规则：当点 \(z\) 从上层（Sheet I）穿过枝割线时，它并不进入另一个复平面，而是进入黎曼面的下层（Sheet II）。反之，当点 \(z\) 从下层穿过枝割线时，它就进入上层。</p>
+        <p>绕行行为：这样，当一个点在上层绕原点 \(z = 0\) 旋转一周并穿过枝割线后，它并没有回到上层的起点，而是进入了下层。它需要再旋转一周（总共两周），再次穿过枝割线，才能回到上层的起始位置。</p>
+        <p>在这个精巧构造的二维曲面上，\(w = \sqrt{z}\) 成为了一个单值的连续函数。曲面上每一个“点”实际上由 \((z, \text{Number of Branch})\) 共同唯一确定。</p>
+
+        <h3>2.2.3 多值函数举例</h3>
+        <p>1、根式函数（见上文）</p>
+        <p>2、对数函数</p>
+        <p>\[ \mathrm{Log}\, z = \ln|z| + i(\arg z + 2k\pi). \]</p>
+        <p>3、一般幂函数</p>
+
+        <h2>3、复数级数</h2>
+
+        <h3>3.1 复变函数项级数及其收敛</h3>
+        <p>首先让我们（参照《数学分析》中对实函数的定义）来定义一些基本的研究对象。应当注意，本节内容主要是对《数学分析》或《高等数学》中定理的复域推广。</p>
+        <p>定义 1　对于区域 \(D\) 内的无限的复变函数序列 \(\{f_n(z)\}\)，\(\sum_{n=0}^{\infty} f_n(z)\) 称为复变函数项级数，而</p>
+        <p>\[ F_n(z) = \sum_{i=0}^{n-1} f_i(z) \]</p>
+        <p>称为复变函数序列的部分和，组成的数列 \(\{F_n(z)\}\) 称为部分和序列。</p>
+        <p>定义 2　（收敛）如果在区域 \(D\) 内函数的部分和序列的极限存在，即</p>
+        <p>\[ \forall \varepsilon > 0,\ \exists N(\varepsilon, z),\ \mathrm{s.t.}\ n > N \Rightarrow |F_n(z) - F(z)| < \varepsilon, \]</p>
+        <p>亦即</p>
+        <p>\[ \sum_{i=0}^{\infty} f_i(z) = F(z) \]</p>
+        <p>（与 \(n\) 无关），</p>
+        <p>则称 \(\{f_n(z)\}\) 是收敛的。以后为了方便，笔者用 \(\sum\) 来代表 \(\sum_{n=0}^{\infty}\)。</p>
+        <p>定义 3　（绝对收敛与条件收敛）如果级数 \(\sum |f_n(z)|\) 是收敛的，那么级数 \(\sum_{n=0}^{\infty} f_n(z)\) 是绝对收敛的。</p>
+        <p>如果级数 \(\sum_{n=0}^{\infty} f_n(z)\) 收敛但 \(\sum |f_n(z)|\) 不收敛，则称前者为条件收敛。</p>
+        <p>绝对收敛判别法</p>
+        <p>• 比较判别法：若存在 \(\sum M_n\)（\(M_n \geq 0\)）收敛，及 \(N \in \mathbb{N}\)，使得</p>
+        <p>\[ \forall n > N, \qquad |z_n| \leq M_n, \]</p>
+        <p>则 \(\sum z_n\) 绝对收敛。</p>
+        <p>• 比值判别法（d’Alembert）：令</p>
+        <p>\[ L = \limsup_{n \to \infty}\left|\frac{z_{n+1}}{z_n}\right|. \]</p>
+        <p>若 \(L < 1\)，则 \(\sum z_n\) 绝对收敛；若 \(L > 1\)，则 \(\sum z_n\) 发散。</p>
+        <p>• 根值判别法（Cauchy）：令</p>
+        <p>\[ \rho = \limsup_{n \to \infty}\sqrt[n]{|z_n|}. \]</p>
+        <p>若 \(\rho < 1\)，则 \(\sum z_n\) 绝对收敛；若 \(\rho > 1\)，则 \(\sum z_n\) 发散。</p>
+        <p>• Gauss 判别法：若</p>
+        <p>\[ \frac{z_{n+1}}{z_n} = 1 - \frac{\mu}{n} + O\left(\frac{1}{n^{1+\varepsilon}}\right), \qquad \varepsilon > 0, \]</p>
+        <p>则当 \(\mu > 1\) 时 \(\sum z_n\) 绝对收敛；当 \(\mu < 1\) 时 \(\sum |z_n|\) 发散（\(\mu = 1\) 需另行判别）。</p>
+        <p>评述：比较判别法是最基本的，其他都是用比较判别法导出的。格外注意的是用于比较的常用级数：</p>
+        <p>调和级数：\(\sum n^{-1}\) 是发散的。</p>
+        <p>几何级数：\(\sum aq^i\) 当 \(|q| < 1\) 收敛，其他时候发散。</p>
+        <p>p 级数：\(\sum_{n=1}^{\infty}\frac{1}{n^p}\) 当 \(p > 1\) 时收敛，当 \(p \leq 1\) 时发散。</p>
+        <p>\(p \leq 1\) 时，\(\frac{1}{n^p} \geq \frac{1}{n}\)，而调和级数发散，因此根据比较审敛法可知，当 \(p \leq 1\) 时，级数 \(\sum_{n=1}^{\infty}\frac{1}{n^p}\) 发散。</p>
+        <p>\(p > 1\) 时，因为当 \(k - 1 \leq x \leq k\) 时，有 \(\frac{1}{k^p} \leq \frac{1}{x^p}\)，所以</p>
+        <p>\[ \frac{1}{k^p} = \int_{k-1}^{k}\frac{1}{k^p}\,dx \leq \int_{k-1}^{k}\frac{1}{x^p}\,dx \qquad (k = 2, 3, \dots). \]</p>
+        <p>那么级数的部分和</p>
+        <p>\[ s_n = 1 + \sum_{k=2}^{n}\frac{1}{k^p} \leq 1 + \sum_{k=2}^{n}\int_{k-1}^{k}\frac{1}{x^p}\,dx = 1 + \int_{1}^{n}\frac{1}{x^p}\,dx = 1 + \frac{1}{p-1}\left(1 - \frac{1}{n^{p-1}}\right) < 1 + \frac{1}{p-1} \qquad (n = 2, 3, \dots). \]</p>
+        <p>因此由级数收敛的定义法得知级数收敛。</p>
+        <p>这个结论推广到复数是合法的。</p>
+        <p>定义 4　如果</p>
+        <p>\(\forall \varepsilon > 0,\ \exists N(\varepsilon)\)（与 \(z\) 无关！），\(\mathrm{s.t.}\ n > N \Rightarrow |F_n(z) - F(z)| < \varepsilon\)，</p>
+        <p>我们称级数一致收敛。</p>
+        <p>同样地，我们参照实函数级数的内容得到以下推论：</p>
+        <p>推论 1　若 \(f_n(z) = u_n(x, y) + iv_n(x, y)\)，则项级数收敛 \(\iff \sum u_n\)，\(\sum v_n\) 均收敛。</p>
+        <p>推论 2　级数收敛的必要条件（其实是用来判断不收敛的情况）：</p>
+        <p>\[ \lim_{n \to \infty} f_n(z) = 0. \]</p>
+        <p>评述：如果这个条件不满足，直接判断不收敛。所以这应当是最先检查的地方。</p>
+        <p>推论 3　（一致收敛判别法）在 \(D\) 内，若</p>
+        <p>\(|f_n(z)| \leq M_n\)，其中 \(\sum M_n\) 收敛，</p>
+        <p>则级数 \(\sum f_n(z)\) 一致收敛。</p>
+        <p>评述：一般收敛的判定常常找一个已知敛散性的基准级数并与之比较大小，而一致收敛要求了这个基准级数必须是常数项级数。</p>
+        <p>一致收敛的性质：仅作了解。本专业主要要求掌握：一致收敛时，求和、积分、导数的运算顺序可以打乱。</p>
+
+        <h3>3.2 幂级数</h3>
+        <p>当 \(f_n(z)\) 满足幂函数形式 \(a_n(z - b)^n\)，则刚才讨论的级数是幂级数。</p>
+        <p>Abel 定理及其证明</p>
+        <p>（Abel 定理）（1）如果幂级数（应用条件）\(\sum a_n(z - b)^n\) 在 \(z_1\) 收敛，则该幂级数在 \(|z - b| < |z_1 - b|\) 的圆区域内绝对收敛且一致收敛。</p>
+        <p>证明：</p>
+        <p>因为幂级数在 \(z_1\) 收敛，由必要条件知：</p>
+        <p>\[ \lim_{n \to \infty}|a_n(z_1 - b)^n| = 0, \]</p>
+        <p>所以总能找到正整数 \(N\)，当 \(n > N\) 时，</p>
+        <p>\(|a_n(z_1 - b)^n| < M\)（\(M\) 为某给定实数）.</p>
+        <p>在 \(|z - b| < |z_1 - b|\) 区域内，任取一点 \(z\)，应有</p>
+        <p>\[ \left|\frac{z - b}{z_1 - b}\right| = q < 1. \]</p>
+        <p>故：</p>
+        <p>\[ |a_n(z - b)^n| = \left|a_n(z_1 - b)^n\left(\frac{z - b}{z_1 - b}\right)^n\right| = |a_n(z_1 - b)^n|\left|\frac{z - b}{z_1 - b}\right|^n < Mq^n. \]</p>
+        <p>而 \(\sum Mq^n = \frac{M}{1-q}\) 是一个收敛的正数常数项级数，得证。</p>
+        <p>（2）如果幂级数在 \(z_1\) 发散，则幂级数在 \(|z - b| > |z_1 - b|\) 区域内发散。</p>
+        <p>证明从略（用反证法！）</p>
+        <p>评述：阿贝尔定理指出了某一点的敛散性与以该点为依据划分的某个区域的敛散性的关系，即收敛性向内可推广，发散性向外可推广。由此，很容易想象某一个临界的以 \(b\) 为圆心的圆，级数在圆内收敛，在圆外发散，在圆上的敛散性则需要逐点研究。这样的一个圆被称作收敛级数的收敛圆，其半径称为收敛半径。关于收敛半径的内容亦可以视作《高等数学》中相关部分的推广。</p>
+        <p>例题 1　（幂函数敛散性的讨论）讨论幂级数 \(\sum z^n\) 的敛散性。</p>
+        <p>解：</p>
+        <p>（1）\(|z| < 1\) 时，由于</p>
+        <p>\[ L = \left|\frac{z^{n+1}}{z^n}\right| = |z| < 1, \]</p>
+        <p>由比值审敛法知，级数绝对收敛，级数的部分和函数为</p>
+        <p>\[ F_n(z) = \frac{1 - z^n}{1 - z} \to \frac{1}{1 - z}. \]</p>
+        <p>（2）\(|z| > 1\) 时，由于通项不趋于 0，故发散。</p>
+        <p>收敛半径的求法</p>
+        <p>直接上公式吧！这玩意也在高数中学过。</p>
+        <p>\(R = \lim_{n \to \infty}\left|\frac{a_n}{a_{n+1}}\right|\)（系数前比后）\(= \frac{1}{\lim_{n \to \infty}|a_n|^{1/n}}\)。</p>
+        <p>评述：收敛半径其实就是一个表征 \(n\) 趋于无穷时，函数项趋于 0 的速度。如果极限不存在，则意味着不能直接用比值法判断，应改用上极限 \(\limsup_{n \to \infty}|a_n|^{1/n}\) 的倒数（参考 \(p\) 级数）；函数项趋于 0 的速度太慢（如果不趋于 0 根本不用讨论）。\(R\) 越小，说明系数增长越快、级数只能在越小的圆内收敛，也就是函数项趋于 0 的速度越慢。</p>
+
+        <h3>3.3 Taylor 级数与 Laurent 级数</h3>
+        <p>（泰勒定理）如果 \(w = f(z)\) 在 \(b\) 的一个邻域内解析，则在此邻域内可以将函数用一个收敛、绝对收敛和一致收敛的幂级数表示</p>
+        <p>\[ f(z) = \sum a_n(z - b)^n, \qquad a_n = \frac{f^{(n)}(b)}{n!}, \qquad n = 0, 1, 2, \dots \]</p>
+        <p>这个级数称为 Taylor 级数。</p>
+        <p>Taylor 级数将一个抽象的解析函数在解析区域写成了幂级数的形式。</p>
+        <p>证明：</p>
+        <p>若 \(f(z)\) 在 \(D\) 区域内解析，\(b\) 是 \(D\) 内一点，则在该点邻域 \(|z - b| < R\)（也在区域 \(D\) 内），取一点 \(z\)，由 Cauchy 积分公式知道：</p>
+        <p>\[
+        \begin{aligned}
+        f(z) &= \frac{1}{2\pi i}\oint_{C_R}\frac{f(\xi)\,d\xi}{\xi - z}
+        = \frac{1}{2\pi i}\oint_{C_R}\frac{f(\xi)\,d\xi}{(\xi - b) - (z - b)} \\
+        &= \frac{1}{2\pi i}\oint_{C_R}\frac{1}{\xi - b}\cdot f(\xi)\cdot\frac{1}{1 - \frac{z - b}{\xi - b}}\,d\xi
+        = \frac{1}{2\pi i}\oint_{C_R}\sum_{n=0}^{\infty}\frac{1}{\xi - b}\cdot f(\xi)\cdot\left(\frac{z - b}{\xi - b}\right)^n d\xi \\
+        &= \sum_{n=0}^{\infty}\frac{(z - b)^n}{2\pi i}\oint_{C_R}\frac{f(\xi)}{(\xi - b)^{n+1}}\,d\xi \\
+        &= \sum_{n=0}^{k}\frac{(z - b)^n}{2\pi i}\oint_{C_R}\frac{f(\xi)}{(\xi - b)^{n+1}}\,d\xi + \sum_{n=k+1}^{\infty}\frac{(z - b)^n}{2\pi i}\oint_{C_R}\frac{f(\xi)}{(\xi - b)^{n+1}}\,d\xi \\
+        &= \sum_{n=0}^{k}\left(\frac{1}{2\pi i}\oint_{C_R}\frac{f(\xi)}{(\xi - b)^{n+1}}\,d\xi\right)(z - b)^n + \frac{(z - b)^{k+1}}{2\pi i}\oint_{C_R}\frac{f(\xi)}{\xi - z}\cdot\frac{1}{\xi - b}\,d\xi \cdots (*)
+        \end{aligned}
+        \]</p>
+        <p>（对于有限项，积分运算和求和运算可以交换顺序；对无限项，利用等比数列的求和公式）</p>
+        <p>因为第二项当 \(k\) 趋于无穷大时趋于 0，得到</p>
+        <p>\[ (*) = \sum_{n=0}^{\infty}\left(\frac{1}{2\pi i}\oint_{C_R}\frac{f(\xi)}{(\xi - b)^{n+1}}\,d\xi\right)(z - b)^n = \sum a_n(z - b)^n \]</p>
+        <p>（评述：这里用到了高阶导数公式！）</p>
+        <p>评述：这真是一场酣畅淋漓的推导！</p>
+        <p>来看两道例题，初步看看泰勒定理的应用。</p>
+        <p>T1　（单值函数的展开）</p>
+        <p>\(w = \frac{1}{1 + z}\) 在 \(z = z_0\) 进行 Taylor 展开，指出收敛范围。</p>
+        <p>\[ w = \frac{1}{z + 1} = \frac{1}{(1 + z_0) + (z - z_0)} = \frac{1}{1 + z_0}\cdot\frac{1}{1 + \frac{z - z_0}{1 + z_0}} = \sum_{n=0}^{\infty}\frac{(-1)^n}{1 + z_0}\left(\frac{z - z_0}{1 + z_0}\right)^n, \]</p>
+        <p>收敛条件为 \(\left|\frac{z - z_0}{1 + z_0}\right| < 1\)。</p>
+        <p>评述：要求 \(z_0\) 处的展开，就造一个 \((z - z_0)\) 出来！</p>
+        <p>T2　（多值函数的展开）</p>
+        <p>评述：多值函数的展开，选择某一个单值分支（固定幅角范围），在单值函数内展开，其他分支内的展开与这个单值分支展开只差一个常数，例如：求 \(w = \mathrm{Ln}(1 + z)\) 在 \(z = 0\) 处的泰勒展开：</p>
+        <p>\(z = -1\) 是函数的枝点，向 \(-x\) 方向作函数的割线，先求单值分支 \(w = \ln(z + 1)\) 的展开：</p>
+        <p>在 \(|z| < 1\) 圆内，Taylor 级数一致收敛，由</p>
+        <p>\[ \ln(1 + z) = \sum_{n=0}^{\infty}\int_0^{z}(-1)^n z^n\,dz = \sum_{n=0}^{\infty}(-1)^n\int_0^{z}z^n\,dz = \sum_{n=0}^{\infty}\frac{(-1)^n z^{n+1}}{n + 1}, \]</p>
+        <p>可以得到</p>
+        <p>\[ \mathrm{Ln}(1 + z) = \ln(1 + z) + 2k\pi i = \left[\sum_{n=0}^{\infty}\frac{(-1)^n z^{n+1}}{n + 1}\right] + 2k\pi i. \]</p>
+        <p>评述：与高等数学中求级数一样，我们通常用积分与微分求一些级数，这都是基于泰勒级数是一致收敛的！</p>
+        <p>解析函数的零点</p>
+        <p>定义 1（\(m\) 阶零点）略。</p>
+        <p>书上给出了 \(m\) 阶零点的系统定义，这里用笔者的评述代替定义。</p>
+        <p>评述：\(m\) 阶零点首先是函数的零点。\(m\) 阶零点还是函数 \(0 \sim m-1\) 阶导数的零点，也就是说，函数在 \(0 \sim m-1\) 阶导数都在 \(b\) 处取到 0，而 \(m\) 阶导数在 \(b\) 处取到非 0 数，这种零点叫做 \(m\) 阶零点。在高等数学中我们讲过驻点和拐点的概念，在这里可以视作是一个推广。</p>
+        <p>如果函数是几个更简单的函数的积（商），那么计算每一个函数的零点，如果一个点 \(b\) 是 \(m\) 个函数的零点，且对 \(1 \sim m\) 这些函数分别为 \(n_i\) 阶零点，那么这个点就是函数的 \(\sum n_i\)（积函数）\(- \sum n_j\)（商函数）阶零点。</p>
+        <p>Laurent 级数</p>
+        <p>评述：引入泰勒级数的时候，我们给予函数严格的解析条件，即泰勒级数只对解析函数适用。现在我们希望研究函数在奇点附近的级数展开，于是引入了 Laurent 级数来解决这一问题。考虑这样的一个函数：她（我之所以用女字旁的她，是因为我在深夜三点整理这篇笔记的时候感到数学之美感不亚于任何一位美丽的女子）在 \(z = b\) 处并不解析。现在我们逐渐扩展到一个环形域 \(r < |z - b| < R\) 内，直到函数在这个环内解析，我们仅研究在包络奇点的环形区域内函数的展开方式，与泰勒级数类似，可以证明函数在这样的区域内可以展开成以下形式：</p>
+        <p>（Laurent 定理）</p>
+        <p>如果一个复变函数 \(f(z)\) 在一个圆环区域 \(R : \{z \in \mathbb{C} \mid r < |z - z_0| < R\}\) 内是解析的（这个圆环的中心 \(z_0\) 可能是一个奇点），那么在整个圆环 \(R\) 内，\(f(z)\) 必然可以唯一地展开成如下形式的级数：</p>
+        <p>\[ f(z) = \sum_{n=0}^{\infty} a_n(z - z_0)^n + \sum_{n=1}^{\infty}\frac{a_{-n}}{(z - z_0)^n}, \]</p>
+        <p>或者写作更紧凑的形式：</p>
+        <p>\[ f(z) = \sum_{n=-\infty}^{\infty} a_n(z - z_0)^n. \]</p>
+        <p>这个级数就叫做 Laurent 级数。</p>
+        <p>系数 \(a_n\) 由一个统一的公式给出（类似于泰勒级数的系数公式，但路径是圆环内的任意闭合曲线）：</p>
+        <p>\[ a_n = \frac{1}{2\pi i}\oint_C \frac{f(z)}{(z - z_0)^{n+1}}\,dz, \qquad n = 0, \pm 1, \pm 2, \dots \]</p>
+        <p>其中 \(C\) 是圆环内任意一条绕 \(z_0\) 一周的简单闭合曲线。</p>
+        <p>非常好的一点是，她的证明方法跟 Taylor 定理的思想是一致的，所以这里我有理由偷懒从略了。</p>
+        <p>评述：其实只是最后不能用高阶导数公式了，这个定理应该被看做 Taylor 公式的推广。需要注意的是，只要求了环形域内部有奇点即可，不一定是函数在奇点处展开；当环内不包含奇点，定理退化成 Taylor 定理。Laurent 级数也是收敛、绝对收敛和一致收敛的。实际上，我们并不会经常用 Laurent 系数的公式来求系数，而是往往采用更加迂回的办法，下面通过一道例题演示 Laurent 级数展开的技巧。</p>
+        <p>例 1　将函数 \(f(z) = \frac{1}{(z - 1)(z - 2)}\) 在 \(z = 0\) 和 \(z = 1\) 处分别进行 Laurent 级数展开。</p>
+        <p>1° 求奇点：\(z = 1, z = 2\) 是函数的奇点。</p>
+        <p>2° 我们先来讨论在 \(z = 0\) 处展开的步骤，运用 Laurent 定理分类讨论如下：</p>
+        <p>i）\(|z - 0| < 1\)，此区域内不含函数的奇点，</p>
+        <p>\[ f(z) = \frac{1}{1 - z} - \frac{1}{2 - z} = \sum_{n=0}^{\infty} z^n - \frac{1}{2}\sum_{n=0}^{\infty}\left(\frac{z}{2}\right)^n. \]</p>
+        <p>评述：此时，展开的级数退化成泰勒级数，并且不含负指数幂的项。</p>
+        <p>ii）\(1 < |z| < 2\)，此圆环以奇点 \(z = 1\) 为内边界（尽管我们是在 \(z = 0\) 处展开）。</p>
+        <p>现在我们需要通过恒等变形，尝试使用等比级数的公式：</p>
+        <p>\[ f(z) = \frac{1}{1 - z} - \frac{1}{2 - z} = -\frac{1}{z}\cdot\frac{1}{1 - \frac{1}{z}} - \frac{1}{2}\cdot\frac{1}{1 - \frac{z}{2}} = -\frac{1}{z}\sum_{n=0}^{\infty}\left(\frac{1}{z}\right)^n - \frac{1}{2}\sum_{n=0}^{\infty}\left(\frac{z}{2}\right)^n = \cdots \]</p>
+        <p>评述：注意！此时产生了负指数幂的一项，这是因为这个区域内有函数的一个奇点。</p>
+        <p>iii）\(|z| > 2\)：前一项同样可以展开为 \(-\frac{1}{z}\sum_{n=0}^{\infty}\left(\frac{1}{z}\right)^n\)，对于后一项，如法炮制地可以展开为 \(\sum_{n=0}^{\infty}\left(\frac{2}{z}\right)^n\)。从略。</p>
+        <p>下面讨论在 \(z = 1\) 处的展开。令 \(w = z - 1\)，则</p>
+        <p>\[ f(z) = \frac{1}{w(w - 1)} = -\frac{1}{w}\cdot\frac{1}{1 - w} = -\frac{1}{w}\sum_{n=0}^{\infty} w^n = -\sum_{n=-1}^{\infty} w^n = -\frac{1}{z - 1} - \sum_{n=0}^{\infty}(z - 1)^n, \]</p>
+        <p>收敛范围为 \(0 < |z - 1| < 1\)。</p>
+        <p>评述：在某一点的 Laurent 展开，应该讨论所有能使级数收敛的范围；如果 \(r < |z - b| < R\)，当函数在两个圆边界上无奇点，\(r\) 可以为 0，\(R\) 可以趋于无穷。</p>
+
+        <h3>3.4 孤立奇点与无界的 Laurent 定理</h3>
+        <p>定义 2　（孤立奇点）：如果 \(b\) 是 \(f(z)\) 的奇点，且 \(f\) 在 \(b\) 的某个去心邻域内解析，则称该奇点为一个孤立奇点。</p>
+        <p>评述：根据 Laurent 定理，如果函数在一个去心邻域内解析，可以在邻域内或者孤立奇点处将函数展开成 Laurent 级数。</p>
+        <p>孤立奇点的分类</p>
+        <p>• 可去奇点：在 \(z = b\) 处，展开式没有负指数幂的项，展开式退化成 Taylor 展开。评述：同高数中一样，想想可去间断点的定义就可以猜测可去孤立奇点的充要条件：\(z = b\) 处，函数不解析但极限存在（评述：在复变函数中，这意味着函数自变量以任何方向以任何方式趋于 \(b\) 点时，函数的极限都存在并且相等。这是一个很强的条件！）</p>
+        <p>• \(m\) 阶奇点：若 \(z = b\) 是 \(w = f(z)\) 的孤立奇点，且在该点展开的 Laurent 级数含有有限项负幂次项，最高的负幂次为 \(-m\) 次（\(m > 0\)）。即</p>
+        <p>\[ f(z) = \frac{c_{-m}}{(z - b)^m} + \frac{c_{-m+1}}{(z - b)^{m-1}} + \cdots + c_0 + c_1(z - b) + \cdots, \qquad c_{-m} \neq 0. \]</p>
+        <p>这称为 \(m\) 阶极点。</p>
+        <p>• 本性奇点：无穷阶奇点称为本性奇点。</p>
+        <p>孤立奇点的性质</p>
+        <p>性质 1　（可去奇点的充要条件）孤立奇点 \(z = b\) 是函数的可去奇点 \(\iff \lim_{z \to b} f(z)\) 为有限常数。</p>
+        <p>性质 2　（\(m\) 阶奇点的性质）孤立奇点是 \(m\) 阶奇点的充分必要条件是：</p>
+        <p>\[ \lim_{z \to b} f(z) = \infty, \]</p>
+        <p>并且阶数 \(m\) 由</p>
+        <p>\[ \lim_{z \to b}(z - b)^m f(z) = c_{-m} \neq 0 \]</p>
+        <p>给出。</p>
+        <p>性质 3　（本性奇点的性质）本性奇点的充要条件是函数在 \(b\) 点的极限不存在（也不为无穷）。</p>
+        <p>无界区域的 Laurent 定理（自行翻阅课本）。</p>
+
+        <h2>4、复变积分（1）</h2>
+        <p>本笔记仅复习复变积分的计算方法，并不复述积分的引入，更不必讨论严格的可积性理论。</p>
+
+        <h3>基本计算方法：（理论上，用来计算所有复变积分）</h3>
+        <p>复变函数的积分可以写作以下形式：</p>
+        <p>\[ \int_l f(z)\,dz = \int_l u\,dx - v\,dy + i\int_l (v\,dx + u\,dy). \]</p>
+        <p>可以看到求复变积分就是求两个二元实函数的积分。由此我们得到复变积分的第一类求法：曲线方程代入消元，当作二元积分来求解。</p>
+
+        <h3>经典的换元法：\(z - z_0 = re^{i\theta}\)</h3>
+        <p>常用于计算积分路径为圆的积分。</p>
+
+        <h3>Cauchy 积分定理及其推论</h3>
+        <p>柯西积分定理：设 \(l\) 是多连通区域 \(D\) 内的一条简单封闭曲线，\(l_1, \dots, l_n\) 是 \(l\) 内的简单闭合曲线，互不相交或包含，如果 \(f(z)\) 在 \(D\) 的边界上连续，在区域内解析，则</p>
+        <p>\[ \oint_l f(z)\,dz + \oint_{l_1^-} + \cdots + \oint_{l_n^-} f(z)\,dz = 0. \]</p>
+        <p>评述：对简单闭合回路的积分有贡献的是闭合回路内的不解析区域。我们很容易得到单连通区域的柯西积分定理：在单连通区域边界连续，区域内部解析的复变函数在区域边界上的环路积分为 0。</p>
+        <p>推论　（原函数定理）如果 \(w = f(z)\) 在单连通区域 \(D\) 内解析，定点 \(z_0\) 与动点 \(z\) 均在区域内部，则函数</p>
+        <p>\[ F(z) = \int_{z_0}^{z} f(\xi)\,d\xi \]</p>
+        <p>在 \(D\) 内也解析，并且</p>
+        <p>\[ \frac{dF(z)}{dz} = \frac{d}{dz}\int_{z_0}^{z} f(\xi)\,d\xi = f(z). \]</p>
+
+        <h3>Cauchy 积分公式</h3>
+        <p>1、单连通区域内的 Cauchy 积分公式：</p>
+        <p>Consider \(w = f(z)\) is an analytic function in area \(D\), and \(l\) a simple closed curve in \(D\), \(z_0\) a point inside \(l\), then we have</p>
+        <p>\[ f(z_0) = \frac{1}{2\pi i}\oint_l \frac{f(z)}{z - z_0}\,dz. \]</p>
+        <p>评述：when we try to solve \(\oint_l \phi(z)\,dz\), and \(\phi(z)\) has singularity(s) in the area, try to change the function into form</p>
+        <p>\[ \phi(z) = \sum_i \frac{f_i(z)}{z - z_i}, \]</p>
+        <p>where \(z_i\) are singularities of \(\phi\).</p>
+        <p>Example 1: solve</p>
+        <p>\[ \oint_l \frac{e^z}{z(z^2 + 1)}\,dz, \]</p>
+        <p>where \(l\) is the circle \(|z - i| = \frac{1}{2}\) on the positive direction.</p>
+        <p>First we have</p>
+        <p>\[ \frac{e^z}{z(z^2 + 1)} = e^z\cdot\frac{1}{z(z + i)(z - i)}, \]</p>
+        <p>and only \(z = i\) is a singularity of the function inside \(l\).</p>
+        <p>Let</p>
+        <p>\[ f(z) = \frac{e^z}{z(z + i)}, \]</p>
+        <p>then</p>
+        <p>\[ \oint_l \frac{e^z}{z(z^2 + 1)}\,dz = \oint_l \frac{f(z)}{z - i}\,dz = 2\pi i f(i) = -\pi i e^i. \]</p>
+        <p>2、多连通区域的 Cauchy 积分公式：</p>
+        <p>略，自行翻阅课本。</p>
+
+        <h2>5、复变积分（2）留数方法</h2>
+
+        <h3>5.1 留数的引入</h3>
+        <p>我们在《留数法以前的复变积分》中提到，复变函数的环路积分是由环路内奇点提供的。现在我们关心的是，一个复变函数沿着包含奇点的环路积分的值，与环路内奇点的具体联系。</p>
+        <p>在《无穷级数（2）》中，我们简单介绍了 Laurent 展开，给出了 Laurent 展开下的系数公式：</p>
+        <p>\[ c_i = \frac{1}{2\pi i}\oint \frac{f(\xi)}{(\xi - z_0)^{1+i}}\,d\xi. \]</p>
+        <p>取 \(i = -1\)，若函数在 \(z = z_0\) 的去心邻域内解析，\(z_0\) 是函数的孤立奇点。定义包含该孤立奇点的环路积分</p>
+        <p>\[ \mathrm{Res}[f(z), z_0] = \frac{1}{2\pi i}\oint f(z)\,dz = c_{-1}, \]</p>
+        <p>并将其称为函数在某一奇点的留数。</p>
+        <p>下面给出留数定理。</p>
+        <p>定理 1　留数定理</p>
+        <p>如果函数 \(w = f(z)\) 在区域 \(D\) 内除有限个孤立奇点外处处解析，\(l\) 是区域内包含若干奇点的一条正向简单闭合曲线，则</p>
+        <p>\[ \oint_l f(z)\,dz = 2\pi i \sum_{\text{in } l} \mathrm{Res}[f(z), z_k]. \]</p>
+        <p>这个定理用留数定义和柯西积分定理很容易证明。</p>
+
+        <h3>5.2 留数的计算方法</h3>
+        <p>评述：我们已经将环路积分的问题转化成了计算 Laurent 展开的 \(-1\) 次项的系数的问题，而早在《无穷级数（2）》中，我们就已经意识到，在许多场合下我们并不需要利用公式展开 Laurent 级数。这给我们一个逆向求解留数的思路。</p>
+
+        <h3>5.2.1 可去奇点的留数</h3>
+        <p>在可去奇点的 Laurent 展开不含负幂次项，故</p>
+        <p>\(\lim_{z \to z_0} f(z)\) 为有限常数 \(\iff z_0\) 是可去奇点 \(\Rightarrow \mathrm{Res}[f(z), z_0] = 0.\)</p>
+
+        <h3>5.2.2 本性奇点的留数</h3>
+        <p>本性奇点的留数，计算的唯一方法就是在本性奇点的去心邻域内展开成 Laurent 级数并取 \(-1\) 次项的系数。</p>
+
+        <h3>5.2.3 极点的留数</h3>
+        <p>定理 2　极点的阶数</p>
+        <p>若</p>
+        <p>\[ (z - z_0)^m f(z) = g(z), \]</p>
+        <p>其中 \(g(z)\) 在 \(B(z_0; R)\) 内解析，且 \(g(z_0) \neq 0\)，则 \(z = z_0\) 是 \(m\) 阶极点。</p>
+        <p>定理 3　\(m\) 阶极点的留数</p>
+        <p>若 \(z_0\) 是 \(m\) 阶极点，则</p>
+        <p>\[ \mathrm{Res}[f(z), z_0] = \lim_{z \to z_0}\frac{1}{(m - 1)!}\frac{d^{m-1}}{dz^{m-1}}\left[(z - z_0)^m f(z)\right]. \]</p>
+        <p>证明：</p>
+        <p>如果 \(z_0\) 是 \(w = f(z)\) 的 \(m\) 阶极点，在该点对函数进行 Laurent 展开</p>
+        <p>\[ f(z) = \frac{c_{-m}}{(z - z_0)^m} + \frac{c_{-m+1}}{(z - z_0)^{m-1}} + \cdots + \frac{c_{-1}}{z - z_0} + \sum_{n=0}^{\infty} c_n(z - z_0)^n. \]</p>
+        <p>两边同时乘 \((z - z_0)^m\)，得到</p>
+        <p>\[ (z - z_0)^m f(z) = c_{-m} + c_{-m+1}(z - z_0) + \cdots + c_{-1}(z - z_0)^{m-1} + (z - z_0)^m\sum_{n=0}^{\infty} c_n(z - z_0)^n. \]</p>
+        <p>两边求 \(m - 1\) 阶导，得到</p>
+        <p>\[ \frac{d^{m-1}}{dz^{m-1}}\left[(z - z_0)^m f(z)\right] = (m - 1)!\cdot c_{-1} + \cdots \]</p>
+        <p>（含有 \((z - z_0)\) 的正幂次级数）.</p>
+        <p>得证。</p>
+        <p>定理 4　有理分式函数一阶极点的留数</p>
+        <p>对于有理分式函数 \(f(z) = \frac{P(z)}{Q(z)}\)，如果 \(z_0\) 是分子、分母的解析点，是分母的一阶零点，不是分子的零点（此时，\(z_0\) 是函数的一阶极点），则</p>
+        <p>\[ \mathrm{Res}[f, z_0] = \frac{P(z_0)}{Q'(z_0)}. \]</p>
+        <p>证明略，直接用定理 3 很好证明。</p>
+
+        <h3>5.2.4 无穷远点的留数</h3>
+        <p>评述：注意，在引入无穷远点的留数时，由于绕无穷远的正向是顺时针方向，为了概念的和谐，定义无穷远点的留数为 \(-c_{-1}\)。即无穷远处的留数是函数在 \(\infty\) 点 Laurent 展开的 \(-1\) 次幂系数的相反数。这给出了求无穷远点留数的最初方法：Laurent 展开。这里不多做介绍。</p>
+        <p>定理 5　若 \(\infty\) 是 \(f(z)\) 的孤立奇点，则</p>
+        <p>\[ \mathrm{Res}[f(z), \infty] = -\mathrm{Res}\left[f\left(\frac{1}{z}\right)\cdot\frac{1}{z^2}, 0\right]. \]</p>
+        <p>证明：</p>
+        <p>令 \(z = 1/w\)，则</p>
+        <p>\[ dz = -\frac{1}{w^2}\,dw. \]</p>
+        <p>当 \(z\) 沿大圆周 \(|z| = \rho\) 逆时针转动时，\(w\) 沿小圆周 \(|w| = 1/\rho\) 顺时针转动。</p>
+        <p>为了统一逆时针积分，我们改变积分方向：</p>
+        <p>原积分（\(C\) 为 \(z\) 平面大圆周逆时针）：</p>
+        <p>\[ \frac{1}{2\pi i}\oint_C f(z)\,dz = \frac{1}{2\pi i}\oint_{\gamma'} f\left(\frac{1}{w}\right)\left(-\frac{1}{w^2}\right)dw, \]</p>
+        <p>其中 \(\gamma'\) 是 \(w\) 平面小圆周顺时针，有 \(\oint_{\gamma'} = -\oint_{\gamma}\)，所以</p>
+        <p>\[ \frac{1}{2\pi i}\oint_C f(z)\,dz = \frac{1}{2\pi i}\oint_{\gamma}\left[-\frac{1}{w^2}f\left(\frac{1}{w}\right)\right]dw = \frac{1}{2\pi i}\oint_{\gamma} f\left(\frac{1}{w}\right)\frac{1}{w^2}\,dw. \]</p>
+        <p>定理 6　若 \(\infty\) 是 \(f(z)\) 的孤立奇点，且 \(\lim_{z \to \infty} f(z) = 0\)，则</p>
+        <p>\[ \mathrm{Res}[f(z), \infty] = -\lim_{z \to \infty} z f(z). \]</p>
+        <p>这个定理是显然的，直接 Laurent 展开就可以知道。</p>
+        <p>定理 7　若 \(f(z)\) 在扩充复平面上只有有限个孤立奇点，则全平面（包括无穷远点）的留数之和为 0。</p>
+        <p>（与积分变换相关的内容，将在信号课程中讲述）</p>
+
+        <h2>6、广义积分</h2>
+        <p>节录自网络文章，侵删。</p>
+        <p>上面对留数的相关知识进行了简短的介绍，下面将展示留数定理强大的一面，也就是其在实积分中的应用。在数学分析中我们学习过广义积分的定义：</p>
+        <p>\[ \int_0^{+\infty} f(x)\,dx = \lim_{a \to +\infty}\int_0^{a} f(x)\,dx. \]</p>
+        <p>如果是双边广义积分即为：</p>
+        <p>\[ \int_{-\infty}^{+\infty} f(x)\,dx = \lim_{b \to +\infty}\int_{-b}^{0} f(x)\,dx + \lim_{a \to +\infty}\int_0^{a} f(x)\,dx. \]</p>
+        <p>当上面两个极限都存在时则积分收敛于两者之和，与双边广义积分相关的另外一个概念就是柯西主值，其定义为：</p>
+        <p>\[ \mathrm{PV}\int_{-\infty}^{+\infty} f(x)\,dx = \lim_{a \to +\infty}\int_{-a}^{a} f(x)\,dx. \]</p>
+        <p>如果 \(\int_{-\infty}^{+\infty} f(x)\,dx\) 是收敛的，则其就等于其柯西主值，一般会写成</p>
+        <p>\[ \int_{-\infty}^{+\infty} f(x)\,dx = \lim_{a \to +\infty}\int_{-a}^{a} f(x)\,dx. \]</p>
+        <p>在计算广义积分时我们一般计算的都是其柯西主值，但是要注意的是广义积分的柯西主值未必等于其积分，因为其未必收敛。为了将留数定理运用在实积分的运算上，我们首先引入一个引理，其在将实积分转化为复积分的过程中可能会发挥作用。</p>
+        <p>Jordan 引理　设复变量 \(z\) 的辐角范围为 \(0 \leq \arg z \leq \pi\)，复函数 \(f(z)\) 在 \(|z| \to \infty\) 时一致趋向于零，则</p>
+        <p>\[ \lim_{R \to +\infty}\int_{\Gamma_R} f(z)e^{ipz}\,dz = 0, \]</p>
+        <p>其中 \(p > 0\)，\(\Gamma_R : z = Re^{i\theta}\ (0 \leq \theta \leq \pi)\)。</p>
+        <p>该定理的证明需要用到 Jordan 不等式：</p>
+        <p>\[ \int_0^{\pi} e^{-R\sin\theta}\,d\theta < \frac{\pi}{R} \qquad (R > 0). \]</p>
+        <p>这个不等式通过将 \(\sin\theta\) 放缩成 \(\theta/\pi\) 就能证得。首先上面的积分我们改写成：</p>
+        <p>\[ \int_{\Gamma_R} f(z)e^{ipz}\,dz = \int_0^{\pi} f(Re^{i\theta})\exp(ipRe^{i\theta})iRe^{i\theta}\,d\theta. \]</p>
+        <p>由于复函数 \(f(z)\) 在 \(|z| \to \infty\) 时一致趋向于零，所以对于 \(\forall \varepsilon_R > 0\)，都存在 \(M > 0\) 使得当 \(|z| > M\) 时 \(|f(z)| < \varepsilon_R\)，因此可以利用 \(|f(z)| < \varepsilon_R\) 和 \(|\exp(ipRe^{i\theta})| \leq e^{-pR\sin\theta}\)，结合 Jordan 不等式得到：</p>
+        <p>\[ \left|\int_0^{\pi} f(Re^{i\theta})\exp(ipRe^{i\theta})iRe^{i\theta}\,d\theta\right| < \varepsilon_R R\int_0^{\pi} e^{-pR\sin\theta}\,d\theta < \pi\varepsilon_R \frac{R}{p}. \]</p>
+        <p>因此就证明了当 \(R \to \infty\) 时 \(\int_{\Gamma_R} f(z)e^{ipz}\,dz \to 0\)。</p>
+        <p>下面我们利用几个例子来介绍不同情况下如何使用留数定理计算广义积分。</p>
+
+        <h3>6.1 积分路径上不存在奇点</h3>
+        <p>例如我们考察下面一个广义积分：</p>
+        <p>\[ \int_0^{+\infty}\frac{1}{1 + x^6}\,dx. \]</p>
+        <p>首先需要将被积函数放到复平面上，对于复函数 \(f(z) = 1/(1 + z^6)\)，其孤立奇点为：</p>
+        <p>\[ z_k = \exp\left[i\left(\frac{\pi + 2k\pi}{6}\right)\right], \qquad k = 0, 1, 2, 3, 4, 5. \]</p>
+        <p>其中三个位于复坐标系的上半，另外三个位于下半，因此我们可以取实轴上从 \(-R\) 到 \(R\) 的线段，以及 \(|z| = R\) 的上半圆周作为一个围道，将三个孤立奇点围在其中，围道的方向取逆时针方向，如下图所示：</p>
+        <p>利用柯西留数定理有：</p>
+        <p>\[ \int_{-R}^{R}\frac{1}{1 + x^6}\,dx + \int_{C_R} f(z)\,dz = 2\pi i\sum_{k=0}^{2}\mathrm{Res}[f(z), z_k]. \]</p>
+        <p>令 \(p(z) = 1\)，\(q(z) = 1 + z^6\)，不难看出这些孤立奇点都是一阶极点，因此：</p>
+        <p>\[ \mathrm{Res}[f(z), z_k] = \frac{p(z_k)}{q'(z_k)} = \frac{1}{6z_k^5}. \]</p>
+        <p>代入上面的极点表达式得：</p>
+        <p>\[ \int_{-R}^{R}\frac{1}{1 + x^6}\,dx + \int_{C_R} f(z)\,dz = -\pi i + \frac{2\pi}{3}\left(e^{i\pi/6} + i - e^{-i\pi/6}\right) = \frac{2\pi}{3}. \]</p>
+        <p>下面我们证明当 \(R \to +\infty\) 时，等式左边的第二个积分为零，首先我们进行放缩：</p>
+        <p>\[ |z^6 + 1| = (R^{12} + 2R^6\cos 6\theta + 1)^{1/2} \geq |R^6 - 1| = ||z|^6 - 1|. \]</p>
+        <p>所以对于 \(C_R\) 上任意一点有：</p>
+        <p>\[ |f(z)| = \frac{1}{|1 + z^6|} \leq \frac{1}{|R^6 - 1|}. \]</p>
+        <p>因此上面的复积分可以写成：</p>
+        <p>\[ \left|\int_{C_R} f(z)\,dz\right| \leq \frac{\pi R}{R^6 - 1}, \]</p>
+        <p>这里的 \(\pi R\) 表示圆弧的长度。当 \(R \to +\infty\) 时，右边显然趋向于零，所以：</p>
+        <p>\[ \lim_{R \to +\infty}\int_{C_R}\frac{1}{1 + z^6}\,dz = 0. \]</p>
+        <p>因此对上面的等式取极限有：</p>
+        <p>\[ \mathrm{PV}\int_{-\infty}^{+\infty}\frac{1}{1 + x^6}\,dx = \lim_{R \to +\infty}\int_{-R}^{R}\frac{1}{1 + x^6}\,dx = \frac{2\pi}{3}. \]</p>
+        <p>又因为 \(1/(1 + x^6)\) 为偶函数，所以计算结果为：</p>
+        <p>\[ \int_0^{+\infty}\frac{1}{1 + x^6}\,dx = \frac{\pi}{3}. \]</p>
+
+        <h3>6.2 含三角函数的广义积分</h3>
+        <p>在傅里叶分析中我们常常会见到下面形式的广义积分：</p>
+        <p>\[ \int_{-\infty}^{+\infty} f(x)\sin ax\,dx \qquad \text{and} \qquad \int_{-\infty}^{+\infty} f(x)\cos ax\,dx. \]</p>
+        <p>这里我们假设积分是收敛的，\(f(x)\) 可以写成 \(p(x)/q(x)\) 的形式，且 \(q(x)\) 在实轴上无零点，在上半平面存在至少一个零点。在计算类似的积分时，上面的方法无法直接使用，原因是因为下面的等式：</p>
+        <p>\[ \sin z = \sin(x + iy) = \sin x\cos(iy) + \sin(iy)\cos x = \sin x\frac{e^y + e^{-y}}{2} + i\cos x\frac{e^y - e^{-y}}{2}, \]</p>
+        <p>从中可以看出，\(\sin z\) 在复平面上是无界的。为了处理这点利用欧拉公式我们不难得到下面的关系：</p>
+        <p>\[ \int_{-R}^{+R} f(x)(\cos ax + i\sin ax)\,dx = \int_{-R}^{+R} f(x)e^{iax}\,dx. \]</p>
+        <p>后面的形式现在看起来类似于上面提到的 Jordan 引理中的形式，我们可以利用留数定理计算后面的积分，再分别得到其实部和虚部即可求出上面含三角函数的广义积分。下面从一个例子来说明这点，考虑这样一个广义积分：</p>
+        <p>\[ \int_{-\infty}^{+\infty}\frac{\cos 2x}{(x^2 + 4)^2}\,dx. \]</p>
+        <p>取 \(f(z) = e^{2iz}/(z^2 + 4)^2\)，其中 \(p(z) = e^{2iz}\)，\(q(z) = (z^2 + 4)^2\)。又因为：</p>
+        <p>\[ q(2i) = 0, \qquad q'(2i) = 0, \qquad q''(2i) = -32, \]</p>
+        <p>所以 \(f(z)\) 只有一个二阶极点 \(z_0 = 2i\)，而对于 \(f(z)\) 其可以写成下面的形式：</p>
+        <p>\[ f(z) = \frac{\phi(z)}{(z - 2i)^2}, \qquad \phi(z) = \frac{e^{2iz}}{(z + 2i)^2}. \]</p>
+        <p>其留数可以计算得：</p>
+        <p>\[ \mathrm{Res}[f(z), z_0] = \phi'(z_0) = \frac{-5i}{32e^4}. \]</p>
+        <p>这里取得围道和上面取得围道是相同的，只不过围道内只有一个极点，根据柯西留数定理可以得到：</p>
+        <p>\[ \int_{-R}^{R}\frac{e^{2ix}}{(x^2 + 4)^2}\,dx + \int_{C_R} f(z)\,dz = 2\pi i\,\mathrm{Res}[f(z), z_0] = \frac{5\pi}{16e^4}. \]</p>
+        <p>这里利用 Jordan 引理可以得到：</p>
+        <p>\[ \lim_{R \to +\infty}\int_{C_R}\frac{e^{2iz}}{(z^2 + 4)^2}\,dz = 0. \]</p>
+        <p>因此：</p>
+        <p>\[ \int_{-\infty}^{+\infty}\frac{e^{2ix}}{(x^2 + 4)^2}\,dx = \lim_{R \to +\infty}\int_{-R}^{R}\frac{e^{2ix}}{(x^2 + 4)^2}\,dx = \frac{5\pi}{16e^4}. \]</p>
+        <p>取其实部也就得到了：</p>
+        <p>\[ \int_{-\infty}^{+\infty}\frac{\cos 2x}{(x^2 + 4)^2}\,dx = \frac{5\pi}{16e^4}. \]</p>
+
+        <h3>6.3 积分路径上含奇点的广义积分</h3>
+        <p>对于一些实积分而言，其在积分路径上会存在奇点，也就是所谓的瑕积分，在利用留数定理计算这样的积分时就需要选择一个绕过奇点的积分路径，下面也会通过例子来说明这点，但首先我们先证明一个在计算中会用到的定理。</p>
+        <p>定理　设函数 \(f(z)\) 在实轴上有一个简单极点 \(x_0\)，该点处的留数为 \(B_0\)，并且其在 \(0 < |z - x_0| < r'\) 内有洛朗级数展开。令 \(\Gamma_r\) 为 \(|z - x_0| = r,\ r < r'\) 上半部分的半圆周，方向取顺时针方向，则</p>
+        <p>\[ \lim_{r \to 0}\int_{\Gamma_r} f(z)\,dz = -\pi i B_0. \]</p>
+        <p>证明：由于 \(x_0\) 是简单极点，根据其定义我们可以写出其洛朗展开为：</p>
+        <p>\[ f(z) = g(z) + \frac{B_0}{z - x_0} = \sum_{n=0}^{+\infty} a_n(z - x_0)^n + \frac{B_0}{z - x_0}. \]</p>
+        <p>由此，定理中的积分可以分成两部分：</p>
+        <p>\[ \int_{\Gamma_r} f(z)\,dz = \int_{\Gamma_r} g(z)\,dz + \int_{\Gamma_r}\frac{B_0}{z - x_0}\,dz. \]</p>
+        <p>对于 \(g(z)\) 而言我们知道其在 \(x_0\) 处解析，并且在 \(0 < |z - x_0| < r'\) 内是连续的，因此我们取 \(0 < r < r'\) 时 \(g(z)\) 在 \(|z - x_0| \leq r\) 这样的邻域内是有界的，即我们可以找到一个数 \(M\)，使得 \(|z - x_0| \leq r\) 时 \(|g(z)| \leq M\)。有了这一点就可以得到：</p>
+        <p>\[ \left|\int_{\Gamma_r} g(z)\,dz\right| \leq \pi r M \Rightarrow \lim_{r \to 0}\int_{\Gamma_r} g(z)\,dz = 0. \]</p>
+        <p>现在再计算第二项的积分，\(B_0\) 是一个常数，可以提出去，剩下的部分我们用极坐标代换 \(z = x_0 + \rho e^{i\theta}\)，也就是：</p>
+        <p>\[ \int_{\Gamma_r}\frac{dz}{z - x_0} = -\int_0^{\pi}\frac{i\rho e^{i\theta}}{\rho e^{i\theta}}\,d\theta = -\int_0^{\pi} i\,d\theta = -i\pi. \]</p>
+        <p>结合上面两式定理得以证明。</p>
+        <p>OK，有了这个定理后我们现在推导一下下面的积分公式，借此来说明其是怎么运用的，考虑这样一个积分：</p>
+        <p>\[ \int_0^{+\infty}\frac{\sin x}{x}\,dx. \]</p>
+        <p>使用上面含三角函数的广义积分的计算技巧，我们令 \(f(z) = e^{iz}/z\)，其只存在一个简单极点 \(z = 0\)，所以我们可以构造如下所示的围道：</p>
+        <p>由于积分围道内没有奇点，因此根据柯西积分定理有：</p>
+        <p>\[ \int_{L_1} f(z)\,dz + \int_{\Gamma_r} f(z)\,dz + \int_{L_2} f(z)\,dz + \int_{\Gamma_R} f(z)\,dz = 0. \]</p>
+        <p>首先计算其中圆周上的积分，对 \(f(z)\) 进行洛朗展开有：</p>
+        <p>\[ f(z) = \frac{e^{iz}}{z} = \frac{1}{z}\sum_{n=0}^{+\infty}\frac{(iz)^n}{n!} = \sum_{n=0}^{+\infty}\frac{i^n z^{n-1}}{n!}. \]</p>
+        <p>所以其在零点的留数为 \(B_0 = 1\)，再利用上面的定理可以得到：</p>
+        <p>\[ \lim_{r \to 0}\int_{\Gamma_r} f(z)\,dz = -\pi i. \]</p>
+        <p>对于外面围道上的积分，利用之前所证明的 Jordan 引理可以很自然的得到零的结果。那么现在关键的就是实轴上的两个积分的处理了，在此我们将 \(z\) 写成极坐标的形式 \(z = re^{i\theta}\)。对于 \(L_1\) 其为 \(z = re^{i0} = r\)，而对于 \(L_2^-\) 其为 \(z = re^{i\pi} = -r\)，因此上面的积分写成对变量 \(r\) 积分就是：</p>
+        <p>\[ \int_{L_1} f(z)\,dz + \int_{L_2} f(z)\,dz = \int_r^{R}\frac{e^{ix}}{x}\,dx + \int_{-R}^{-r}\frac{e^{ix}}{x}\,dx = 2i\int_r^{R}\frac{\sin x}{x}\,dx. \]</p>
+        <p>带回上面的等式中，令 \(r \to 0\)，\(R \to +\infty\)，再结合上面的结果就得到了：</p>
+        <p>\[ \int_0^{+\infty}\frac{\sin x}{x}\,dx = \frac{\pi}{2}. \]</p>
+
+        <h3>6.4 含多值函数的广义积分</h3>
+        <p>复变函数和实函数的一个不同点就在于多值函数的存在，即同一个自变量对应多个不同的函数值，例如自变量为 \(z = re^{i\theta}\) 的多值对数函数定义为：</p>
+        <p>\[ \ln z = \ln r + i(\Theta + 2n\pi) = \ln r + i\theta, \qquad n \in \mathbb{Z}, \]</p>
+        <p>其中 \(\Theta = \mathrm{Arg}\, z\) 为辐角主值。如果限制 \(\theta\) 的范围，令 \(\alpha\) 为任意实数，使得 \(\alpha < \theta < \alpha + 2\pi\)，那么此时就能得到下面的函数：</p>
+        <p>\[ \ln z = \ln r + i\theta, \qquad (r > 0,\ \alpha < \theta < \alpha + 2\pi). \]</p>
+        <p>这样的一个函数在其定义域内是单值且解析的，我们将其称为函数 \(f(z) = \log z\) 的一个分支，严谨的定义就是“在某开邻域内解析并且在其中任意一个点 \(z\) 处的取值为 \(f(z)\) 在该点取值中的一个的单值函数 \(F(z)\) 为 \(f(z)\) 的一个分支”。对于 \(\Theta\) 而言其取值范围为 \((-\pi, \pi)\)，因此将 \(\ln z = \ln r + i\Theta\) 称为主值支。</p>
+        <p>在表示多值函数的不同分支时一般用支割线来表示，支割线是一条直线或者曲线的一部分，支割线的端点称为支点，例如上面定义的一般形式的单值对数函数的支割线由原点和射线 \(\theta = \alpha\) 构成。</p>
+        <p>有了多值函数的定义我们现在考虑下面一个积分：</p>
+        <p>\[ \int_0^{+\infty}\frac{x^{-a}}{x + 1}\,dx, \qquad a \in (0, 1). \]</p>
+        <p>我们首先将其放到复平面上令 \(f(z) = z^{-a}/(z + 1)\)，看起来似乎里面没有对数函数这样的多值函数，但是我们将分母上的幂函数写成：</p>
+        <p>\[ z^{-a} = \exp(-a\ln z), \]</p>
+        <p>当 \(a\) 不是整数时 \(f(z)\) 是一个多值函数。考虑积分范围是正实轴，也就是说其辐角主值为 \(\Theta = 0\)，支割线为正实轴，所以我们在规划围道的时候就需要将复平面沿支割线分割开，并在支点处连结两部分，因此我们画出下面的围道：</p>
+        <p>由于支割线为正实轴，所以 \(0 < \theta < 2\pi\)，\(f(z)\) 可以写成：</p>
+        <p>\[ f(z) = \frac{\exp(-a\ln z)}{z + 1} = \frac{\exp[-a(\ln r + i\theta)]}{z + 1}, \qquad (r > 0,\ \theta \in (0, 2\pi)). \]</p>
+        <p>正实轴上下两部分的辐角在其无限接近于正实轴时分别为 0 和 \(2\pi\)，所以在支割线上沿有：</p>
+        <p>\[ f(z) = \frac{\exp[-a(\ln r + i0)]}{re^{i0} + 1} = \frac{r^{-a}}{r + 1}. \]</p>
+        <p>在支割线下沿则有：</p>
+        <p>\[ f(z) = \frac{\exp[-a(\ln r + 2\pi i)]}{re^{2\pi i} + 1} = \frac{r^{-a}e^{-2\pi ai}}{r + 1}. \]</p>
+        <p>\(f(z)\) 在我们所绘制的围道内只有 \(z_0 = -1\) 一个简单极点，所以基于柯西积分定义可以得到下面等式：</p>
+        <p>\[ \int_{\Gamma_R} f(z)\,dz - \int_{\Gamma_r} f(z)\,dz + \int_r^{R}\frac{r^{-a}}{r + 1}\,dr + \int_r^{R}\frac{r^{-a}e^{-2\pi ai}}{r + 1}\,dr = 2\pi i\,\mathrm{Res}[f(z), z_0]. \]</p>
+        <p>我们首先来看这两个环形的积分，首先根据 \(f(z)\) 的定义我们可以得到：</p>
+        <p>\[ |f(z)| = \frac{r^{-a}}{|re^{i\theta} + 1|} \leq \frac{r^{-a}}{||re^{i\theta}| - 1|} = \frac{r^{-a}}{|r - 1|}. \]</p>
+        <p>因此上面两个环形积分就可以放缩为：</p>
+        <p>\[ \left|\int_{\Gamma_R} f(z)\,dz\right| \leq \frac{2\pi R}{R^a(R - 1)}, \qquad \left|\int_{\Gamma_r} f(z)\,dz\right| \leq \frac{2\pi r}{r^a(1 - r)}. \]</p>
+        <p>又因为 \(0 < a < 1\)，所以当 \(R \to +\infty\)，\(r \to 0\) 时，两个不等号右边的式子都趋向于零，因此这两个环形积分都为零。计算完这个后我们再来计算 \(f(z)\) 的留数，对于 \(f(z)\) 其很容易写成 \(\phi(z)/(z + 1)\)，即留数为：</p>
+        <p>\[ \mathrm{Res}[f(z), z_0] = \phi(-1) = \exp[-a(\ln 1 + i\pi)] = e^{-a\pi i}. \]</p>
+        <p>所以上面的柯西积分公式现在就写成（积分变量换成 \(x\)）：</p>
+        <p>\[ (1 - e^{-2\pi ai})\int_0^{+\infty}\frac{x^{-a}}{x + 1}\,dx = 2\pi i e^{-a\pi i}. \]</p>
+        <p>将左边的系数移到右边改写成：</p>
+        <p>\[ \int_0^{+\infty}\frac{x^{-a}}{x + 1}\,dx = \frac{2\pi i e^{-a\pi i}}{1 - e^{-2\pi ai}} = \frac{2\pi i}{e^{a\pi i} - e^{-a\pi i}} = \frac{\pi}{\sin(a\pi)}. \]</p>
+        <p>即得到了上面的积分值。</p>
+
+        <h3>6.5 留数定理在物理中的应用——Feynman 传播子</h3>
+        <p>现在我们介绍一个在物理中用到留数定理的实例，就是场论中计算费曼传播子的形式，为了方便我们这里只考虑实标量场下的费曼传播子形式，那我们现在开始，首先我们需要知道场论中费曼传播子的定义为：</p>
+        <p>\[ D_F(x - y) = \langle 0|T[\phi(x)\phi(y)]|0\rangle = \begin{cases} \langle 0|\phi(x)\phi(y)|0\rangle, & \text{if } x^0 > y^0, \\ \langle 0|\phi(y)\phi(x)|0\rangle, & \text{if } x^0 < y^0, \end{cases} \]</p>
+        <p>其中 \(T\) 为编时算符，对于实标量场而言，其场算符形式为：</p>
+        <p>\[ \phi(x) = \int\frac{d^3p}{(2\pi)^3}\frac{1}{2E_p}\left(a_p e^{-ipx} + a_p^{\dagger} e^{ipx}\right). \]</p>
+        <p>考虑 \(x^0 > y^0\) 的情况下，代入上面的定义中得到：</p>
+        <p>\[
+        \begin{aligned}
+        D_F(x - y) &= \int\frac{d^3p\,d^3q}{(2\pi)^6}\frac{1}{4E_pE_q}\langle 0|a_p e^{-ipx}a_q^{\dagger} e^{iqy}|0\rangle \\
+        &= \int\frac{d^3p\,d^3q}{(2\pi)^6}\frac{e^{-i(px - qy)}}{4E_pE_q}(2\pi)^3\delta^3(\vec p - \vec q) \\
+        &= \int\frac{d^3p}{(2\pi)^3}\frac{e^{-ip(x - y)}}{2E_p} \\
+        &= \int\frac{d^3p}{(2\pi)^3}\frac{(2\pi)^3 e^{i\vec p\cdot(\vec x - \vec y)}\cdot e^{-iE_p(x^0 - y^0)}}{2E_p}.
+        \end{aligned}
+        \]</p>
+        <p>这里我们用到了场算符中产生湮灭算符的对易关系 \([a_p, a_q^{\dagger}] = (2\pi)^3\delta^3(\vec p - \vec q)\)。现在为了将这样的结果写成我们比较熟悉的形式，就需要将后半部分利用留数定理写成一维积分的形式。为此我们考虑下面的复函数：</p>
+        <p>\[ f(z) = \frac{e^{-iz(x^0 - y^0)}}{(z - E_p)(z + E_p)}, \]</p>
+        <p>并且画出下面的积分围道：</p>
+        <p>上面的复函数看起来像 Jordan 定理中的形式，所以我们就希望能够用上 Jordan 定理从而将积分路径上的这个半圆消去，从分母来看 \(1/(z^2 - E_p^2)\) 在 \(|z| \to \infty\) 时显然一致趋向于 0，而分子部分我们需要分情况讨论，这里我们考虑的是 \(x^0 > y^0\) 的情况，因此 \(e^{-iz(x^0 - y^0)}\) 中 \(z\) 的辐角范围应该取 \(-\pi < \mathrm{Arg}\, z < 0\)，也就是复坐标的下半部分，由此根据 Jordan 引理则有：</p>
+        <p>\[ \lim_{R \to +\infty}\int_{\Gamma_R^-}\frac{e^{-iz(x^0 - y^0)}}{(z - E_p)(z + E_p)}\,dz = 0, \qquad x^0 > y^0. \]</p>
+        <p>这样我们取 \(L_r + \Gamma_R^-\) 这样一个围道，其中只有一个简单极点，方向为顺时针方向即为负方向，所以：</p>
+        <p>\[ \int_{L_r} f(z)\,dz = -2\pi i\,\mathrm{Res}[f(z), E_p] = -2\pi i\,\phi(E_p) = -2\pi i\frac{e^{-iE_p(x^0 - y^0)}}{2E_p}. \]</p>
+        <p>等式左边的形式正好是上面我们推导费曼传播子中的项，其可以写成这样一个复积分的形式，那么这是在 \(x^0 > y^0\) 的情况下，如果是 \(x^0 < y^0\) 呢？此时费曼传播子为：</p>
+        <p>\[ D_F(x - y) = \langle 0|\phi(y)\phi(x)|0\rangle = \int\frac{d^3p}{(2\pi)^3}\frac{e^{i\vec p\cdot(\vec y - \vec x)}\cdot e^{-iE_p(y^0 - x^0)}}{2E_p}. \]</p>
+        <p>为了写成和 \(x^0 > y^0\) 的情况下类似的样子，我们将积分变量从 \(\vec p\) 换成 \(-\vec p\)，就有</p>
+        <p>\[ D_F(x - y) = \int\frac{d^3p}{(2\pi)^3}\frac{e^{i\vec p\cdot(\vec x - \vec y)}\cdot e^{-iE_p(y^0 - x^0)}}{2E_p}. \]</p>
+        <p>此时由于 \(x^0 < y^0\)，为了满足 Jordan 引理的条件就需要采用上半部分的围道，即：</p>
+        <p>\[ \lim_{R \to +\infty}\int_{\Gamma_R^+}\frac{e^{-iz(x^0 - y^0)}}{(z - E_p)(z + E_p)}\,dz = 0, \qquad x^0 < y^0. \]</p>
+        <p>这样我们取 \(L_r + \Gamma_R^+\) 这样一个围道，其中只有一个简单极点，方向为逆时针方向即为正方向，所以此时：</p>
+        <p>\[ \int_{L_r} f(z)\,dz = 2\pi i\,\mathrm{Res}[f(z), -E_p] = 2\pi i\,\phi(-E_p) = 2\pi i\frac{e^{iE_p(x^0 - y^0)}}{-2E_p}. \]</p>
+        <p>综上，将积分中的 \(z\) 换成 \(p^0\)，对于实标量场的费曼传播子而言我们总是可以将其写成下面的形式：</p>
+        <p>\[ D_F(x - y) = \int\frac{d^3p}{(2\pi)^3}e^{i\vec p\cdot(\vec x - \vec y)}\cdot i\int_{L_r}\frac{e^{-ip^0(x^0 - y^0)}}{p^{02} - E_p^2}\,dp^0. \]</p>
+        <p>但是这里仍然存在一个问题就是后面的复积分的积分路径并不是按照实轴的路径，我们希望能将其变成沿实轴的实积分的形式，那么此时需要做的就是将被积函数 \(f(z)\) 实轴上的奇点给移到实轴外面，这样我们可以通过沿实轴的路径和上下的半圆将其围在积分围道内，所以我们将 \(-E_p\) 和 \(E_p\) 分别向上和向下移动 \(i\varepsilon\)，其中 \(\varepsilon\) 是一个无穷小量，画在复平面上就是下面的形式：</p>
+        <p>由于奇点位置改变，我们设的 \(f(z)\) 就需要相应的改变：</p>
+        <p>\[ f(z) \to f_F(z) = \frac{e^{-iz(x^0 - y^0)}}{[z - (E_p - i\varepsilon)][z + (E_p - i\varepsilon)]} = \frac{e^{-iz(x^0 - y^0)}}{z^2 - E_p^2 + 2iE_p\varepsilon + \varepsilon^2}. \]</p>
+        <p>又因为 \(\varepsilon\) 是无穷小量，所以我们忽略二次项并且将一次项改写成 \(i\varepsilon\)，最终得到的 \(f_F(z)\) 就变成</p>
+        <p>\[ f_F(z) = \frac{e^{-iz(x^0 - y^0)}}{z^2 - E_p^2 + i\varepsilon}. \]</p>
+        <p>现在沿实轴对函数 \(f_F(z)\) 积分后的值就等价于上面沿 \(L_r\) 这条路径对 \(f(z)\) 进行积分，即：</p>
+        <p>\[ \int_{L_r}\frac{e^{-ip^0(x^0 - y^0)}}{p^{02} - E_p^2}\,dp^0 = \int_L \frac{e^{-ip^0(x^0 - y^0)}}{p^{02} - E_p^2 + i\varepsilon}\,dp^0. \]</p>
+        <p>再根据四动量的定义有：</p>
+        <p>\[ p^{02} - E_p^2 = p^{02} - |\vec p|^2 - m^2 = p^2 - m^2. \]</p>
+        <p>最后我们就得到了费曼传播子最为熟知的形式了：</p>
+        <p>\[
+        \begin{aligned}
+        D_F(x - y) &= \int\frac{d^3p}{(2\pi)^3}e^{i\vec p\cdot(\vec x - \vec y)}\cdot i\int_{L_r}\frac{e^{-ip^0(x^0 - y^0)}}{p^2 - m^2}\,dp^0 \\
+        &= \int\frac{d^3p}{(2\pi)^3}e^{i\vec p\cdot(\vec x - \vec y)}\cdot i\int_L\frac{e^{-ip^0(x^0 - y^0)}}{p^2 - m^2 + i\varepsilon}\,dp^0 \\
+        &= \int\frac{d^4p}{(2\pi)^4}\frac{i e^{-ip\cdot(x - y)}}{p^2 - m^2 + i\varepsilon}.
+        \end{aligned}
+        \]</p>
+        <p>以上就是对留数定理和其应用的简单介绍，除此以外留数定理仍然存在一些其他的应用，在这里不一一赘述，文章中的一些细节部分可能存在错误或者不完整的地方，可以通过相关的书籍得到详细的解释。</p>
+      </div>
     </article>
   </main>
+  <script src="../assets/app.js" defer></script>
 </body>
 </html>

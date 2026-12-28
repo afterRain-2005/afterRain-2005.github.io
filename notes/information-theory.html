@@ -24,1870 +24,3708 @@
       Electronic Information School, Wuhan University<br>
       B.Eng. candidate in Telecommunications Engineering, Class of 2024
     </p>
-    <div class="side-foot">
+  </aside>
+  <div class="divider"></div>
+
+  <div class="topbar">
+    <h1 class="page-title">Information Theory</h1>
+    <div class="topbar-icons">
       <a href="https://www.zhihu.com/people/afterrainnn" title="Zhihu" aria-label="Zhihu" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.685 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></svg>
       </a>
       <a href="https://github.com/afterRain-2005" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
+    
     </div>
-  </aside>
-  <div class="divider"></div>
-
-  <div class="topbar">
-    <h1 class="page-title">Information Theory</h1>
   </div>
   <div class="navband">
   <nav class="top-nav">
-      <a href="../index.html">home</a>
-      <a class="on" href="../index.html#blog">blog</a>
-      <a href="../about.html">about</a>
+      <a data-t="home" href="../index.html">home</a>
+      <a class="on" data-t="blog" href="../index.html#blog">blog</a>
+      <a data-t="about" href="../about.html">about</a>
     </nav>
   </div>
 
   <main class="note-main">
     <article class="note">
       <div class="note-body">
-<p>我希望用非常简洁和精炼的语言描述这门课程，用一种定义-性质-定理-习的结构讲述信息论。关于信息论中许多的物理解释，我认为是非常好理解的，所以不再叙述。</p>
-<p><strong>信息就是让不确定性减少的东西。</strong></p>
-<h1 id="第一章-绪论">第一章 绪论</h1>
-<p><strong>定义1.1</strong>：事件的自信息</p>
-<p><span class="math inline">\(I(a_i)=\log\frac{1}{P(a_i)}\)</span>
-称为一个事件的自信息。它表征了事件本身的信息度量。</p>
-<p>（收到消息后获得的）信息量＝（收到消息前）的不确定性’</p>
-<p><strong>定理1.1</strong>：Jenson’s Ineq.</p>
-<p><span class="math display">\[\begin{aligned}
-&amp;\text{\text{一般形式（凸函数} } f \text{\text{）：}}\\ &amp;\quad
-f\left(\sum_{i} p_i x_i\right) \le \sum_{i} p_i f(x_i), \quad \sum_i p_i
-= 1,\ p_i \ge 0.\\ &amp;\text{\text{若} } f \text{
-\text{为凹函数，则不等号反向：}}\\ &amp;\quad f\left(\sum_{i} p_i
-x_i\right) \ge \sum_{i} p_i f(x_i).\\ &amp;\text{\text{对于凹函数} }
-\log \text{\text{（底数} } &gt;1 \text{\text{）：}}\\ &amp;\quad
-\log\left(\sum_{i} p_i x_i\right) \ge \sum_{i} p_i \log x_i.\\
-&amp;\text{\text{概率期望形式（}} \log \text{ \text{凹）：}}\\
-&amp;\quad\boldsymbol{ \log \mathbb{E}[X] \ge \mathbb{E}[\log
-X]...(*)}\\ &amp;\text{\text{等号成立条件：}} x_1 = x_2 = \cdots
-\text{\text{（即} } X \text{ \text{为常数）。}}
-\end{aligned}\]</span></p>
-<h1 id="第二章-离散信源">第二章 离散信源</h1>
-<p><strong>定义2.1</strong>：离散信源的表示</p>
-<p>一个离散信源用其样本空间和概率空间表示，它的表示形式类似列分布式的方法：</p>
-<p><span class="math display">\[\begin{bmatrix} X\\P(x)
-\end{bmatrix}\]</span></p>
-<p><strong>定义2.2</strong> ：多维离散信信源的表示</p>
-<p>若离散信源输出的消息是由一系列符号所组成的（不妨假设由N个符号组成，其中N为有限正整数或可数的无限值），这样的信源称为<strong>多维的离散信源。</strong></p>
-<p><span class="math inline">\(X=(X_1.X_2,...,X_N)\)</span></p>
-<p><strong>定义2.3</strong>：随机过程</p>
-<p>一组依赖于时间 <span class="math inline">\(t\)</span> 的随机变量
-<span class="math inline">\(X=X(t)\)</span>
-，被我们称为随机过程。严格引入随机过程需要考虑状态空间等概念，我们暂时略去。</p>
-<p>信源输出的信息由随机过程描述。即：每一个时刻，信源输出信息服从该时刻
-<span class="math inline">\(X(t)\)</span> 的分布情况。</p>
-<p><strong>定义2.4</strong>：信源熵（平均自信息）</p>
-<p>顾名思义，这样一个量是用来表征<strong>信源发送信息所承载的平均信息量。</strong></p>
-<p>这是一个加权求和，也即信源自信息的期望。 <span
-class="math inline">\(H(X)=-\sum p_i\log p_i\)</span> .</p>
-<p>信源熵具有以下性质：</p>
-<p><strong>性质2.4.1 对称性</strong> 可以表示为：改变 <span
-class="math inline">\(p_i\)</span> 的顺序，不改变信源的熵。</p>
-<p><strong>性质2.4.2</strong> 非负性 可以表示为 <span
-class="math inline">\(H(X)\ge 0\)</span></p>
-<p><strong>性质2.4.3</strong> 可加性 若有独立信源 <span
-class="math inline">\(X,Y\)</span> ，则 <span
-class="math inline">\(H(XY)=H(X)+H(Y)\)</span>
-.这很容易从独立性的概率乘法公式证明。</p>
-<p>为了推广这个结论，我们不得不引入条件熵 <span
-class="math inline">\(H(Y|X)\)</span> （见性质2.5.1）</p>
-<p><strong>性质2.4.4</strong> 极值性（掌握证明）</p>
-<p><span class="math inline">\(H(p_1,p_2,...,p_q)\le H(\frac1q,\frac
-1q,...\frac 1q)=\log q\)</span> 这也被称为 最大离散熵定理。</p>
-<p>Proof tips： <span class="math inline">\(E[\log Y]\le
-\log(E[Y])\)</span></p>
-<p><strong>定义2.5</strong> 条件熵</p>
-<p>在信源 <span class="math inline">\(X\)</span>
-输出一符号的条件下，信源 <span class="math inline">\(Y\)</span>
-再输出一符号所能提供的平均信息量称为条件熵。从定义，</p>
-<p>很容易得到定义式： <span
-class="math inline">\(H(Y|X)=-\sum_{j}\sum_{i} p(x_j,y_i)\log
-p(y_i|x_j)\)</span></p>
-<p><strong>性质2.5.1 强可加性</strong>
-这是上一条性质的推广。即一般情况下， <span
-class="math inline">\(H(XY)=H(X)+H(Y|X)=H(Y)+H(X|Y)\)</span></p>
-<p>这个定理直接用定义式证明即可（由于我们还没有严格定义联合熵，证明放在后面进行。见定义2.8）。画图法可以很好地理解它（我们会在后续介绍）。</p>
-<p>性质2.5.2 上凸性 对于任意两组概率矢量 <span
-class="math inline">\(P\text{，}Q\)</span></p>
-<p><span class="math inline">\(H(\alpha P+(1-\alpha )Q)\ge\alpha
-H(P)+(1-\alpha)H(Q)\)</span></p>
-<p>How to prove it?</p>
-<p>Proof：</p>
-<p><span class="math display">\[\begin{aligned}
-\text{left }= -\sum_1^n[\alpha p(x_i)+(1-\alpha)p(y_i)]\log[\alpha
-p(x_i)+(1-\alpha)p(y_i)]\\ \text{right }= -\{\sum_1^n \alpha (p(x_i)\log
-p(x_i))+\sum_1^n(1-\alpha)(p(y_i)\log p(y_i))\}\\\text{let }f(t)=t\log
-t.t\in[0,1]\\f&#39;&#39;(t)=\frac{-1}{t\ln 2}&lt;0\Rightarrow f[\alpha
-t_1+(1-\alpha )t_2)]\ge f(\alpha
-t_1)+f[(1-\alpha)t_2]\text{(Jensen&#39;s ineq.)}
-\end{aligned}\]</span></p>
-<p><strong>性质2.5.2</strong> 唯一性。</p>
-<p><strong>定义2.6</strong> 离散无记忆信源及其拓展信源</p>
-<p>离散无记忆信源：信源当前输出与过去输入无关的信源（也许我们可以用我们在数电中学习过的“组合逻辑”来类比）。我们曾经说过，一个信源的输出由一个随机过程描述。如果信源是一个无记忆信源，那么它对应的随机过程是严格平稳的，反之则不成立。</p>
-<p>扩展信源：一个信源依次发出多个码元，以这些码元可能的组作为新的码，把原信源发送多个码元的过程合成为一个发送“合成码”的过程。</p>
-<p>对于离散无记忆信源</p>
-<p><strong>性质2.6.1</strong> 离散无记忆信源</p>
-<p><span class="math display">\[\begin{bmatrix} X^N\\P(X^N)
-\end{bmatrix} = \begin{bmatrix}
-a_1,a_2,...,a_i,...a_{q^N}\\p(a_1),p(a_2),...,p(a_i),...,p(a_{q^N})\end{bmatrix}
-\text{where }a_i=(a_{i_i},...a_{i_N})\Rightarrow
-p(a_i)=\Pi_{j=1}^Np(a_{i_j})\]</span></p>
-<p>为什么相乘？对无记忆信源，每一时刻的输出分布和过去无关（即独立，<span
-class="math inline">\(X_1X_2\cdots X_{N-1}\perp\!\!\!\perp
-X_N\)</span>），可以用数学归纳：</p>
-<p>1. <span class="math inline">\(p(a_1)=p(a_1)\)</span>；</p>
-<p>2. 若 <span class="math inline">\(p(a_1a_2\cdots
-a_{n-1})=p(a_1)p(a_2)\cdots p(a_{n-1})\)</span>，则 <span
-class="math display">\[\begin{aligned}
-p(a_1a_2\cdots a_n)&amp;=p(a_1a_2\cdots a_{n-1}\cdot a_n)=p(a_1a_2\cdots
-a_{n-1})\cdot p(a_n\mid a_1a_2\cdots a_{n-1})\\
-&amp;=p(a_1a_2\cdots a_{n-1})p(a_n)=p(a_1)p(a_2)\cdots p(a_{n-1})p(a_n).
-\end{aligned}\]</span></p>
-<p><strong>性质2.6.2</strong> N次扩展信源的熵</p>
-<p>对于一般离散无记忆信源的扩展信源， <span
-class="math inline">\(H(X^N)=NH(X)\)</span></p>
-<p>单位：bit/symbol</p>
-<p>N次离散无记忆扩展信源的熵等于各符号熵之和。（注意使用条件）</p>
-<p>Proof：</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig001.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>到这里，我们已经基本理解了<strong>一个</strong>离散信源的刻画。接下来，考虑一个二维离散信源。</p>
-<p><strong>定义2.7</strong>
-二维离散信源、平稳信源、二维/N维离散平稳信源</p>
-<p>设信源的输出是二维平面上的数据点 <span
-class="math inline">\((x,y),x\in X_x,y\in Y_y\)</span> 且 <span
-class="math inline">\(\sum_j\sum_ip(x_i,y_j) = 1\)</span>
-,那么它是一个二维离散信源。</p>
-<p>对于平稳信源，我们可能先要复习一下随即数学课程中的平稳随机过程概念，即：<strong>任意时刻信源发出符号的概率分布完全相同</strong>的随机过程（严格平稳）。由此我们当然知道了：</p>
-<p>N维离散平稳信源：</p>
-<p><span class="math display">\[\begin{aligned}
-P(x_i x_{i+1} \dots x_{i+N}) = P(x_j x_{j+1} \dots x_{j+N}) \quad (i
-\neq j)\\P(x_i x_{i+1} \dots x_{i+N}) = P(x_i)P(x_{i+1} \mid x_i) \dots
-P(x_{i+N} \mid x_i x_{i+1} \dots x_{i+N-1})
-\end{aligned}\]</span></p>
-<p>对于二维离散信源，定义</p>
-<p>定义2.8 联合熵、平均符号熵、条件熵</p>
-<p>联合熵</p>
-<p><span class="math inline">\(H(XY)=-\sum_i\sum_jP(x_iy_j)\log
-P(x_i,y_j)\)</span></p>
-<p>平均符号熵</p>
-<p><span class="math inline">\(\bar H(XY)=\frac{1}{2}H(XY)\)</span></p>
-<p>条件熵（我们已经定义过，让我们简单回顾）</p>
-<p><span class="math inline">\(H(Y|X)=\sum_i\sum_j
-P(x_iy_j)\log\frac{1}{P(y_j|x_i)}\)</span>
-（尽管我们考试一般不这么计算它，但是在写代码的时候呢？）</p>
-<p>啊！学到这里，你终于可以证明上面的强可加性了！</p>
-<p><span class="math display">\[\begin{aligned} H(X_1X_2) &amp;=
--\sum_{i=1}^q \sum_{j=1}^q P(a_i a_j) \log P(a_i a_j) \\[1.5ex] &amp;=
--\sum_{i=1}^q \sum_{j=1}^q P(a_i a_j) \log[P(a_i)P(a_j \mid a_i)]
-\\[1.5ex] &amp;= \underbrace{-\sum_{i=1}^q \sum_{j=1}^q P(a_i a_j) \log
-P(a_i)}_{\displaystyle H(X_1)}     \underset{\displaystyle
-}{\underbrace{- \sum_{i=1}^q \sum_{j=1}^q P(a_i a_j) \log P(a_j \mid
-a_i)}_{\displaystyle H(X_2 \mid X_1)}} \end{aligned}\]</span></p>
-<p>除此之外还有以下性质：<strong>二维离散平稳有记忆信源的熵小于等于二维平稳无记忆信源的熵。</strong></p>
-<p><span class="math display">\[\begin{aligned} &amp; \qquad H(X_2 \mid
-X_1) \le H(X_2) \\[1.5ex] &amp; \textbf{Proof\text{：}} \\[1.5ex] &amp;
-\qquad H(X_2 \mid X_1) - H(X_2) = \sum_{x_2} \sum_{x_1} p(x_2, x_1) \log
-\frac{p(x_2)}{p(x_2 \mid x_1)} \\ &amp; \overset{\text{Jensen&#39;s
-ineq.}} {\le} \log \left( \sum_{x_2} \sum_{x_1} p(x_2, x_1)
-\frac{p(x_2)}{p(x_2 \mid x_1)} \right) = 0 \end{aligned}\]</span></p>
-<p><strong>信源统计独立时等号成立.</strong></p>
-<p><strong>对于一般的平稳离散信源，以下性质成立：</strong></p>
-<p><strong>性质2.8.1</strong>条件熵关于N是非递增的。</p>
-<p><span class="math display">\[\begin{aligned} &amp; H(X_N \mid X_1X_2
-\dots X_{N-1}) \le H(X_{N-1} \mid X_1X_2 \dots X_{N-2}) \\[1.5ex] &amp;
-\text{Proof\text{：}} \quad H(AB|C) = H(B|C) + H(A|BC) \\[1ex] &amp;
-\qquad\qquad\qquad\qquad \text{(Easy proof by Jensen&#39;s ineq.)} \\
-&amp; H(A|BC) = H(AB|C) - H(B|C) \le H(A|C) + H(B|C) - H(B|C) \le H(A|C)
-\\[3ex] &amp; \qquad\qquad H(X_N \mid X_1X_2 \dots X_{N-1}) \le H(X_N
-\mid X_2 \dots X_{N-1}) \\ &amp; \qquad\qquad = H(X_{N-1} \mid X_1 \dots
-X_{N-2}) \quad \text{\text{平稳性}} \end{aligned}\]</span></p>
-<p><strong>性质2.8.2</strong> 对于给定N，平均符号熵大于条件熵。</p>
-<p>即： <span class="math inline">\(H_N(X)=\bar H(X_1X_2X_3...X_N)&gt;
-H(X_N|X_1X_2...X_{N-1})\)</span></p>
-<p>Proof:</p>
-<p><span class="math display">\[\begin{aligned}
-\frac{1}{N}H(X_1X_2\cdots X_N)
-&amp;\overset{\text{强可加性}}{=}\frac
-1N\bigl[H(X_1)+H(X_2|X_1)+\cdots+H(X_N|X_{N-1}\cdots X_2X_1)\bigr]\\
-&amp;\overset{\text{性质2.8.1}}{&gt;}H(X_N|X_1X_2\cdots X_{N-1}).
-\end{aligned}\]</span></p>
-<p><strong>性质2.8.3</strong> 平均符号熵随N的增加而非递增</p>
-<p>即：</p>
-<p><span class="math display">\[\begin{aligned} &amp; \qquad \qquad
-H_N(X) \le H_{N-1}(X) \\[2ex] &amp; \text{\text{证明}} \quad
-\text{\text{由于}} \quad H_N(X) = H(X_1X_2 \dots X_N)/N \\[1ex] &amp;
-\qquad \qquad \qquad \quad = [H(X_1X_2 \dots X_{N-1}) + H(X_N | X_1X_2
-\dots X_{N-1})]/N \\[1ex] &amp; \qquad \qquad \qquad \quad =
-[(N-1)H_{N-1}(X) + H(X_N | X_1X_2 \dots X_{N-1})]/N \\[-0.5ex] &amp;
-\qquad \qquad \qquad \quad \text{why?} \\[1ex] &amp; \text{\text{可得}}
-\quad H_N(X) \le [(N-1)H_{N-1}(X) + H_N(X)]/N \\[1ex] &amp; \qquad
-\qquad H_N(X) \le H_{N-1}(X) \\[2ex] &amp;
-\text{\text{考虑的相关性越多，平均不确定性越小}}
-\end{aligned}\]</span></p>
-<p><strong>性质2.8.4 极限熵</strong></p>
-<p>平均符号熵的极限</p>
-<p>平均符号熵的极限 <span
-class="math inline">\(H_\infty=\lim\limits_{N\to\infty}H_N(X)\)</span>
-存在，并且 <span
-class="math display">\[H_\infty=\lim_{N\to\infty}H_N(X)=\lim_{N\to\infty}H(X_N\mid
-X_1X_2\cdots X_{N-1}).\]</span> 证明：由于 <span
-class="math inline">\(H_N(X)\le H_{N-1}(X)\)</span>，有 <span
-class="math display">\[0\le H_N(X)\le H_{N-1}(X)\le\cdots\le
-H_1(X)&lt;\infty,\]</span> 故极限存在。现另设一正整数 <span
-class="math inline">\(k\)</span>，有 <span
-class="math display">\[\begin{aligned}
-H_{N+k}(X)&amp;=[H(X_1X_2\cdots X_{N-1})+H(X_N\mid X_1X_2\cdots
-X_{N-1})\\
-&amp;\quad+\cdots+H(X_{N+k}\mid X_1X_2\cdots X_{N+k-1})]/(N+k)\\
-&amp;\le[H(X_1X_2\cdots X_{N-1})+(k+1)H(X_N\mid X_1X_2\cdots
-X_{N-1})]/(N+k).
-\end{aligned}\]</span> 当 <span
-class="math inline">\(k\to\infty\)</span>、<span
-class="math inline">\(N\)</span> 固定时，有 <span
-class="math display">\[H_\infty(X)\le H(X_N\mid X_1X_2\cdots
-X_{N-1});\]</span> 再令 <span
-class="math inline">\(N\to\infty\)</span>，即证 <span
-class="math display">\[H_\infty(X)\le\lim_{N\to\infty}H(X_N\mid
-X_1X_2\cdots X_{N-1}).\]</span> 另外，由性质2.8.2知 <span
-class="math display">\[\lim_{N\to\infty}H_N(X)\ge\lim_{N\to\infty}H(X_N\mid
-X_1X_2\cdots X_{N-1}).\]</span></p>
-<p><strong>定义2.9</strong> 马尔可夫信源</p>
-<p>若一个信源满足下面两个条件，则称为马尔可夫信源：
-（1）某一时刻信源输出的符号的概率只与当前所处的状态有关，而与以前的状态无关；
-（2）信源的当前状态由当前输出符号和前一时刻信源状态唯一确定。</p>
-<p>m阶马尔可夫离散信源的数学模型可由一组信源符号集和一组条件概率确定：</p>
-<p><span class="math display">\[\begin{bmatrix} X \\ P(X_{m+1} \mid X_1
-\cdots X_m) \end{bmatrix}
-= \left\{ \begin{array}{c} x_1, x_2, \cdots, x_n \\ p(x_{k_{m+1}} \mid
-x_{k_1} x_{k_2} \cdots x_{k_m}) \end{array} \right\},\]</span> 并满足
-<span class="math display">\[\sum_{k_{m+1}=1}^{n} p(x_{k_{m+1}} \mid
-x_{k_1} x_{k_2} \cdots x_{k_m}) = 1,
-\qquad k_1, k_2, \cdots, k_{m+1} = 1, 2, \cdots, n.\]</span></p>
-<p><strong>定义2.9.1</strong> 状态空间 <span
-class="math inline">\(S\)</span></p>
-<p>状态空间就是信源所有可能处于的“状态”的集合。</p>
-<p>设信源的基本符号集（字母表）为 <span
-class="math inline">\(\mathcal{A} = \{a_1, a_2, \dots,
-a_q\}\)</span></p>
-<p>如果信源是一个 m 阶马尔可夫信源（即当前输出只与前
-m个符号有关），那么它的状态定义为长度为 m的符号序列： <span
-class="math inline">\(s_i = (x_{n-m}, x_{n-m+1}, \dots,
-x_{n-1})\)</span></p>
-<p>此时，状态空间就是所有可能的状态（即所有长度为
-m的符号组合）构成的集合：</p>
-<p><span class="math inline">\(\mathcal{S} = \{s_1, s_2, \dots,
-s_J\}\)</span></p>
-<p>状态之间的转移概率 <span class="math inline">\(p(s_j|s_i)\)</span>
-.</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig002.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p><strong>定义2.9.2</strong> 状态转移矩阵</p>
-<p>对图2.9.1-1，</p>
-<p><span class="math display">\[\begin{array}{c@{\quad} c}  &amp;
-\begin{array}{ccccc} e_1 &amp; e_2 &amp; e_3 &amp; e_4 &amp; e_5
-\end{array} \\ \begin{array}{c} e_1 \\ e_2 \\ e_3 \\ e_4 \\ e_5
-\end{array} &amp; \begin{bmatrix} \frac{1}{2} &amp; \frac{1}{4} &amp; 0
-&amp; \frac{1}{4} &amp; 0 \\[1ex] 0 &amp; \frac{1}{2} &amp; \frac{1}{2}
-&amp; 0 &amp; 0 \\[1ex] 0 &amp; \frac{3}{4} &amp; \frac{1}{4} &amp; 0
-&amp; 0 \\[1ex] 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \\[1ex] 0 &amp; 0
-&amp; 0 &amp; \frac{3}{4} &amp; \frac{1}{4} \end{bmatrix}
-\end{array}\]</span></p>
-<p>是它的状态转移矩阵。</p>
-<p><strong>性质2.9.1</strong> M阶马尔可夫信源的平均信息量</p>
-<p><span class="math display">\[\begin{aligned} H_\infty &amp;=
-\lim_{N\to\infty} H(X_N \mid X_1, X_2, \dots, X_{N-1}) = H(X_{m+1} \mid
-X_1 X_2 \dots X_m) \\ &amp;= H_{m+1} = \sum_{i=1}^{n^m} p(s_i) H(X \mid
-s_i) \\ &amp;= -\sum_{i=1}^{n^m} \sum_{j=1}^{n} p(s_i) p(a_j \mid s_i)
-\log_2 p(a_j \mid s_i) \\ &amp;= -\sum_{i=1}^{n^m} \sum_{j=1}^{n^m}
-p(s_i) p(s_j \mid s_i) \log_2 p(s_j \mid s_i) \end{aligned}\]</span></p>
-<p><strong>性质2.9.2</strong> 马尔可夫链的平稳分布</p>
-<p>齐次马尔可夫链：下一时刻的状态只与当前状态有关，与当前时间无关。</p>
-<p>若齐次马尔可夫链对一切 <span class="math inline">\(i,j\)</span>
-存在不依赖于 <span class="math inline">\(i\)</span> 的极限 <span
-class="math display">\[\lim_{n\to\infty}p_n(s_j\mid
-s_i)=p(s_j),\]</span> 且满足 <span
-class="math display">\[p(s_j)&gt;0,\qquad
-\sum_{j=1}^{n^m}p(s_j)=1,\]</span> 则称其具有遍历性，<span
-class="math inline">\(p(s_j)\)</span> 称为平稳分布，并满足 <span
-class="math display">\[p(s_j)=\sum_{i=1}^{n^m}p(s_i)p(s_j\mid
-s_i),\qquad j=1,2,\dots,n^m.\]</span></p>
-<p>第二章附录:实际信源的近似</p>
-<p><strong>信源熵的相对率</strong> <span
-class="math inline">\(\eta\)</span>：为了衡量符号间的相互依赖度，定义信源实际的信息熵与同样符号数的最大熵的比值为信源熵的相对率：
-<span class="math display">\[\eta=H_\infty/H_0.\]</span>
-<strong>信源冗余度</strong> <span
-class="math inline">\(\xi\)</span>：<span
-class="math inline">\(1\)</span> 减去信源熵的相对率 <span
-class="math inline">\(\eta\)</span>，即 <span
-class="math display">\[\xi=1-\eta=(H_0-H_\infty)/H_0.\]</span>
-<strong>信息结构/信息变差</strong> <span
-class="math inline">\(I_{0\infty}\)</span>：<span
-class="math inline">\(I_{0\infty}=H_0-H_\infty\)</span>。</p>
-<p>信源的实际熵应为 <span class="math inline">\(H_\infty\)</span>，但
-<span class="math inline">\(H_\infty\)</span> 很难得到，于是用 <span
-class="math inline">\(H_0\)</span> 来表达信源。</p>
-<p><strong>离散信源的时间熵</strong>：应用中通常习惯于看单位时间里发出的平均信息量，由此得出时间熵的概念。时间熵就是用单位时间来表示的熵，通常用
-<span class="math inline">\(H_t\)</span>
-表示。单位时间的主量纲用秒（s）表示，因此 <span
-class="math inline">\(H_t\)</span> 的主量纲为比特每秒（b/s 或
-bps），也常用 kb/s、Mb/s、Gb/s（或
-kbps、Mbps、Gbps）等，分别表示千比特每秒、兆比特每秒和吉比特每秒。</p>
-<h1 id="第三章-离散信道及其容量">第三章 离散信道及其容量</h1>
-<p><strong>定义3.1</strong> 离散信道的数学模型</p>
-<p>离散信道的数学模型是符号集 <span class="math inline">\(X\)</span>
-向符号集 <span class="math inline">\(Y\)</span>
-的依概率映射，可以表示为</p>
-<p><span class="math inline">\(\vec X\overset{P(\vec y |\vec
-x)\text{：}}{\rightarrow }\vec Y\)</span></p>
-<p>一般我们可以将信道做以下分类：</p>
-<p>（1）无干扰信道。 <span class="math inline">\(p(y_i|x_j)=0\text{ or
-}1\)</span> 对任意 <span class="math inline">\((i,j)\)</span> 成立</p>
-<p>（2）有干扰无记忆信道。充要条件： <span class="math inline">\(p(\vec
-y|\vec x)=p(y_1...y_N|x_1...x_N)=\Pi p(y_i|x_i)\)</span></p>
-<p>证明见P69.需要复习联合概率分布到边缘概率分布的部分知识。</p>
-<p>（3）有干扰有记忆信道。</p>
-<p><strong>定义3.2</strong> 信道疑义度</p>
-<p>表示输出端收到输出变量Y的符号后，对于输入端的变量X尚存在的平均不确定性。</p>
-<p><span class="math inline">\(H(X|Y)\)</span></p>
-<p>定义3.3 互信息、平均互信息：</p>
-<p>互信息—— <span class="math inline">\(y_j\)</span> <strong>对</strong>
-<span class="math inline">\(x_i\)</span>
-<strong>的互信息量定义为后验概率与先验概率比值的对数</strong></p>
-<p><span class="math display">\[\begin{aligned} I(x_i; y_j) &amp;=
-\log_2 \frac{p(x_i/y_j)}{p(x_i)} \qquad (i=1,2,\dots,n; j=1,2,\dots,m)
-\\ &amp;= \log_2 \frac{1}{p(x_i)} - \log_2 \frac{1}{p(x_i/y_j)} \\
-&amp;= I(x_i) - I(x_i/y_j) \end{aligned}\]</span></p>
-<p>平均互信息——互信息按照<strong>联合概率加权的统计平均值</strong></p>
-<p><span
-class="math inline">\(I(X;Y)=I(Y;X)=H(X)-H(X|Y)\text{（信道疑义度）}=H(Y)-H(Y|X)\text{（噪声熵）}\)</span></p>
-<ul>
-<li><p>表示接收到输出符号后平均每个符号获得的关于X的信息量。单位：bit/N-symbol比特每信道</p></li>
-<li><p>表示以发送端（信源）的熵为参考，在接收端平均每收到一个符号所获得的信息量。</p></li>
-<li><p>表示通信前、后整个系统不确定度减少量</p></li>
-</ul>
-<p>定义式： <span
-class="math inline">\(I(X;Y)=\sum_i\sum_jp(x_iy_j)\log\frac{p(y_i/x_i)}{p(y_j)}\)</span></p>
-<p><strong>性质3.3.1 非负性</strong>（当X与Y统计独立时，等于0）—Jensen’s
-Ineq</p>
-<p><strong>性质3.3.2 极值性</strong> <span
-class="math inline">\(I(X;Y)\leq H(X)\)</span>
-表明接收者通过信道获得的信息量不可能超过信源本身固有的信息量</p>
-<p><strong>性质3.3.3 对称性</strong></p>
-<p><strong>性质3.3.4 凸性</strong> 从定义式，根据 <span
-class="math inline">\(f(t)=t\log t\)</span> 的凸性求证</p>
-<p>若固定信道， <span
-class="math inline">\(I(X;Y)=f(P(x_i))\)</span></p>
-<p>若固定信源， <span
-class="math inline">\(I(X;Y)=f[P(y_j|x_i)]\)</span></p>
-<p>一般地，则是二者的二元函数。</p>
-<p><strong>定理3.1.1</strong> 给定信道转移概率 <span
-class="math inline">\(P(y|x)\)</span> , <span class="math inline">\(I
-(X;Y)\)</span> 是 <span class="math inline">\(P(x)\)</span>
-的上凸函数。</p>
-<p><strong>当固定某信道时，选择不同的信源（其概率分布不同）与信道连接，在信道输出端收到每个符号后获得的信息量是不同的。而且对于每一个固定信道，一定存在有一种信源（某一种概率分布P(x)）,使输出端获得的平均信息量为最大。</strong></p>
-<p>我们经常要求解这个最值。首先看定理3.1.1的证明吧，这是一个不太容易的证明。</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig003.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p><strong>定理3.1.2</strong> 给定信源分布 <span
-class="math inline">\(P(X)\)</span> ,平均互信息 <span
-class="math inline">\(I(X;Y)\)</span> 是信道转移概率 <span
-class="math inline">\(P(y|x)\)</span> 的下凸函数。</p>
-<p><strong>当信源固定后，选择不同的信道来传输同一信源符号，在信道输出端获得关于信源信息量是不同的。对每一种信源都存在一种最差的信道，此信道的干扰最大，而输出端获得的信息量最小。</strong></p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig004.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>这真是两个很难的证明，特别是对我这种工科学生来讲。不过在整本书范围内，这甚至是显而易见的证明了。</p>
-<p>下面，我们介绍N次拓展的离散无记忆<strong>信道</strong>模型。请注意，之前我们介绍的是N次拓展的离散无记忆<strong>信源</strong>。</p>
-<p><strong>引理3.1</strong> 设信道的输入输出为 <span
-class="math inline">\(X^N,Y^N\)</span> ,则</p>
-<p>1） <span
-class="math inline">\(H(Y^N|X^N)\leq\sum_1^NH(Y_i|X_i)\)</span></p>
-<p><strong>仅当信道无记忆时等式成立。</strong></p>
-<p><strong>Proof：</strong></p>
-<p><span class="math display">\[H(Y^N \mid X^N) = \sum_{i=1}^N H(Y_i
-\mid Y_1 \dots Y_{i-1}, X^N).\]</span> 在给定的条件中，<span
-class="math inline">\(X^N\)</span> 包含了所有的 <span
-class="math inline">\(X_i\)</span>；并且，<span
-class="math inline">\(X^N\)</span> 与 <span
-class="math inline">\(Y_1\dots Y_{i-1}\)</span> 一起提供的关于 <span
-class="math inline">\(Y_i\)</span> 的信息，至少比单独由 <span
-class="math inline">\(X_i\)</span> 提供的信息要多（条件越多，熵越小）：
-<span class="math display">\[H(Y_i \mid Y_1 \dots Y_{i-1}, X^N) \le
-H(Y_i \mid X_i).\]</span> 由于上述不等式对每一个 <span
-class="math inline">\(i\)</span> 都成立，对两边同时求和可得： <span
-class="math display">\[\sum_{i=1}^N H(Y_i \mid Y_1 \dots Y_{i-1}, X^N)
-\le \sum_{i=1}^N H(Y_i \mid X_i).\]</span> 联立第一步的展开式，即证得：
-<span class="math display">\[H(Y^N \mid X^N) \le \sum_{i=1}^N H(Y_i \mid
-X_i).\]</span> 等号成立的条件：当且仅当对于所有的 <span
-class="math inline">\(i\)</span>，有 <span class="math display">\[H(Y_i
-\mid Y_1 \dots Y_{i-1}, X^N) = H(Y_i \mid X_i).\]</span> 这意味着在已知
-<span class="math inline">\(X_i\)</span> 的情况下，<span
-class="math inline">\(Y_i\)</span> 与其他的输入 <span
-class="math inline">\(X\)</span> 以及过去的输出 <span
-class="math inline">\(Y_1\dots Y_{i-1}\)</span>
-相互独立。这正是“无记忆信道（Memoryless
-Channel）”的定义：当前输出仅依赖于当前输入。因此，仅当信道无记忆时，等式成立。</p>
-<p>2） <span class="math inline">\(\quad H(X^N \mid Y^N) \le
-\sum_{i=1}^N H(X_i \mid Y_i)\)</span></p>
-<p>证明<strong>（注意补充）</strong></p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig005.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p><strong>定义3.4 离散无记忆信道模型（DMC）及其N次拓展</strong></p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig006.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig007.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p><strong>定理3.4.1</strong> 对于离散无记忆信道，有：</p>
-<p><span class="math inline">\(I(X^N;Y^N)\le
-\sum_{i=1}^NI(X_i;Y_i)\)</span></p>
-<p>证明:P101.</p>
-<p>其信道容量 <span class="math inline">\(C^N=\max I(\vec X,\vec
-Y)=\max\sum I(X_i,Y_i)=\sum_{i=1}^N  C_i=NC\)</span>
-，这也是一般离散信道的拓展信道其信道容量的最大值。</p>
-<p><strong>定理3.4.2</strong> 对于无记忆信源： <span
-class="math inline">\(I(X^N;Y^N)\ge \sum_{i=1}^NI(X_i;Y_i)\)</span></p>
-<p>推论：对于无记忆信道和无记忆信源， <span
-class="math inline">\(I(X^N;Y^N)= \sum_{i=1}^NI(X_i;Y_i)\)</span></p>
-<p><strong>定义3.5 信道转移矩阵</strong></p>
-<p><span class="math display">\[\pi = \begin{bmatrix} \pi_{11} &amp;
-\pi_{12} &amp; \dots &amp; \pi_{1s^N} \\ \pi_{21} &amp; \pi_{22} &amp;
-\dots &amp; \pi_{2s^N} \\ \cdot &amp; \cdot &amp; \cdot &amp; \cdot \\
-\pi_{r^N1} &amp; \pi_{r^N2} &amp; \dots &amp; \pi_{r^Ns^N} \end{bmatrix}
-\\ \text{where} \\ \pi_{kh} = P(b_{h_1}b_{h_2}\dots b_{h_N} \mid
-a_{k_1}a_{k_2}\dots a_{k_N}) \\ = \prod_{i=1}^{N} P(b_{h_i} \mid
-a_{k_i})\]</span></p>
-<p>例如BSC（二元对称信道）的二次扩展信道</p>
-<p><span class="math display">\[\begin{bmatrix} \bar{p}^2 &amp; \bar{p}p
-&amp; p\bar{p} &amp; p^2 \\ \bar{p}p &amp; \bar{p}^2 &amp; p^2 &amp;
-p\bar{p} \\ p\bar{p} &amp; p^2 &amp; \bar{p}^2 &amp; \bar{p}p \\ p^2
-&amp; p\bar{p} &amp; \bar{p}p &amp; \bar{p}^2 \end{bmatrix}\]</span></p>
-<p><strong>定义3.6</strong> 先验概率，后验概率</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig008.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p><strong>定义3.5</strong> 信道容量</p>
-<p><span class="math inline">\(C=\max_{p(x_i)}I(X;Y)\)</span></p>
-<p>平均互信息I(X;Y)是信源分布p(x)的上凸函数，是信道传递概率p(y|x)的下凸函数。对于一个固定的信道，总存在一种信源，使传输每个符号平均获得的信息量I(X;Y)最大。
-信道容量C只与信道的统计特性p(y|x)有关，而与信源的分布p(x)无关。它是信道的特征参数，反应的是信道的最大的信息传输能力。</p>
-<p>含义：（1）给定信道时，对应各种信源分布，求取的最大平均互信息；（2）给定信道时，理论上能传输的最大信息量，表征信道传送信息的最大能力；</p>
-<p><strong>定义3.6</strong> 典型信道及其容量</p>
-<p><strong>3.6.1 二元对称信道</strong> <span
-class="math inline">\(C=1-H(q),q=p(y=0|x=0)\)</span></p>
-<p><strong>3.6.2 离散无噪声信道</strong> <span
-class="math inline">\(X=(x_1,...,x_n),Y=(y_1,...,y_n)\)</span></p>
-<ul>
-<li><p>一对一信道 $(m=n)$ $C=\{}max H(X)=\{}log n=\{}log m$
-（很简单，损失熵和噪声熵都为0）“=”在信源等概率时取到</p></li>
-<li><p>一对多信道 $(n&lt;m)$
-即信道矩阵每列只有一个非0元素，不全为0、1，同上（损失熵为0，噪声熵&gt;0）
-$C=\{}log n$</p></li>
-<li><p>确定信道（ $m&lt;n$ ）即信道矩阵每行只有一个元素1，其他均为0, $C
-=\{}log m$</p></li>
-<li><p>强对称离散信道（均匀信道）即 $n\{}times n$
-均匀阵，每个符号正确传输的概率为 $\{}bar p$ ，其余情况均为 $p/(n-1)$
-。直白点说吧！ $\{}boldsymbol{P} = \{}begin{bmatrix} \{}bar{p} &amp;
-\{}frac{p}{n-1} &amp; \{}dots &amp; \{}frac{p}{n-1} \{}\{}
-\{}frac{p}{n-1} &amp; \{}bar{p} &amp; \{}dots &amp; \{}frac{p}{n-1}
-\{}\{} \{}vdots &amp; \{}vdots &amp; \{}vdots &amp; \{}vdots \{}\{}
-\{}frac{p}{n-1} &amp; \{}frac{p}{n-1} &amp; \{}dots &amp; \{}bar{p}
-\{}end{bmatrix}$ ，其信道容量：</p></li>
-</ul>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig009.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig010.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>下面介绍一般性地求解离散信道容量的方法。这是很重要的，我相信它是适合考试的，而且也是有一定综合性的算法。</p>
-<p>求离散信道容量的问题可以归咎于：</p>
-<p><span class="math display">\[\begin{aligned}
-\text {find }p(a_i),i=1,2,3,...,n\\ \text{s.t. }\\\sum_{i=1}^np(a_i)=1
-\\I=\max I(X;Y)=C
-\end{aligned}\]</span></p>
-<p>有LaGrange乘子法：</p>
-<p><span class="math inline">\(\text{let }\phi =
-I(X;Y)-\lambda[\sum_{i=1}^np(a_i)-1]\)</span></p>
-<p>(...后续补充，见课本相应处)</p>
-<p><strong>数据处理定理：</strong></p>
-<p><strong>定义3.7 串联信道</strong></p>
-<p><strong>例如，信宿收到数据后再进行数据处理，数据处理系统可看成一种信道，它与前面传输数据的信道构成串联信道。</strong></p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig011.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>定理3.7.1 数据处理定理</p>
-<p><strong>当消息经过多级处理后，随着处理器数目的增多，输入消息与输出消息之间的平均互信息量趋于变小。即</strong></p>
-<p><span class="math display">\[\begin{aligned}
-I(X;Z)\le I(X;Y)\\I(X;Z)\le I(Y;Z)
-\end{aligned}\]</span></p>
-<p>证明略，见课本</p>
-<p>当信源与信道连接时，若信息传输率达到信道容量，则称此信源与信道达到<strong>匹配</strong>，否则，认为信道有剩余。</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig012.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p><strong>定义3.8</strong> 并联信道及其容量（P104，略）</p>
-<h1 id="第四章-波形信源及其信道">第四章 波形信源及其信道</h1>
-<p><strong>波形信源是一个随机过程，其信道即为波形信道。</strong></p>
-<p>我已经花了很大篇幅考虑随机过程用于描述信源的方法。</p>
-<p>现在，让我们直奔主题。</p>
-<p>定义4.1 连续信源的表示</p>
-<p><span class="math display">\[\begin{pmatrix}\mathbb R
-\\p(x)\end{pmatrix}\text{ where }\int_{\mathbb R}p(x)\text{d}x=
-1\]</span></p>
-<p>定义4.2 连续信源的熵</p>
-<p><span class="math inline">\(H_c(x)=-\int_R p(x)\log p(x)\text d
-x\)</span></p>
-<p>连续信源熵并不是实际信源输出的绝对熵；</p>
-<p>连续信源的绝对熵还有一项正的无限大量因为连续信源的可能取值数有无限多；连续信源熵已不能代表信源的平均不确定度，也不能代表连续信源输出的信息量。</p>
-<p>定义4.3 连续信源的联合熵和条件熵</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig013.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>经典连续信源的熵：</p>
-<ol>
-<li><p>均匀分布的连续信源的熵</p></li>
-<li><p>高斯分布的连续信源的熵</p></li>
-<li><p>指数分布的连续信源的熵</p></li>
-</ol>
-<p>性质4.3.1 可加性 <span
-class="math inline">\(H_c(XY)=H_c(X)+H_c(Y|X)\)</span></p>
-<p>Proof:从联合熵的定义式中用 <span
-class="math inline">\(p(xy)=p(x)p(y|x)\)</span> 可得。</p>
-<p>性质4.3.2 上凸性</p>
-<p>性质4.3.3 最大连续熵定理</p>
-<p>(1) 限峰值功率的最大熵定理 (2) 限平均功率的最大熵定理 (3)
-均值受限条件下的最大熵定理</p>
-<p>性质4.3.4 坐标变换后的差熵变换</p>
-<p>assume <span class="math inline">\(Y_i=f_i(X_1,...X_N)\)</span> ,the
-Jacobian determination of <span class="math inline">\(Y/X\)</span>
-is</p>
-<p><span class="math display">\[J(\frac YX)=\frac{\partial
-(Y_1...Y_N)}{\partial (X_1...X_N)}=  \left |\begin{array}{cccc}
-\frac{\partial f_1}{\partial X_1} &amp; \cdots &amp; \frac{\partial
-f_N}{\partial X_1}\\\vdots &amp;\vdots &amp; \vdots\\\frac{\partial
-f_1}{\partial X_N }&amp;\cdots&amp;\frac{\partial f_N}{\partial X_N}
-\end{array}\right|\]</span></p>
-<p><span class="math inline">\(\Rightarrow H_c(Y)=H_c(x)+E_x[\log \lvert
-J(\frac{Y}{X})\rvert]\)</span></p>
-<p>特别地，当 <span class="math inline">\(Y=AX\)</span> ,上式化为 <span
-class="math inline">\(J=\det(A)\)</span> , <span
-class="math inline">\(H_c(Y)=H_c(X)+\log|\det(A)|\)</span></p>
-<p>定义4.4 熵功率</p>
-<p>假定限定的平均功率为 <span class="math inline">\(P\)</span>
-,记某连续信源的熵为 <span class="math inline">\(H(X)\)</span>
-,则与它具有相同熵的高斯信源的平均功率 <span
-class="math inline">\(\overline{P}=\overline{\sigma_{X}^{2}}=\frac{1}{2\pi
-e}e^{2H(X)}\)</span> 称为熵功率； <span class="math inline">\(P \geq
-\overline{P}\)</span></p>
-<p>两者之间的差距反映了实际熵和最大熵（高斯熵）之间的距离。即信息变差或冗余的程度。</p>
-<p>具体表达式为：</p>
-<p><span class="math display">\[I_{p,q} = H_c[p(x), X] - H_c[q(x),
-X_{\bar{P}}] = \frac{1}{2} \log_2 2\pi e P - \frac{1}{2} \log_2 2\pi e
-\bar{P} = \frac{1}{2} \log_2 \frac{P}{\bar{P}}\]</span></p>
-<p>你可能感到疑惑，或者你沉迷于公式中以至于忘记疑惑：什么是一个“信息变差的程度”？</p>
-<p>在刚才的表达式中，我们用两个信源概率分布下熵的差定义为信息差。信源的概率分布函数转变，其信息量自然改变。<strong>信息变差可理解为在某些限制条件下，确切测定概率密度</strong>
-<span class="math inline">\(q(x)\)</span>
-<strong>所获得的信息量。</strong></p>
-<p><strong>定义4.5</strong> 连续信道的平均互信息</p>
-<p><span
-class="math inline">\(I(X;Y)=H(X_n)-H(X_n|Y_n)=H(X)-H(X|Y)\text{
-(why?)}\)</span></p>
-<p>连续信道的信息传输率 <span
-class="math inline">\(R=I(X;Y)\)</span></p>
-<p>性质4.5.1 平均互信息的非负性</p>
-<p>性质4.5.2 信息不增性</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig014.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>定义4.6 连续信道的信道容量</p>
-<p>类似离散信道，定义 <span
-class="math inline">\(C=\max_{p(x)}\{I(X;Y)\}\)</span></p>
-<p>这一般是很难算出来的。我们考虑最简单的加性连续信道，噪声为连续随机变量
-<span class="math inline">\(N\)</span> ，与 <span
-class="math inline">\(X\)</span> 统计独立，即 <span
-class="math inline">\(Y=X+N\)</span></p>
-<p>性质4.6.1 连续加性信道的信道容量。此时，</p>
-<p><span class="math display">\[\begin{aligned}
-p(xy)=p(xn)\vert J(\frac{(x,n)}{(x,y)})\vert=p(xn)\\
-p(y|x)=\frac{p(xy)}{p(x)}=\frac{p(xn)}{p(x)}=\frac{p(x)p(n)}{p(x)}=p(n)
-\end{aligned}\]</span></p>
-<p><span class="math display">\[\begin{aligned}
-\text{ } \text{ } \text{ } \text{ } \text{ } \text{ }
-H_c(Y|X)\\=-\iint_{XY}p(x)p(y|x)\log p(y|x)\text d x\text
-dy\\=-\iint_{XN}p(x)\cdot p(n)\log p(n)dxdn\\=-\int_N p(n)\log
-p(n)dn\{\int_Xp(x)dx\}\\=-\int_N p(n)\log p(n)dn=H_c(N)
-\end{aligned}\]</span></p>
-<p>对于加性连续信道，其容量</p>
-<p><span
-class="math inline">\(C=\max\{I(X;Y)\}=\max_{p(x)}\{H_c(Y)\}-H_c(N)\)</span></p>
-<p>加性连续信道容量取决于噪声N（即信道）的统计特性和输入随机变量X所受的限制条件。</p>
-<p>其中，有一种常见信道即</p>
-<p><strong>定义4.7 高斯加性连续信道（AWGN）</strong></p>
-<p>颤抖吧！你们将在这里见到香农公式最常见的形态。</p>
-<p>在加性连续信道的基础上，</p>
-<p><span class="math display">\[\text{let
-}p(y|x)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp[\frac{-(y-x)^2}{2\sigma^2}]=\frac{1}{\sqrt{2\pi\sigma^2}}\exp[\frac{-n^2}{2\sigma^2}]=p(n)\]</span></p>
-<p>又由性质4.6.1，</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig015.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p><strong>定理4.7.1 AWGN香农公式</strong></p>
-<p><span class="math inline">\(C=W\log(1+\frac{P_X}{N_0W}) \text{ ,for
-Additive White Gaussian Noise}\)</span></p>
-<p>上式中， <span class="math inline">\(W\)</span> 带宽， <span
-class="math inline">\(P_X\)</span> 发送信号 X 的平均功率， <span
-class="math inline">\(N_0\)</span>
-噪声的<strong>单边功率谱密度.</strong></p>
-<p>推论4.7.1.1 香农限</p>
-<p><strong>当需信道频带宽度不受限制时，实现极限信息传输率所需最低的信噪比是-1.6dB（证明略）</strong></p>
-<h1 id="第五章-无失真信源编码定理">第五章 无失真信源编码定理</h1>
-<p>我们将要讨论信源编码。信源编码的目的是实现无差错的数字编码，以达到无失真传输。</p>
-<p>定义5.1
-信源编码。信源编码由编码器完成，离散信源输出的信息是由一个个离散符号组成的随机序列
-<span
-class="math inline">\(X=(X_1X_2...X_L),X_l\in\{x_1,x_2,...,x_n\}\)</span>
-,信源编码是将信源输出的随机符号序列变成码序列 <span
-class="math inline">\(Y=(Y_1Y_2...Y_K),y_k\in\{y_1,y_2,...,y_m\}\)</span></p>
-<p>编码器的输入是信源符号，输出为编码符号，本质上是从心愿符号到码符号的一一映射。</p>
-<p>一些其他定义：</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig016.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>性质5.1.1 若等长码是非奇异码，则它的任意有限长N次扩展码一定也
-是非奇异码，等长非奇异码是唯一可译码。 性质5.1.2
-若对信源S的N次拓展信源进行等长编码，择信源符号集必须满足 <span
-class="math inline">\(q^ N\le r^l,\text{q for the number of symbols,l
-for code length. }\)</span></p>
-<p>或者等价表示为 <span class="math inline">\(\frac{l}{N}\ge\frac{\lg
-q}{\lg r}\)</span>例如：英文电报有32个符号（26个英文字母加上6个字符），
-即q=32。若r=2,N=1（即对信源S的逐个符号进行二元 编码），可得： <span
-class="math inline">\(l\ge N\frac{\lg q}{\lg r}=\lg 32
-=5\)</span><strong>定理5.1.1 等长编码定理。</strong></p>
-<p>设离散无记忆信源的信源熵 <span class="math inline">\(H(S)\)</span>
-，对长度 <span class="math inline">\(N\)</span>
-的信源符号序列进行等长编码，设码字从 <span
-class="math inline">\(r\)</span> 个符号的符号集合中选取 <span
-class="math inline">\(l\)</span> 个码元组成。 <span
-class="math inline">\(\forall \epsilon&gt; 0\)</span>
-，译码误差可以任意小的条件为 <span
-class="math inline">\(\frac{l}{N}\ge\frac{H(S)+\epsilon}{\log_2
-r}\)</span></p>
-<p>这个式子怎么理解呢？实际上我们已经知道熵具有极值： <span
-class="math inline">\(H(S)\le \log q\)</span>
-,所以我们知道性质5.1.2的要求更强，儿定理5.1.1的结论更强。</p>
-<p>物理意义：只要码字传输的信息量大于信源携带的信息量
-，总可实现几乎无失真编码</p>
-<p>为了引入这个定理的证明，我们定义</p>
-<p><strong>定义5.2 典型序列。</strong>令 <span
-class="math inline">\(H(S)\)</span> 为一个离散无记忆信源的熵，</p>
-<p><span
-class="math inline">\(A_\epsilon^{(L)}(S)=\{u^L:|-\frac{1}{L}\log_2
-p(s^L)-H(S)|\},\text{where }s^L\in S^L\)</span> 称为信源输出长度为L的
-<span class="math inline">\(\epsilon\)</span> 典型列集合。</p>
-<p><strong>性质5.2.1渐近等分</strong></p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig017.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>下面对等长信源编码定理给出证明：对典型序列 <span
-class="math inline">\(-\frac{1}{n}\log_2 p(x_1,x_2,...x_n)\approx
-H(X)\)</span> 其数量约为 <span class="math inline">\(2^{NH(S)}\)</span>
-个，仅对于典型序列编码，可以证明误码率 <span
-class="math inline">\(P_E\)</span>
-满足渐进等分性质：（你可以理解为一种类似中心极限定理的存在：即<strong>当序列长度
-n 足够大时，一个随机序列“不是典型序列”的概率的上界会趋近于
-0。</strong>）</p>
-<p><span class="math display">\[P_E\le\text{P}\{\text{not
-typical}\}=\text{P}\{|\frac{1}{n}I(x_1,...,x_n)|&gt;\epsilon\}=\text{P}\{|I-nH(X)|^2&gt;
-n^2\epsilon^2\}\]</span></p>
-<p>对于非负随机变量 <span
-class="math inline">\(Y\text{，}P(Y&gt;a)\le\frac{E(Y)}{a},\text{ here
-let }Y=|I-nH(X)|^2,a=n^2\epsilon^2(\text{ Markov&#39;s
-ineq.}),\)</span></p>
-<p><span class="math inline">\(\text{right}\le\frac{\mathbb
-E[|I(x_1,x_2,...,x_n)-nH(X)|^2]}{n^2\epsilon^2}\)</span>序列的自信息量是各个变量自信息量的和：
-<span class="math inline">\(I(x_1,x_2,...,x_n)=\sum_{i=1}^n
-I(x_i)\)</span></p>
-<p>同时 <span class="math inline">\(nH(X)=\sum_{i=1}^n H(X)\)</span></p>
-<p>对于独立同分布， <span class="math inline">\(|I(x_i)-H(X)|\)</span>
-彼此相互独立，均值为0.在求平方的期望时，交叉项的期望为0，只剩下各项的方差/平方期望的和，共n项，故上式
-<span class="math inline">\(\text{...}=\frac{\mathbb
-E[|I(x_1)-H(X)|^2]n}{n^2\epsilon^2}\)</span></p>
-<p>仅对典型序列编码， <span
-class="math inline">\(P_E\le\frac{D[I(S)]}{N\epsilon
-^2},D[I(S)]\text{为平均自信息的方差。}\)</span></p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig018.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig019.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>定义5.3 编码效率 <span class="math inline">\(\eta =
-\frac{H(S)}{\frac{l}{N}\log_2 r}\le 1\)</span>
-最佳编码为：编码时对无限长的信源符号进行统一编码（ <span
-class="math inline">\(N\to \infty\)</span> ），此时 <span
-class="math inline">\(1-\eta\)</span> 可以任意小</p>
-<p><strong>推广：</strong>定长编码定理是在平稳无记忆离散信源的条
-件下论证的，但它同样适用于平稳有记忆信源，只
-是要求有记忆信源的极限熵和极限方差存在即可。
-对于平稳有记忆信源，定理中的熵应改为极限熵。</p>
-<p>推论5.1.1.1平稳有记忆信源，若极限熵和极限方差存在，则应当满足 <span
-class="math inline">\(\frac{l}{N} \ge\frac{H_\infty (S)+\epsilon}{\log
-r}\)</span> <strong>一道计算题：</strong></p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig020.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>下面讨论变长编码。</p>
-<p>不等长编码的优越性是总体上减少码字的长度。 不等长编码的特殊问题
-：</p>
-<p><strong>唯一可译性，或者叫做可识别性。</strong>对于一个码，如果存在一种译码方法，使任意若干个码字所组成的字母串只能
-唯一地被翻译成这几个码字所对应的事件序列。这个码就被称为是唯一可译的</p>
-<p><strong>平均码字长度。</strong>设信源随机变量 <span
-class="math inline">\(U\)</span> 的概率分布 为 <span
-class="math inline">\(\{a_k,p(a_k),k=1,...,K\}\)</span> 事件 <span
-class="math inline">\(a_k\)</span> 对应的码字长度 为 <span
-class="math inline">\(n_k\)</span> ，则平均码字长度为 <span
-class="math inline">\(\bar n =\sum n_k p(a_k)\)</span>
-希望越小越好。</p>
-<p><strong>实时译码和（码字资源）容量限制。</strong></p>
-<p>定义5.4 逗点码和异字头码。</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig021.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig022.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>这里我花了一些时间理解。实际上，什么样的码是唯一可译码的呢？</p>
-<p>定义5.5
-唯一可译码。如果任意两个不同的信源符号序列，编码后拼接得到的码流都<strong>不相同</strong>；或者说，任意一个合法的码流只有<strong>唯一一种</strong>切分方式还原成信源序列，这种编码就叫<strong>唯一可译码</strong>。</p>
-<p>简单的排查方式：1.首先看是否为逗点或异字头码（充分，用于判定）2.其次排查Kraft-McMillan
-不等式。3.使用Sardinas-Patterson算法严格判定。我们会在后续进行详细讲解。</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig023.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>为了引入Kraft’s
-Ineq.，我们首先得理解树状数据结构。（此处不做赘述，在数据结构课程已经被折磨过。）</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig024.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig025.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>下面引入</p>
-<p><strong>定理5.5.1 Kraft’s Ineq.</strong></p>
-<p><span class="math inline">\(m\)</span> 元码元长度为 <span
-class="math inline">\(k_i\)</span> 的异前置码存在，当且仅当 <span
-class="math inline">\(\sum_{i=1}^n m^{-k_i}\le 1.\)</span></p>
-<p><strong>证明（<span class="math inline">\(m\)</span>
-叉树展开法）：</strong></p>
-<p><strong>必要性（<span
-class="math inline">\(\Longrightarrow\)</span>）：</strong>设存在码长为
-<span class="math inline">\(k_1,\dots,k_n\)</span> 的 <span
-class="math inline">\(m\)</span> 元异前置码，令 <span
-class="math inline">\(K=\max_i k_i\)</span>。构造深度为 <span
-class="math inline">\(K\)</span> 的满 <span
-class="math inline">\(m\)</span> 叉树，叶子总数为 <span
-class="math inline">\(m^K\)</span>。由于是异前置码，各码字互不为前缀，对应节点互不为祖先与后代，因此向下展开到深度
-<span class="math inline">\(K\)</span> 的叶子集合两两不交。长度为 <span
-class="math inline">\(k_i\)</span> 的码字占据 <span
-class="math inline">\(m^{K-k_i}\)</span> 个叶子，故 <span
-class="math display">\[\sum_{i=1}^{n} m^{K-k_i}\le m^K.\]</span>
-两边同除以 <span class="math inline">\(m^K\)</span>，得 <span
-class="math display">\[\sum_{i=1}^{n} m^{-k_i}\le 1.\]</span></p>
-<p><strong>充分性（<span
-class="math inline">\(\Longleftarrow\)</span>）：</strong>设 <span
-class="math inline">\(\sum_{i=1}^{n} m^{-k_i}\le
-1\)</span>，并将码长排序为 <span class="math inline">\(k_1\le
-k_2\le\dots\le k_n\)</span>。在满 <span class="math inline">\(m\)</span>
-叉树中依次选节点：对第 <span class="math inline">\(i\)</span> 个码字，前
-<span class="math inline">\(i-1\)</span> 个码字在深度 <span
-class="math inline">\(k_i\)</span> 处共占 <span
-class="math inline">\(\sum_{j=1}^{i-1}m^{k_i-k_j}\)</span> 个节点。深度
-<span class="math inline">\(k_i\)</span> 的剩余可用节点数为 <span
-class="math display">\[m^{k_i}-\sum_{j=1}^{i-1}m^{k_i-k_j}=m^{k_i}\left(1-\sum_{j=1}^{i-1}m^{-k_j}\right).\]</span>
-由条件及 <span class="math inline">\(m^{-k_i}&gt;0\)</span>，有 <span
-class="math inline">\(1-\sum_{j=1}^{i-1}m^{-k_j}\ge
-m^{-k_i}\)</span>，从而剩余节点数 <span class="math inline">\(\ge
-m^{k_i}\cdot m^{-k_i}=1\)</span>。故深度 <span
-class="math inline">\(k_i\)</span> 处至少存在一个可用节点，选作第 <span
-class="math inline">\(i\)</span> 个码字并删去其后代。依次构造至 <span
-class="math inline">\(i=n\)</span>，即得异前置码。</p>
-<p>满足克拉夫特不等式，不一定唯一可译。</p>
-<p>例题：</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig026.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig027.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig028.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p><strong>定理5.6 变长编码定理。</strong></p>
-<p>对离散无记忆信源 <span class="math inline">\(S\)</span>
-，设平均符号熵 <span class="math inline">\(H(S)\)</span> .有 <span
-class="math inline">\(r\)</span>
-个码元的码符号集，一定存在一种无失真编码方法，其码字的平均长度满足</p>
-<p><span class="math inline">\(\frac{H(S)}{\log_2 r} \le \overline{L}
-&lt; 1 + \frac{H(S)}{\log_2 r}\)</span>证明方法：</p>
-<p>下界——</p>
-<p><span class="math display">\[\begin{aligned}
-H(S)-\bar L\log r =-\sum_{i=1}^q P(s_i)\log P(s_i)-\log r\sum_{i=1}^q
-P(s_i)l_i\\=\sum_{i=1}^q P(s_i)\log
-\frac{r^{-l_i}}{P(s_i)}\le\log(\sum_{i=1}^qP(s_i)\frac{r^{-l_i}}{P(s_i)})=\log(\sum_{i=1}^qr^{-l_i})\le\log
-1=0
-\end{aligned}\]</span></p>
-<p>上界——</p>
-<p>构造一个唯一可译码：</p>
-<p><span class="math display">\[\begin{aligned} &amp;\text{\text{令} }
-l_i = \left\lceil \log_r \frac{1}{P(s_i)} \right\rceil
-\text{\text{，则}} \\ &amp;\quad \sum_{i} r^{-l_i} \le \sum_{i}
-r^{-\log_r \frac{1}{P(s_i)}} = 1 \\ &amp;\text{\text{因} } \{l_i\}
-\text{ \text{满足克拉夫特不等式，故存在码长为} } \{l_i\} \text{
-\text{的唯一可译码。对于该唯一可译码，显然有}} \\ &amp;\quad
-\overline{L} = \sum_{i} P(s_i)l_i \le \sum_{i} P(s_i)\left(\log_r
-\frac{1}{P(s_i)} + 1\right) = \frac{H(S)}{\log r} + 1
-\end{aligned}\]</span></p>
-<p>推论5.6.1 多符号情况</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig029.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig030.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig031.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>定理5.7 Shannon’s 1st Theorom.</p>
-<p>设 <span class="math inline">\(S^N\)</span> 为 <span
-class="math inline">\(q\)</span> 元离散无记忆信源 <span
-class="math inline">\(S\)</span> 的 <span
-class="math inline">\(N\)</span> 次拓展信源。若 <span
-class="math inline">\(X=\{x_1,...,x_r\}\)</span>
-是对扩展信源进行编码的码符号集，则总可以找到一种编码方法构成唯一可译码，使得信源
-<span class="math inline">\(S\)</span>
-中的每一个符号所需的平均编码长度满足 <span
-class="math inline">\(\frac{H(S)}{\log_2 r}+\frac{1}{N}&gt;\frac{\bar
-L_N}{N}\ge\frac{H(S)}{\log_2 r}\)</span></p>
-<h1 id="第六章-有噪声信道编码定理">第六章 有噪声信道编码定理</h1>
-<p>上一章节的主要内容有两条：</p>
-<p>等长信源编码定理：离散无记忆信源，当 <span
-class="math inline">\(\frac{l}{N}\ge\frac{H(X)+\epsilon}{\log
-r}\)</span> , <span class="math inline">\(N\)</span>
-足够大时，可以使得译码差错任意小</p>
-<p>变长信源编码定理：离散无记忆信源，一定存在一种无失真编码，其平均码长
-<span class="math inline">\(1+\frac{H(S)}{\log_2 r}&gt;\bar
-L\ge\frac{H(S)}{\log_2 r}\)</span></p>
-<p>我们最后给出了Shannon的第一定理。这一章，我们讨论的问题是：一般信道存在噪声和干扰，那么在有噪信道中进行无错
-传输可以达到的最大信息传输率是多少呢？这个问题的答案被称为香农第二定理。</p>
-<p>定义6.1 译码准则。</p>
-<p>译码准则就是一个输出符号集到输入符号集的函数。即 <span
-class="math inline">\(F(b_j)=a_i\)</span></p>
-<p>译码准则设计的自然依据就是：使得平均错误概率最小。为了设计这样的译码准则，我们首先介绍</p>
-<p>定义6.2 错误概率——误码率</p>
-<p><span class="math inline">\(P(e|b_j)=1-P(F(b_j)|b_j)\)</span></p>
-<p>平均误码率 <span
-class="math inline">\(P_e=\sum_{j=1}^sp(b_j)(1-P(F(b_j)|b_j))\)</span></p>
-<p>为了让误码率最小，先让要在收到一个符号以后译成具有最大后验概率的
-那个输入符号。这种译码准则称为“最大后验概率准则”
-或“最小错误概率准则”。此时译码函数 <span
-class="math inline">\(F(b_j)=a_j^*\)</span> 满足 <span
-class="math inline">\(P(a^*_j|b_j)\ge P(a_i|b_j),a_i\ne a_j^*\)</span>
-根绝Bayers定律，上式可以写作 <span class="math inline">\(\frac{P(b_j
-\mid a_j^*)P(a_j^*)}{P(b_j)} \ge \frac{P(b_j \mid
-a_i)P(a_i)}{P(b_j)}\)</span>当信源等概率分布，上式写为 <span
-class="math inline">\(P(b_j \mid a_j^*)\ge P(b_j \mid a_i)\)</span>
-这称为最大似然译码准则，方法是收到一个 <span
-class="math inline">\(b_j\)</span>后，在信道矩阵的第j列，选择最大的值所对应的输入符号作为
-译码输出</p>
-<p>平均错误译码概率为：</p>
-<p><span class="math display">\[\begin{aligned} P_E &amp;= \sum_j
-P(b_j)P(e \mid b_j) = \sum_j \left[1 - P(F(b_j) \mid b_j)\right]P(b_j)
-\\ &amp;= 1 - \sum_j P(F(b_j), b_j) = \sum_{i,j} P(a_i, b_j) - \sum_j
-P(F(b_j), b_j) \\ &amp;= \sum_{i,j} P(a_i, b_j) - \sum_j P(a_j^*, b_j) =
-\sum_{j, i: a_i \neq a_j^*} P(a_i, b_j) \end{aligned}\]</span></p>
-<p>例题：</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig032.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>由上述讨论可以知道，平均错误概率和译码规则有关。我们给出费诺不等式：</p>
-<p><strong>定理6.1.1
-费诺不等式：信道疑义度与平均错误概率的关系。</strong> <span
-class="math inline">\(H(X\mid Y)\le H(P_E)+P_E\log(r-1)\)</span></p>
-<p>Proof:</p>
-<p><span class="math display">\[\begin{aligned} \quad &amp; H(P_E) +
-P_E\log(r-1) = P_E\log\frac{1}{P_E} + (1-P_E)\log\frac{1}{1-P_E} +
-P_E\log(r-1) \\ &amp;= \sum_{j,i: a_i \neq a_j^*} p(a_i,
-b_j)\log\frac{r-1}{P_E} + \sum_j p(a_j^*, b_j)\log\frac{1-P_E}{P_E}
-\\[1ex] \text{\text{条件熵}}\quad &amp; H(X \mid Y) = \sum_{i,j} p(a_i,
-b_j)\log\frac{1}{p(a_i \mid b_j)} \\ &amp;= \sum_{j,i: a_i \neq a_j^*}
-p(a_i, b_j)\log\frac{1}{p(a_i \mid b_j)} + \sum_j p(a_j^*,
-b_j)\log\frac{1}{p(a_j^* \mid b_j)} \\[1ex] \text{\text{故有}}\quad
-&amp; H(X \mid Y) - H(P_E) - P_E\log(r-1) \\ &amp;= \sum_{j,i: a_i \neq
-a_j^*} p(a_i, b_j)\log\frac{P_E}{(r-1)p(a_i \mid b_j)} + \sum_j p(a_j^*,
-b_j)\log\frac{1-P_E}{p(a_j^* \mid b_j)} \\[1ex]
-\text{\text{应用不等式}}\quad &amp; \log x \le x - 1 \quad
-\text{\text{得}} \\ &amp; H(X \mid Y) - H(P_E) - P_E\log(r-1) \\
-&amp;\le \sum_{j,i: a_i \neq a_j^*} p(a_i,
-b_j)\left[\frac{P_E}{(r-1)p(a_i \mid b_j)} - 1\right] + \sum_j p(a_j^*,
-b_j)\left[\frac{1-P_E}{p(a_j^* \mid b_j)} - 1\right] \\ &amp;=
-\frac{P_E}{r-1}\sum_{j,i: a_i \neq a_j^*} p(b_j) - \sum_{j,i: a_i \neq
-a_j^*} p(a_i, b_j) + (1-P_E)\sum_j p(b_j) - \sum_j p(a_j^*, b_j) \\
-&amp;= P_E - P_E + (1-P_E) - (1-P_E) = 0 \quad
-\text{\text{移项证得费诺不等式}} \end{aligned}\]</span></p>
-<p>这个证明看了半天懵懵懂懂的。。。</p>
-<p>我们直接从结论出发，看看费诺不等式的物理意义。收到Y后产生的对X的平均不确定性分为两个部分。</p>
-<p>（1）是否产生 <span class="math inline">\(P_E\)</span> 错误的不确定性
-<span class="math inline">\(H(P_E)\)</span></p>
-<p>（2）输入符号发送而产生的最大不确定性 <span
-class="math inline">\(P_E\log(r-1)\)</span></p>
-<p><span class="math display">\[\begin{aligned} H(X \mid Y) &amp;\le
-H(X, E \mid Y) = H(E \mid Y) + H(X \mid E, Y) \\ &amp;= H(E \mid Y) +
-P_E H(X \mid E=1, Y) + (1-P_E)H(X \mid E=0, Y) \\ &amp;\le H(E) + P_E
-\log(|X|-1) + (1-P_E)\cdot 0 \end{aligned}\]</span></p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig033.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>下面讨论如何通过编码方法来降低错误概率。不妨考虑一个二元对称信道
-<span class="math inline">\(\{0,1\}\to\{0,1\},p=0.01,\bar p
-=0.99\)</span></p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig034.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>设输入等概率。如何提高信道传输的正确率呢？可以尝试用下面的方法</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig035.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>此时译码端采用择多译码，即根据接受序列中0和1谁多进行判断。这种编码可以纠正码字中的一位码元出错。</p>
-<p>重复的次数 <span class="math inline">\(n\)</span> 很大时，可以使得
-<span class="math inline">\(P_E\)</span>
-很小，但信息传输率却很低。。利用简单重复编码来减少平均错误概率是以降低信
-39 息传输率R作为代价的,即“牺牲有效性，换取可靠性” 。信息传输率 <span
-class="math inline">\(R={\log M\over n}\)</span>
-.这其实就像通信原理里面学的纠错码，例如7，4-汉明码或循环码这些。</p>
-<p>还存在另外一个问题，M=4时，有70种选取方法，而选取方法不同，错误率也不同。我们比较下面两种选取方法：</p>
-<p>第一种： 000 011 101 110</p>
-<p>第二种： 000 001 010 100</p>
-<p>可以计算得第一种方法的错误率为 <span class="math inline">\(2\times
-10^{-2}\)</span></p>
-<p>第二种方法的错误率为 <span class="math inline">\(2.28\times
-10^{-2}\)</span></p>
-<p>第一种方法好：在第一种方法中，如果000有一位出错，就可以判定出错了；而在第二种方法中，如果000中任何一位出错，就变成了其他的合法的码字，无法判断是否出错。原因是，第二种方法中，码字之间太“象”了，或者说太“近”了。</p>
-<p>我们再讨论一个例子。</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig036.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>（所谓最大似然译码准则，就是：比较接收码和可用码组的各个码的Hamming
-distance（定义6.2），选择相同位数最多的可用码作为译码结果。）</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig037.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>我们当然可以用通信原理刚刚考完（是笔者刚刚考完）的知识看看这里。对于输入序列，其信息位为
-<span class="math inline">\((a_1,a_2)\)</span>
-，显然它是一个（5，2）线性分组码。容易写出其监督矩阵</p>
-<p><span class="math display">\[H=\begin{bmatrix} 1 &amp; 1 &amp; 1
-&amp; 0 &amp; 0\\ 1 &amp; 0 &amp; 0 &amp; 1 &amp; 0\\ 1 &amp; 1 &amp; 0
-&amp; 0 &amp; 1 \end{bmatrix}\]</span></p>
-<p>，生成矩阵</p>
-<p><span class="math display">\[G=\begin{bmatrix} 1 &amp; 0 &amp; 1
-&amp; 1 &amp; 1\\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1
-\end{bmatrix}\]</span></p>
-<p>根据汉明距离和纠错检错的关系<span class="math inline">\(d_{min}\ge
-e+1,d_{min}\ge 2t+1,d_{min}\ge e+t+1.\)</span> 当然它可以纠错2位。</p>
-<p>然而在这份笔记中我还没有介绍</p>
-<p>定义6.2 Hamming Distance。</p>
-<p>对于一个CodeBook中任意两个码字 <span
-class="math inline">\(\alpha,\beta\)</span> ，定义 <span
-class="math inline">\(D(\alpha,\beta)=\sum_{k=1}^n \alpha_k
-+\beta_k\)</span>
-,其中下标k标识第k位。注意这个加法是在伽罗瓦域内定义的，对于n元码，其对应在
-<span class="math inline">\(\text{GF}(q)\)</span> 上。对于二元码， <span
-class="math inline">\(\text{GF}(2)\)</span>
-上的加法为异或（模2加），上式化为 <span
-class="math inline">\(D(\alpha,\beta)=\sum_{k=1}^n \alpha_k
-\oplus\beta_k\)</span></p>
-<p>显然 <span class="math inline">\(d_{min}\uparrow
-,P_E\downarrow\)</span></p>
-<p>关于Galois Fields，(13 封私信) 信道编码系列(三)：伽罗华域(Galois
-Fields) - 知乎这篇文字讲的比较详细。</p>
-<p>定义6.3 最小距离译码准则。它等价于最大似然译码准则，
-也就是收到一个码字后，把它译成与它汉明距离最近的输入码字，这样可以使平均错误率最小。</p>
-<p>定理6.4 Shannon’s 2nd Theorom.有噪信道编码定理。</p>
-<p>表述：设有离散无记忆信道其信道容量 <span
-class="math inline">\(C\)</span> .当信息传输率 <span
-class="math inline">\(R={\log_2 M\over
-n}(M:\text{消息数量，}n\text{：码长})\)</span> 满足 <span
-class="math inline">\(R&lt; C\)</span> ，只要码长 <span
-class="math inline">\(n\)</span> 足够长，总可以在输入 <span
-class="math inline">\(X^n\)</span> 符号集中找到 <span
-class="math inline">\(M=2^{nR}\)</span>个码字组成的一组码和对应的译码准则，使得输出端的平均译码错误概率
-<span class="math inline">\(P_E\to0\)</span> ，可以任意小。</p>
-<p>Proof：略。</p>
-<p>逆定理：</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig038.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig039.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>定理6.5 对于AWGN带限信号，设噪声功率为 <span
-class="math inline">\(P_n\)</span> ，带宽为 <span
-class="math inline">\(W\)</span> ，信号平均功率受限为 <span
-class="math inline">\(P_s\)</span> ，则：</p>
-<p>（1）当 <span class="math inline">\(R\le
-C=W\log_2(1+\frac{P_s}{P_n})\)</span>
-，总可以找到一种信道编码在信道中以信息传输率 <span
-class="math inline">\(R\)</span> 传输信息，使得平均错误概率任意小。</p>
-<p>（2）当 <span class="math inline">\(R&gt; C\)</span>
-找不到任何信道编码可以在信道中以 <span class="math inline">\(R\)</span>
-传输信息，而使平均错误概率任意小。</p>
-<p>对于离散无记忆信道， <span class="math inline">\(P_E\)</span>
-趋于零的速度是与码长n成指数关系，即当 <span class="math inline">\(R&lt;
-C\)</span> 时，平均错误概率为 <span class="math inline">\(P_E\le
-\text{exp}[-nE_r(R)]\)</span> ,其中 <span
-class="math inline">\(E_r(R)\)</span> 为随机编码函数。</p>
-<div class="minipage">
-<p><img src="../assets/notes/information-theory/fig040.jpg" style="width:82.0%;height:50.0%"
-alt="image" /></p>
-</div>
-<p>定理6.6 联合信源信道编码定理。</p>
-<p><strong>（信源—信道编码定理）</strong> 若 <span
-class="math inline">\(S^n = (S_1, S_2, \cdots, S_n)\)</span>
-是有限符号集的随机序列并满足渐进分割性（APE），且 信源S极限熵 <span
-class="math inline">\(H_\infty &lt; C\)</span> ，则存在信源-信道编码，其
-<span class="math inline">\(P_E \to 0\)</span> 。
-反之，对于任意平稳随机序列，若极限熵 <span
-class="math inline">\(H_\infty &gt; C\)</span>，
-则错误概率远离零，即不可能在信道中以任意小的错误概率发送这随机序列。</p>
-<h1 id="第七章-保真度准则下的信源编码">第七章
-保真度准则下的信源编码</h1>
-<p>定义7.1 失真度的测量：失真度。</p>
-<p>设信源变量 <span class="math inline">\(U_r\)</span> 其概率分布为
-<span class="math inline">\(P(u_i)\)</span> ，接收端变量为 <span
-class="math inline">\(V\)</span> 。对于一对 <span
-class="math inline">\((u_i,v_j)\)</span> ,我们定义非负的 <span
-class="math inline">\(d(u_i,v_j)\)</span>
-为单个符号的失真度，用来表征信源发出一个符号 <span
-class="math inline">\(u_i\)</span> 而在接收端再现成 <span
-class="math inline">\(v_j\)</span> 所引起的误差或失真。可以将
-所有失真函数排列成</p>
-<p><span class="math display">\[D = \begin{bmatrix} d(u_1, v_1) &amp;
-d(u_1, v_2) &amp; \dots &amp; d(u_1, v_s) \\ d(u_2, v_1) &amp; d(u_2,
-v_2) &amp; \dots &amp; d(u_2, v_s) \\ \dots \\ d(u_r, v_1) &amp; d(u_r,
-v_2) &amp; \dots &amp; d(u_r, v_s) \end{bmatrix}\]</span></p>
-<p>，称为失真矩阵。</p>
-<p>失真函数是失真度的单调增函数。特别地，对离散信源 <span
-class="math inline">\((r=s)\)</span> 定义汉明失真为</p>
-<p><span
-class="math display">\[d(u_i,v_j)=\begin{cases}0,u_i=v_j\\1,u_i\ne
-v_j\end{cases}.\]</span></p>
-<p>失真矩阵为</p>
-<p><span class="math display">\[D = \begin{bmatrix} 0 &amp; 1 &amp;
-\dots &amp; 1 \\ 1 &amp; 0 &amp; \dots &amp; 1 \\ \dots \\ 1 &amp; 1
-&amp; \dots &amp; 0 \end{bmatrix}\]</span></p>
-<p>对删除信源，接收变量大于信源变量的情况，定义单个符号失真函数为</p>
-<p><span class="math display">\[d(u_i,v_j)=\begin{cases}1,i\ne
-j(\text{except }j = s\text{ cases})\\0,i=j\\1/2,j=s(\text{for all
-}i)\end{cases}\]</span></p>
-<p>对对称信源 <span class="math inline">\(r=s\)</span>，定义 <span
-class="math inline">\(d=(v_j-u_i)^2\)</span> ...</p>
-<p><strong>定义7.2 平均失真度</strong> <span
-class="math display">\[\bar{D}=\sum_{U,V}P(u,v)d(u,v)=\sum_{i=1}^{r}\sum_{j=1}^{s}P(u_i)P(v_j\mid
-u_i)d(u_i,v_j)=E[d(u_i,v_j)].\]</span></p>
-<p><strong>定义7.3 保真度准则</strong> 给定 <span
-class="math inline">\(D\)</span>，要求 <span class="math inline">\(\bar
-D\le D\)</span>。对 <span class="math inline">\(N\)</span>
-维信源序列，要求 <span class="math inline">\(\bar D(N)\le
-ND\)</span>。</p>
-<p>凡满足保真度准则的这些试验信道称为D失真许可的试
-验信道。把所有D失真许可的试验信道组成一个集合，用符号 <span
-class="math inline">\(B_D\)</span> 表示。</p>
-<p>当信源和失真函数给定后，我们总希望在满足保真度准
-则下寻找再现信源消息所必须获得的最低平均信息量，即寻
-找平均互信息的最小值。</p>
-<p>定义7.4 信息率失真函数。</p>
-<p><span class="math inline">\(I(U;V)\)</span> 是 <span
-class="math inline">\(P(v_j|u_i)\)</span> 的U型凸函数。故总可以在 <span
-class="math inline">\(B_D\)</span> 中找到某试验信道，使得 <span
-class="math inline">\(R=I(U;V)\)</span>
-达到最小值。这个最小值为率失真函数 <span
-class="math inline">\(R_D=\min_{B_D}\{I(U;V)\}\)</span> 。其物理意义是在
-<span class="math inline">\(\bar D\le D\)</span>
-的前提下，信宿必须获得的平均信息量的最小值，是信源必须输出的最小信息率。引入R(D)，是为了解决在允许失真度D条件下，信源编码
-到底能压缩到什么程度的问题，它给出了保真度条件下信源
-信息率可被压缩的最低限度。</p>
-<p><strong>信息率失真函数的性质</strong></p>
-<p><strong>性质7.4.1（有界性）</strong> <span
-class="math inline">\(R(D)\)</span> 的定义域为 <span
-class="math inline">\([D_{\min},D_{\max}]\)</span>，其中 <span
-class="math display">\[D_{\min}=\min_{u_i,v_j}d(u_i,v_j),\qquad
-D_{\max}=\min_{v_j}\sum_{i=1}^{r}P(u_i)d(u_i,v_j).\]</span>
-当失真矩阵每行至少有一个零元素时 <span
-class="math inline">\(D_{\min}=0\)</span>。且 <span
-class="math display">\[R(D_{\min})=H(U),\qquad R(D_{\max})=0,\]</span>
-当 <span class="math inline">\(D\ge D_{\max}\)</span> 时 <span
-class="math inline">\(R(D)=0\)</span>。</p>
-<p><strong>性质7.4.2（单调性与连续性）</strong> <span
-class="math inline">\(R(D)\)</span> 是 <span
-class="math inline">\(D\)</span> 的单调递减连续函数。</p>
-<p><strong>性质7.4.3（凸性）</strong> <span
-class="math inline">\(R(D)\)</span> 是 <span
-class="math inline">\(D\)</span> 的下凸函数（U 型凸函数）。</p>
-<p><strong>二元信源与连续信源的 <span
-class="math inline">\(R(D)\)</span></strong></p>
-<p><strong>二元对称信源（汉明失真）</strong> 设 <span
-class="math inline">\(P(0)=P(1)=1/2\)</span>，则 <span
-class="math display">\[R(D)=\begin{cases}
-1-H(D), &amp; 0\le D\le \dfrac12,\\[4pt]
-0, &amp; D&gt;\dfrac12.
-\end{cases}\]</span> 其中 <span
-class="math inline">\(H(D)=-D\log_2D-(1-D)\log_2(1-D)\)</span>。</p>
-<p><strong>一般二元信源</strong> 设 <span
-class="math inline">\(P(0)=p\)</span>，汉明失真，则 <span
-class="math display">\[R(D)=H(p)-H(D),\qquad 0\le D\le
-\min\{p,1-p\}.\]</span></p>
-<p><strong>连续高斯信源</strong> 限平均功率 <span
-class="math inline">\(P\)</span>，失真函数 <span
-class="math inline">\(d(u,v)=(u-v)^2\)</span>，则 <span
-class="math display">\[R(D)=\frac12\log_2\frac{P}{D},\qquad 0&lt;D\le
-P.\]</span></p>
-<p><strong>保真度准则下的信源编码定理（香农第三定理）</strong></p>
-<p><strong>定理（正定理）</strong> 设 <span
-class="math inline">\(R(D)\)</span>
-为离散无记忆信源的信息率失真函数，失真测度有界。对任意允许失真 <span
-class="math inline">\(D\)</span> 及任意 <span
-class="math inline">\(\varepsilon&gt;0\)</span>，当码长 <span
-class="math inline">\(n\)</span> 足够长时，一定存在一种信源编码 <span
-class="math inline">\(C\)</span>，其码字个数 <span
-class="math inline">\(M\le
-2^{n[R(D)+\varepsilon]}\)</span>，使编码后的平均失真度 <span
-class="math inline">\(\bar D\le D\)</span>（即使信息传输率 <span
-class="math inline">\(R&#39;=\frac{\log_2 M}{n}\)</span> 任意接近 <span
-class="math inline">\(R(D)\)</span>）。</p>
-<p><strong>定理（逆定理）</strong> 不存在平均失真度不超过 <span
-class="math inline">\(D\)</span>、而信息传输率 <span
-class="math inline">\(R&#39;&lt;R(D)\)</span> 的信源编码。即若 <span
-class="math inline">\(R&#39;&lt;R(D)\)</span>，任何编码的平均失真必大于
-<span class="math inline">\(D\)</span>。</p>
-<p><strong>意义</strong> <span class="math inline">\(R(D)\)</span>
-是保真度准则下信源信息率可压缩的最低限度：允许失真 <span
-class="math inline">\(D\)</span>
-越大，所需信息率越小；无失真信源编码的极限 <span
-class="math inline">\(H(X)\)</span> 只是 <span
-class="math inline">\(D=0\)</span> 时的特例。</p>
-<p><strong>联合有失真信源信道编码定理</strong></p>
-<p><strong>定理（信息—传输定理）</strong> 离散无记忆信源 <span
-class="math inline">\(S\)</span> 的信息率失真函数为 <span
-class="math inline">\(R(D)\)</span>，离散无记忆信道的信道容量为 <span
-class="math inline">\(C\)</span>。若 <span class="math display">\[C\ge
-R(D),\]</span> 则信源序列可以在该信道输出端以失真不大于 <span
-class="math inline">\(D\)</span> 重现。若考虑时间，设信源每秒输出 <span
-class="math inline">\(1/T_s\)</span> 个符号、信道每秒传输 <span
-class="math inline">\(1/T_c\)</span> 个符号，则条件为 <span
-class="math display">\[\frac{C}{T_c}\ge\frac{R(D)}{T_s}.\]</span>
-反之，若 <span
-class="math inline">\(C&lt;R(D)\)</span>，则不可能以失真不大于 <span
-class="math inline">\(D\)</span> 重现信源序列。</p>
-<p>因此，在 <span class="math inline">\(C\ge R&#39;\ge R(D)\)</span>
-时，可分别进行信源编码与信道编码：信源编码把信息率由 <span
-class="math inline">\(H(X)\)</span> 压缩到 <span
-class="math inline">\(R&#39;\ge R(D)\)</span>，平均失真不超过 <span
-class="math inline">\(D\)</span>；信道编码再使错误概率任意小，从而使接收端总失真不超过
-<span class="math inline">\(D\)</span>，实现有效性与可靠性的兼顾。</p>
-<p><strong>有失真信源编码定理的实用意义</strong></p>
-<p><strong>例</strong> 二元等概无记忆信源，<span
-class="math inline">\(H(X)=1\)</span> bit/符号，无失真编码每个符号需 1
-bit。若允许汉明失真，对 <span class="math inline">\(N=3\)</span>
-次扩展信源（8 个等概序列）压缩为 <span
-class="math inline">\(M=2\)</span> 个码字：把 000、001、010、100 译为
-0，把 111、110、101、011 译为 1。此时信息传输率 <span
-class="math display">\[R&#39;=\frac{\log_2 2}{3}=\frac13\
-\text{bit/符号},\]</span> 平均失真 <span
-class="math inline">\(D&#39;=\dfrac{3\times1+3\times1}{8\times3}=\dfrac14\)</span>。可见
-<span class="math inline">\(R&#39;=\frac13\)</span> 已大于 <span
-class="math inline">\(R(\frac14)=1-H(\frac14)\approx0.189\)</span>，在允许失真
-<span class="math inline">\(D&#39;=\frac14\)</span> 下信源信息率由 1
-降到了 <span class="math inline">\(\frac13\)</span>。</p>
-<p><strong>局限</strong>
-香农第三定理只是存在定理：（1）实际信源统计特性难以精确描述、失真测度带主观性，<span
-class="math inline">\(R(D)\)</span> 计算困难；（2）即使求出 <span
-class="math inline">\(R(D)\)</span>，如何构造达到极限的编码方法仍需研究。实际中常用矢量量化、变换编码等逼近该极限。</p>
-<h1 id="第八章-无失真的信源编码">第八章 无失真的信源编码</h1>
-<p><strong>定义8.1 码的分类与性能指标</strong></p>
-<p>设信源有 <span class="math inline">\(q\)</span> 个符号，用 <span
-class="math inline">\(m\)</span> 元码符号集对其编码，第 <span
-class="math inline">\(i\)</span> 个符号的码字为 <span
-class="math inline">\(c_i\)</span>，码长为 <span
-class="math inline">\(l_i\)</span>。若所有码字互不相同，称为<strong>非奇异码</strong>；若任意信源符号序列编码后得到的码流都能唯一地切分还原，称为<strong>唯一可译码</strong>；若任何一个码字都不是另一个码字的前缀，称为<strong>异字头码</strong>（即时码）。异字头码一定是唯一可译码，反之不一定。定义<strong>平均码长</strong>
-<span class="math display">\[\bar L=\sum_{i=1}^{q}p_i l_i,\]</span>
-<strong>编码效率</strong> <span
-class="math display">\[\eta=\frac{H(S)}{\bar L\log_2
-m}\quad(\text{二元码 }m=2\text{ 时 }\eta=\frac{H(S)}{\bar L}),\]</span>
-以及<strong>冗余度</strong> <span
-class="math inline">\(\gamma=1-\eta\)</span>。由变长编码定理（定理5.6）有
-<span class="math display">\[\frac{H(S)}{\log_2 m}\le \bar
-L&lt;\frac{H(S)}{\log_2 m}+1,\]</span> 故 <span
-class="math inline">\(\eta\le 1\)</span>，且 <span
-class="math inline">\(\bar L\)</span> 越接近下界，编码效率越高。</p>
-<p><strong>一、香农编码</strong></p>
-<p><strong>定义8.2 香农编码</strong> 二进制香农编码的步骤如下：</p>
-<ol>
-<li><p>将信源符号按概率从大到小排列：<span
-class="math inline">\(p(x_1)\ge p(x_2)\ge\cdots\ge
-p(x_n)\)</span>；</p></li>
-<li><p>计算累加概率 <span
-class="math display">\[p_a(x_i)=\sum_{k=1}^{i-1}p(x_k),\qquad
-p_a(x_1)=0;\]</span></p></li>
-<li><p>确定码长 <span class="math inline">\(l_i\)</span>，使其满足 <span
-class="math display">\[-\log_2 p(x_i)\le l_i&lt;-\log_2
-p(x_i)+1,\]</span> 即 <span class="math inline">\(l_i=\left\lceil-\log_2
-p(x_i)\right\rceil\)</span>；</p></li>
-<li><p>将累加概率 <span class="math inline">\(p_a(x_i)\)</span>
-写成二进制小数（乘 2 取整），取小数点后 <span
-class="math inline">\(l_i\)</span> 位作为 <span
-class="math inline">\(x_i\)</span> 的码字。</p></li>
-</ol>
-<p>按上述步骤得到的码是异字头码，因而一定是唯一可译码。这是因为对 <span
-class="math inline">\(i&lt;j\)</span> 有 <span
-class="math display">\[p_a(x_j)-p_a(x_i)\ge p(x_i)\ge 2^{-l_i},\]</span>
-故二者二进制展开的前 <span class="math inline">\(l_i\)</span>
-位必不相同，任意两个码字都不存在前缀关系。香农码的编码方法系统、唯一，但码长按
-<span class="math inline">\(-\log_2p_i\)</span>
-向上取整，一般效率不高。</p>
-<p><strong>例8.1</strong> 设信源 <span
-class="math display">\[\begin{bmatrix}X\\P(X)\end{bmatrix}=
-\begin{bmatrix}x_1&amp;x_2&amp;x_3&amp;x_4&amp;x_5&amp;x_6&amp;x_7\\
-0.20&amp;0.19&amp;0.18&amp;0.17&amp;0.15&amp;0.10&amp;0.01\end{bmatrix}.\]</span>
-求其二元香农码、平均码长和编码效率。</p>
-<p>各符号的码长、累加概率及码字如下表（累加概率的二进制展开取小数点后
-<span class="math inline">\(l_i\)</span> 位）：</p>
-<div class="center">
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">符号</th>
-<th style="text-align: center;"><span
-class="math inline">\(p_i\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(-\log_2p_i\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(l_i\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(p_a(x_i)\)</span></th>
-<th style="text-align: center;">码字</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><span
-class="math inline">\(x_1\)</span></td>
-<td style="text-align: center;">0.20</td>
-<td style="text-align: center;">2.322</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">0.00</td>
-<td style="text-align: center;">000</td>
-</tr>
-<tr>
-<td style="text-align: center;"><span
-class="math inline">\(x_2\)</span></td>
-<td style="text-align: center;">0.19</td>
-<td style="text-align: center;">2.396</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">0.20</td>
-<td style="text-align: center;">001</td>
-</tr>
-<tr>
-<td style="text-align: center;"><span
-class="math inline">\(x_3\)</span></td>
-<td style="text-align: center;">0.18</td>
-<td style="text-align: center;">2.474</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">0.39</td>
-<td style="text-align: center;">011</td>
-</tr>
-<tr>
-<td style="text-align: center;"><span
-class="math inline">\(x_4\)</span></td>
-<td style="text-align: center;">0.17</td>
-<td style="text-align: center;">2.556</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">0.57</td>
-<td style="text-align: center;">100</td>
-</tr>
-<tr>
-<td style="text-align: center;"><span
-class="math inline">\(x_5\)</span></td>
-<td style="text-align: center;">0.15</td>
-<td style="text-align: center;">2.737</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">0.74</td>
-<td style="text-align: center;">101</td>
-</tr>
-<tr>
-<td style="text-align: center;"><span
-class="math inline">\(x_6\)</span></td>
-<td style="text-align: center;">0.10</td>
-<td style="text-align: center;">3.322</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">0.89</td>
-<td style="text-align: center;">1110</td>
-</tr>
-<tr>
-<td style="text-align: center;"><span
-class="math inline">\(x_7\)</span></td>
-<td style="text-align: center;">0.01</td>
-<td style="text-align: center;">6.644</td>
-<td style="text-align: center;">7</td>
-<td style="text-align: center;">0.99</td>
-<td style="text-align: center;">1111110</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>例如 <span
-class="math inline">\(p_a(x_3)=0.39=(0.011000\cdots)_2\)</span>，取前 3
-位得 <span class="math inline">\(011\)</span>；<span
-class="math inline">\(p_a(x_7)=0.99=(0.1111110\cdots)_2\)</span>，取前 7
-位得 <span class="math inline">\(1111110\)</span>。</p>
-<p>信源熵为 <span
-class="math display">\[H(X)=-\sum_{i=1}^{7}p_i\log_2p_i\approx 2.6087\
-\text{bit/symbol},\]</span> 平均码长 <span class="math display">\[\bar
-L=3(0.20+0.19+0.18+0.17+0.15)+4\times0.10+7\times0.01
-=2.67+0.40+0.07=3.14,\]</span> 编码效率 <span
-class="math display">\[\eta=\frac{H(X)}{\bar
-L}=\frac{2.6087}{3.14}\approx 0.8308=83.08\%.\]</span></p>
-<p><strong>二、费诺编码</strong></p>
-<p><strong>定义8.3 费诺编码</strong> 二进制费诺编码的步骤如下：</p>
-<ol>
-<li><p>将信源符号按概率从大到小排列；</p></li>
-<li><p>把序列分成两大组，使两组概率之和尽可能接近相等（<span
-class="math inline">\(m\)</span> 元码分成 <span
-class="math inline">\(m\)</span>
-组，使各组概率之和尽可能接近）；</p></li>
-<li><p>给第一组分配码元 0，第二组分配码元 1（<span
-class="math inline">\(m\)</span> 元码依次分配 <span
-class="math inline">\(0,1,\dots,m-1\)</span>）；</p></li>
-<li><p>对每一组重复步骤
-2、3，直至每组只含一个符号；从第一级到最后一级依次读出各符号的码字。</p></li>
-</ol>
-<p>费诺码也是异字头码，因而唯一可译。当每次分组都能使两组概率接近相等时，费诺码效率很高；但分组方式不唯一（尤其当存在多种“最接近”分法时），不同分法得到的平均码长可能略有不同。</p>
-<p><strong>例8.2</strong> 对例8.1
-的信源作二元费诺编码，求平均码长和编码效率。</p>
-<p>第一次分组：<span class="math inline">\(\{x_1,x_2,x_3\}\)</span>
-的概率和为 <span class="math inline">\(0.57\)</span>，<span
-class="math inline">\(\{x_4,x_5,x_6,x_7\}\)</span> 的概率和为 <span
-class="math inline">\(0.43\)</span>，二者之差 <span
-class="math inline">\(0.14\)</span> 最小，故分为 <span
-class="math inline">\(0\)</span> 组和 <span
-class="math inline">\(1\)</span> 组。继续分组： <span
-class="math display">\[\begin{aligned}
-&amp;\{x_1,x_2,x_3\}\ (0.57)\to \{x_1\}\ (0.20)\ \text{与}\ \{x_2,x_3\}\
-(0.37),\\
-&amp;\{x_2,x_3\}\to \{x_2\}\ (0.19)\ \text{与}\ \{x_3\}\ (0.18),\\
-&amp;\{x_4,x_5,x_6,x_7\}\ (0.43)\to \{x_4\}\ (0.17)\ \text{与}\
-\{x_5,x_6,x_7\}\ (0.26),\\
-&amp;\{x_5,x_6,x_7\}\ (0.26)\to \{x_5\}\ (0.15)\ \text{与}\ \{x_6,x_7\}\
-(0.11),\\
-&amp;\{x_6,x_7\}\to \{x_6\}\ (0.10)\ \text{与}\ \{x_7\}\ (0.01).
-\end{aligned}\]</span> 于是得费诺码：</p>
-<div class="center">
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">符号</th>
-<th style="text-align: center;"><span
-class="math inline">\(x_1\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_2\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_3\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_4\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_5\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_6\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_7\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">码字</td>
-<td style="text-align: center;">00</td>
-<td style="text-align: center;">010</td>
-<td style="text-align: center;">011</td>
-<td style="text-align: center;">10</td>
-<td style="text-align: center;">110</td>
-<td style="text-align: center;">1110</td>
-<td style="text-align: center;">1111</td>
-</tr>
-<tr>
-<td style="text-align: center;">码长</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">4</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>平均码长 <span class="math display">\[\bar
-L=2(0.20+0.17)+3(0.19+0.18+0.15)+4(0.10+0.01)
-=0.74+1.56+0.44=2.74,\]</span> 编码效率 <span
-class="math display">\[\eta=\frac{2.6087}{2.74}\approx
-0.9521=95.21\%.\]</span> 与例8.1
-相比，费诺码的平均码长更短、效率更高。</p>
-<p><strong>三、霍夫曼编码</strong></p>
-<p><strong>定义8.4 二元霍夫曼编码</strong>
-二元霍夫曼编码的步骤如下：</p>
-<ol>
-<li><p>将信源符号按概率从大到小排列；</p></li>
-<li><p>给概率最小的两个符号分别分配码元 0 和
-1，并将二者合并成一个新符号，其概率为二者概率之和；</p></li>
-<li><p>将合并后的缩减信源重新按概率从大到小排列，重复步骤
-2，直至缩减信源只剩一个概率为 1 的符号；</p></li>
-<li><p>从最后一级缩减信源开始，沿合并路径反向读出各符号的码字。</p></li>
-</ol>
-<p>由于每次合并都是把两个概率最小的符号放在同一父节点下，概率大的符号处于树的较上层、码长较短，概率小的符号处于较下层、码长较长，故霍夫曼码能使平均码长最短。</p>
-<p><strong>例8.3</strong> 对例8.1
-的信源作二元霍夫曼编码，求平均码长、编码效率和码长方差。</p>
-<p>编码时的逐次合并过程为： <span class="math display">\[\begin{aligned}
-&amp;(0.20,0.19,0.18,0.17,0.15,0.10,0.01)\\
-&amp;\xrightarrow{0.10+0.01=0.11}(0.20,0.19,0.18,0.17,0.15,0.11)\\
-&amp;\xrightarrow{0.15+0.11=0.26}(0.26,0.20,0.19,0.18,0.17)\\
-&amp;\xrightarrow{0.18+0.17=0.35}(0.35,0.26,0.20,0.19)\\
-&amp;\xrightarrow{0.20+0.19=0.39}(0.39,0.35,0.26)\\
-&amp;\xrightarrow{0.35+0.26=0.61}(0.61,0.39)
-\xrightarrow{0.61+0.39=1}(1).
-\end{aligned}\]</span> 按“概率较小的分支取 0、较大的分支取
-1”的约定，可得一种霍夫曼码：</p>
-<div class="center">
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">符号</th>
-<th style="text-align: center;"><span
-class="math inline">\(x_1\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_2\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_3\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_4\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_5\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_6\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_7\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">概率</td>
-<td style="text-align: center;">0.20</td>
-<td style="text-align: center;">0.19</td>
-<td style="text-align: center;">0.18</td>
-<td style="text-align: center;">0.17</td>
-<td style="text-align: center;">0.15</td>
-<td style="text-align: center;">0.10</td>
-<td style="text-align: center;">0.01</td>
-</tr>
-<tr>
-<td style="text-align: center;">码字</td>
-<td style="text-align: center;">01</td>
-<td style="text-align: center;">00</td>
-<td style="text-align: center;">111</td>
-<td style="text-align: center;">110</td>
-<td style="text-align: center;">101</td>
-<td style="text-align: center;">1001</td>
-<td style="text-align: center;">1000</td>
-</tr>
-<tr>
-<td style="text-align: center;">码长</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">4</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>平均码长 <span class="math display">\[\bar
-L=2(0.20+0.19)+3(0.18+0.17+0.15)+4(0.10+0.01)
-=0.78+1.50+0.44=2.72,\]</span> 编码效率 <span
-class="math display">\[\eta=\frac{H(X)}{\bar
-L}=\frac{2.6087}{2.72}\approx 0.9591=95.91\%.\]</span> 码长方差为 <span
-class="math display">\[\sigma^2=\sum_{i=1}^{7}p_i(l_i-\bar L)^2
-=0.39(2-2.72)^2+0.50(3-2.72)^2+0.11(4-2.72)^2
-\approx 0.4216,\]</span> 标准差 <span
-class="math inline">\(\sigma\approx 0.649\)</span>。</p>
-<p><strong>性质8.4.1 霍夫曼码的最优性</strong>
-对给定的离散无记忆信源和码符号集，在所有异字头码中，霍夫曼码的平均码长最短，因而编码效率最高，且满足
-<span class="math display">\[\bar L&lt;\frac{H(S)}{\log_2 m}+1.\]</span>
-证明思路：在最优的二元异字头码中，概率最小的两个符号必具有相同的最大码长，且它们的码字只在最后一位不同；否则可通过交换或缩短码字得到更短的平均码长。因此可将这两个最小概率符号合并为一个概率等于二者之和的新符号，得到缩减信源；原信源的最优码与缩减信源的最优码一一对应，二者平均码长相差
-<span
-class="math inline">\(p_{n-1}+p_n\)</span>。反复合并即得到霍夫曼编码过程，故霍夫曼码最优。<span
-class="math inline">\(m\)</span> 元情形同理。</p>
-<p><strong>定义8.5 <span class="math inline">\(m\)</span>
-进制霍夫曼编码</strong> 对 <span class="math inline">\(m\)</span>
-元码，每次将概率最小的 <span class="math inline">\(m\)</span>
-个符号合并为一个新符号（分配码元 <span
-class="math inline">\(0,1,\dots,m-1\)</span>）。为使最后一步恰好合并
-<span class="math inline">\(m\)</span> 个符号，信源符号数 <span
-class="math inline">\(n\)</span> 应满足 <span
-class="math display">\[n\equiv 1\pmod{m-1}.\]</span> 若不满足，需补充
-<span class="math inline">\(s\)</span> 个概率为 0 的虚拟符号，使 <span
-class="math display">\[n+s\equiv 1\pmod{m-1},\]</span>
-第一次合并时让虚拟符号参与合并，合并后删去虚拟符号对应的码字，以后每次仍取概率最小的
-<span class="math inline">\(m\)</span> 个符号合并。</p>
-<p><strong>例8.4</strong> 信源 <span
-class="math inline">\(\left[\begin{smallmatrix}X\\P\end{smallmatrix}\right]=\left[\begin{smallmatrix}x_1&amp;x_2&amp;x_3&amp;x_4\\0.4&amp;0.3&amp;0.2&amp;0.1\end{smallmatrix}\right]\)</span>，作三进制霍夫曼编码，求平均码长和编码效率。</p>
-<p>这里 <span class="math inline">\(n=4\)</span>，<span
-class="math inline">\(m=3\)</span>，<span
-class="math inline">\(n-1=3\)</span> 不能被 <span
-class="math inline">\(m-1=2\)</span> 整除，故补 1 个概率为 0
-的虚拟符号，共 5 个符号。第一次合并最小的 3 个：<span
-class="math inline">\(0+0.1+0.2=0.3\)</span>；剩下 <span
-class="math inline">\(0.4,0.3,0.3\)</span>，第二次将三者合并为
-1。分配码元后得</p>
-<div class="center">
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">符号</th>
-<th style="text-align: center;"><span
-class="math inline">\(x_1\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_2\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_3\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(x_4\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">概率</td>
-<td style="text-align: center;">0.4</td>
-<td style="text-align: center;">0.3</td>
-<td style="text-align: center;">0.2</td>
-<td style="text-align: center;">0.1</td>
-</tr>
-<tr>
-<td style="text-align: center;">码字</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">20</td>
-<td style="text-align: center;">21</td>
-</tr>
-<tr>
-<td style="text-align: center;">码长</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">2</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>平均码长（以三进制码元计） <span class="math display">\[\bar
-L=1(0.4+0.3)+2(0.2+0.1)=1.3\ \text{三进制码元/符号}.\]</span> 信源熵
-<span class="math display">\[H_2(X)=-\sum p_i\log_2p_i\approx 1.8464\
-\text{bit/symbol},
-\qquad
-H_3(X)=\frac{H_2(X)}{\log_2 3}\approx 1.1650\
-\text{trit/symbol},\]</span> 编码效率 <span
-class="math display">\[\eta=\frac{H_3(X)}{\bar
-L}=\frac{1.1650}{1.3}\approx 0.8961=89.61\%.\]</span></p>
-<p><strong>性质8.4.2 码长方差与编码实现</strong>
-霍夫曼码不唯一：概率相同的符号排序可以不同，0、1
-码元的分配也可以互换，但这些变化不改变平均码长；不同的合并次序可能得到码长分布不同、码长方差不同的码。在平均码长相同的情况下，应使合并后的新符号尽可能排在其他同概率符号之前（即放在缩减信源中靠前的位置），这样短码得到更充分利用，码长方差减小，译码缓冲器容量需求和实现复杂度也随之降低。</p>
-<p><strong>四、游程编码</strong></p>
-<p><strong>定义8.6 游程与游程长度</strong>
-二元序列中连续出现相同符号的一段称为<strong>游程</strong>。连续“0”的一段称为
-0 游程，其长度记为 <span
-class="math inline">\(L(0)\)</span>；连续“1”的一段称为 1
-游程，其长度记为 <span class="math inline">\(L(1)\)</span>。0 游程和 1
-游程总是交替出现。</p>
-<p><strong>定义8.7 游程变换</strong> 用交替出现的 0 游程长度和 1
-游程长度表示二元序列，称为游程变换。例如 <span
-class="math display">\[000101110010001\cdots
-\quad\longleftrightarrow\quad
-31132131\cdots\]</span> 其中 <span
-class="math inline">\(000|1|0|111|00|1|000|1\)</span>
-对应的游程长度依次为 <span
-class="math inline">\(3,1,1,3,2,1,3,1\)</span>。只要约定起始符号（通常约定第一个游程为
-0
-游程），游程变换就是一一对应的可逆变换，变换前后信息量不变。它把二元序列变换为多元的游程长度序列，削弱了原序列符号之间的相关性，便于对游程长度再作霍夫曼编码或算术编码。</p>
-<p><strong>性质8.7.1 游程长度的概率分布</strong> 设二元独立序列中 <span
-class="math inline">\(P(0)=p_0\)</span>，<span
-class="math inline">\(P(1)=p_1=1-p_0\)</span>，则 0 游程长度 <span
-class="math inline">\(L(0)\)</span> 和 1 游程长度 <span
-class="math inline">\(L(1)\)</span> 均服从几何分布： <span
-class="math display">\[P[L(0)=l]=p_0^{l-1}p_1,\qquad
-P[L(1)=l]=p_1^{l-1}p_0,\qquad l=1,2,\dots\]</span> 由此可得均值与熵：
-<span class="math display">\[E[L(0)]=\frac{1}{p_1},\qquad
-E[L(1)]=\frac{1}{p_0},\]</span> <span
-class="math display">\[H[L(0)]=\frac{H_2(p_0)}{p_1},\qquad
-H[L(1)]=\frac{H_2(p_0)}{p_0},\]</span> 其中 <span
-class="math inline">\(H_2(p_0)=-p_0\log_2p_0-p_1\log_2p_1\)</span>。由于游程变换可逆，按游程平均符号数归一后得到的熵率仍为
-<span class="math inline">\(H_2(p_0)\)</span>，没有信息损失。</p>
-<p>实际中，游程长度序列是多元序列，通常对 0 游程和 1
-游程分别作霍夫曼编码（或统一作算术编码）。短游程出现概率大、分配短码，长游程概率小、分配长码，从而压缩数据；若限定最大游程长度，则将超长游程分段表示。游程编码广泛用于传真、二值图像等压缩标准中，本身常作为预处理与熵编码结合使用。</p>
-<p><strong>五、算术编码</strong></p>
-<p><strong>定义8.8 算术编码</strong>
-算术编码是一种非分组（非块）编码。它从整个信源序列出发，利用符号的累积概率，把信源序列映射为区间
-<span class="math inline">\([0,1)\)</span>
-内的一个子区间，再用该子区间内的一个二进制小数作为序列的码字。</p>
-<p>设信源符号为 <span
-class="math inline">\(a_1,a_2,\dots,a_m\)</span>，概率为 <span
-class="math inline">\(p(a_j)\)</span>，定义累积分布 <span
-class="math display">\[F(a_j)=\sum_{k=1}^{j-1}p(a_k),\qquad
-F(a_1)=0.\]</span> 对已输入的序列 <span
-class="math inline">\(s\)</span>，记其对应区间为 <span
-class="math display">\[[F(s),\,F(s)+A(s)),\]</span> 其中区间宽度 <span
-class="math inline">\(A(s)=P(s)\)</span> 等于序列 <span
-class="math inline">\(s\)</span> 的概率。再输入一个符号 <span
-class="math inline">\(a_j\)</span> 时，区间按 <span
-class="math display">\[F(sa_j)=F(s)+A(s)F(a_j),\qquad
-A(sa_j)=A(s)p(a_j)\]</span> 递推。对二元信源 <span
-class="math inline">\(P(0)=p_0\)</span>、<span
-class="math inline">\(P(1)=p_1\)</span>，上式具体为 <span
-class="math display">\[F(s0)=F(s),\quad A(s0)=A(s)p_0;\qquad
-F(s1)=F(s)+A(s)p_0,\quad A(s1)=A(s)p_1.\]</span></p>
-<p><strong>编码方法</strong>：从初始区间 <span
-class="math inline">\(F(\varepsilon)=0\)</span>、<span
-class="math inline">\(A(\varepsilon)=1\)</span>
-出发，按输入序列逐符号递推，得到最终区间 <span
-class="math inline">\([F(s),F(s)+A(s))\)</span>；选择码长 <span
-class="math inline">\(l\)</span> 使 <span
-class="math display">\[2^{-l}\le A(s)&lt;2^{-(l-1)},\]</span>
-取区间内一个 <span class="math inline">\(l\)</span> 位二进制小数（常取
-<span class="math inline">\(\lceil F(s)2^l\rceil/2^l\)</span>）作为序列
-<span class="math inline">\(s\)</span> 的码字。</p>
-<p><strong>译码方法</strong>：把收到的码字看作 <span
-class="math inline">\([0,1)\)</span> 内的小数 <span
-class="math inline">\(x\)</span>，从初始区间开始，判断 <span
-class="math inline">\(x\)</span>
-落在哪个符号的子区间中，输出该符号并把当前区间缩小为该子区间；重复此过程，直到译出预定长度的序列或区间宽度小于规定值。</p>
-<p><strong>例8.5</strong> 二元无记忆信源 <span
-class="math inline">\(P(0)=0.6\)</span>、<span
-class="math inline">\(P(1)=0.4\)</span>，对序列 <span
-class="math inline">\(s=010\)</span>
-进行算术编码和译码，并求编码效率。</p>
-<p>按递推式计算：</p>
-<div class="center">
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">已输入序列</th>
-<th style="text-align: center;"><span
-class="math inline">\(F(s)\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(A(s)\)</span></th>
-<th style="text-align: center;">对应区间</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">空串 <span
-class="math inline">\(\varepsilon\)</span></td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;"><span
-class="math inline">\([0,1)\)</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0.6</td>
-<td style="text-align: center;"><span
-class="math inline">\([0,0.6)\)</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">01</td>
-<td style="text-align: center;"><span
-class="math inline">\(0+0.6\times0.6=0.36\)</span></td>
-<td style="text-align: center;"><span
-class="math inline">\(0.6\times0.4=0.24\)</span></td>
-<td style="text-align: center;"><span
-class="math inline">\([0.36,0.60)\)</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">010</td>
-<td style="text-align: center;">0.36</td>
-<td style="text-align: center;"><span
-class="math inline">\(0.24\times0.6=0.144\)</span></td>
-<td style="text-align: center;"><span
-class="math inline">\([0.36,0.504)\)</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>序列概率 <span
-class="math inline">\(P(010)=0.6\times0.4\times0.6=0.144\)</span>。因为
-<span class="math display">\[2^{-3}=0.125\le
-0.144&lt;0.25=2^{-2},\]</span> 取 <span
-class="math inline">\(l=3\)</span>。计算 <span
-class="math display">\[\frac{\lceil0.36\times2^3\rceil}{2^3}=\frac{\lceil2.88\rceil}{8}=\frac{3}{8}=0.375=(0.011)_2,\]</span>
-且 <span class="math inline">\(0.375\in[0.36,0.504)\)</span>，故码字为
-<span class="math inline">\(011\)</span>。</p>
-<p>译码时令 <span class="math inline">\(x=0.375\)</span>：</p>
-<ol>
-<li><p>初始区间 <span class="math inline">\([0,1)\)</span>，符号 0 对应
-<span class="math inline">\([0,0.6)\)</span>，符号 1 对应 <span
-class="math inline">\([0.6,1)\)</span>。因 <span
-class="math inline">\(0.375&lt;0.6\)</span>，译出 0，区间缩为 <span
-class="math inline">\([0,0.6)\)</span>；</p></li>
-<li><p>在 <span class="math inline">\([0,0.6)\)</span> 内，0 对应 <span
-class="math inline">\([0,0.36)\)</span>，1 对应 <span
-class="math inline">\([0.36,0.6)\)</span>。因 <span
-class="math inline">\(0.375\ge0.36\)</span>，译出 1，区间缩为 <span
-class="math inline">\([0.36,0.6)\)</span>；</p></li>
-<li><p>在 <span class="math inline">\([0.36,0.6)\)</span> 内，0 对应
-<span class="math inline">\([0.36,0.504)\)</span>，1 对应 <span
-class="math inline">\([0.504,0.6)\)</span>。因 <span
-class="math inline">\(0.375&lt;0.504\)</span>，译出 0，区间缩为 <span
-class="math inline">\([0.36,0.504)\)</span>。</p></li>
-</ol>
-<p>故译码结果为 <span
-class="math inline">\(010\)</span>，与发送序列一致。</p>
-<p>该信源熵为 <span class="math display">\[H(0.6,0.4)=-0.6\log_2
-0.6-0.4\log_2 0.4\approx 0.97095\ \text{bit/symbol},\]</span> 序列 <span
-class="math inline">\(010\)</span> 的熵为 <span
-class="math inline">\(3H=2.91285\)</span> bit，码长 <span
-class="math inline">\(l=3\)</span> bit，故编码效率 <span
-class="math display">\[\eta=\frac{3H}{l}=\frac{2.91285}{3}\approx
-0.97095=97.10\%.\]</span></p>
-<p><strong>性质8.8.1 算术编码的特点</strong></p>
-<ol>
-<li><p>算术编码是非分组编码，不需要把信源符号逐个映射为整数长度的码字；当序列足够长时，平均每个信源符号的码长可以任意接近信源熵
-<span class="math inline">\(H(S)\)</span>，突破分组码 <span
-class="math inline">\(\bar L&lt;H(S)+1\)</span> 中“<span
-class="math inline">\(+1\)</span>”的限制。</p></li>
-<li><p>对概率分布很不均匀的信源尤其有效，因为概率大的符号对应区间宽，占用码字位数少。</p></li>
-<li><p>译码端必须知道序列长度或结束标志，否则无法确定何时停止；实际中还需处理有限精度运算、区间下溢和进位问题，常用重归一化（区间扩展）和整数运算实现。</p></li>
-<li><p>算术编码广泛用于图像、视频压缩标准（如 JPEG2000、H.264/HEVC 中的
-CABAC 等）。</p></li>
-</ol>
-<p><strong>六、小结</strong></p>
-<p>上述几种编码方法的比较如下表：</p>
-<div class="center">
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">方法</th>
-<th style="text-align: left;">类型</th>
-<th style="text-align: left;">平均码长与效率</th>
-<th style="text-align: left;">主要特点</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">香农编码</td>
-<td style="text-align: left;">分组变长码</td>
-<td style="text-align: left;">码长 <span
-class="math inline">\(l_i=\lceil-\log_2p_i\rceil\)</span>，效率一般</td>
-<td
-style="text-align: left;">方法系统、唯一，需将累加概率写成二进制；效率通常低于费诺码和霍夫曼码</td>
-</tr>
-<tr>
-<td style="text-align: left;">费诺编码</td>
-<td style="text-align: left;">分组变长码</td>
-<td style="text-align: left;">分组均衡时效率高</td>
-<td style="text-align: left;">按概率和尽量相等分组，分组方式不唯一</td>
-</tr>
-<tr>
-<td style="text-align: left;">霍夫曼编码</td>
-<td style="text-align: left;">分组变长码</td>
-<td style="text-align: left;">给定信源下平均码长最短、效率最高</td>
-<td style="text-align: left;">自底向上合并最小概率，有二元和 <span
-class="math inline">\(m\)</span> 元形式；码不唯一，但平均码长不变</td>
-</tr>
-<tr>
-<td style="text-align: left;">游程编码</td>
-<td style="text-align: left;">预处理/非分组</td>
-<td style="text-align: left;">与其他熵编码结合后效率高</td>
-<td
-style="text-align: left;">用游程长度表示连续相同符号，减弱相关性，常用于二值图像、传真</td>
-</tr>
-<tr>
-<td style="text-align: left;">算术编码</td>
-<td style="text-align: left;">非分组码</td>
-<td style="text-align: left;">长序列时每符号码长可任意接近 <span
-class="math inline">\(H(S)\)</span></td>
-<td
-style="text-align: left;">用累积概率缩小区间，计算较复杂，适合概率不均匀的长序列</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>这些方法的共同思想是：利用信源的统计特性，使大概率符号对应短码字、小概率符号对应长码字，从而缩短平均码长、实现无失真压缩。香农第一定理（变长无失真信源编码定理）指出，无失真信源编码的平均码长下界为
-<span
-class="math inline">\(H(S)/\log_2m\)</span>；霍夫曼码是分组变长码中达到该下界附近的最优实用编码，算术编码则通过非分组方式进一步逼近该极限。变长码的代价是译码需要缓冲、码流对误码和失步敏感，因此在实际系统中要求信道质量较好，或需配合同步与差错控制措施。</p>
+<p>我希望用非常简洁和精炼的语言描述这门课程，用一种定义-性质-定理-习的结构讲述信息论。关于信息论中许多的物理解释，我认为是非常好理解的，所以不再叙述。</p>
+
+<p><strong>信息就是让不确定性减少的东西。</strong></p>
+
+<h1 id="第一章-绪论">第一章 绪论</h1>
+
+<p><strong>定义1.1</strong>：事件的自信息</p>
+
+<p><span class="math inline">\(I(a_i)=\log\frac{1}{P(a_i)}\)</span>
+
+称为一个事件的自信息。它表征了事件本身的信息度量。</p>
+
+<p>（收到消息后获得的）信息量＝（收到消息前）的不确定性’</p>
+
+<p><strong>定理1.1</strong>：Jenson’s Ineq.</p>
+
+<p><span class="math display">\[\begin{aligned}
+
+&amp;\text{\text{一般形式（凸函数} } f \text{\text{）：}}\\ &amp;\quad
+
+f\left(\sum_{i} p_i x_i\right) \le \sum_{i} p_i f(x_i), \quad \sum_i p_i
+
+= 1,\ p_i \ge 0.\\ &amp;\text{\text{若} } f \text{
+
+\text{为凹函数，则不等号反向：}}\\ &amp;\quad f\left(\sum_{i} p_i
+
+x_i\right) \ge \sum_{i} p_i f(x_i).\\ &amp;\text{\text{对于凹函数} }
+
+\log \text{\text{（底数} } &gt;1 \text{\text{）：}}\\ &amp;\quad
+
+\log\left(\sum_{i} p_i x_i\right) \ge \sum_{i} p_i \log x_i.\\
+
+&amp;\text{\text{概率期望形式（}} \log \text{ \text{凹）：}}\\
+
+&amp;\quad\boldsymbol{ \log \mathbb{E}[X] \ge \mathbb{E}[\log
+
+X]...(*)}\\ &amp;\text{\text{等号成立条件：}} x_1 = x_2 = \cdots
+
+\text{\text{（即} } X \text{ \text{为常数）。}}
+
+\end{aligned}\]</span></p>
+
+<h1 id="第二章-离散信源">第二章 离散信源</h1>
+
+<p><strong>定义2.1</strong>：离散信源的表示</p>
+
+<p>一个离散信源用其样本空间和概率空间表示，它的表示形式类似列分布式的方法：</p>
+
+<p><span class="math display">\[\begin{bmatrix} X\\P(x)
+
+\end{bmatrix}\]</span></p>
+
+<p><strong>定义2.2</strong> ：多维离散信信源的表示</p>
+
+<p>若离散信源输出的消息是由一系列符号所组成的（不妨假设由N个符号组成，其中N为有限正整数或可数的无限值），这样的信源称为<strong>多维的离散信源。</strong></p>
+
+<p><span class="math inline">\(X=(X_1.X_2,...,X_N)\)</span></p>
+
+<p><strong>定义2.3</strong>：随机过程</p>
+
+<p>一组依赖于时间 <span class="math inline">\(t\)</span> 的随机变量
+
+<span class="math inline">\(X=X(t)\)</span>
+
+，被我们称为随机过程。严格引入随机过程需要考虑状态空间等概念，我们暂时略去。</p>
+
+<p>信源输出的信息由随机过程描述。即：每一个时刻，信源输出信息服从该时刻
+
+<span class="math inline">\(X(t)\)</span> 的分布情况。</p>
+
+<p><strong>定义2.4</strong>：信源熵（平均自信息）</p>
+
+<p>顾名思义，这样一个量是用来表征<strong>信源发送信息所承载的平均信息量。</strong></p>
+
+<p>这是一个加权求和，也即信源自信息的期望。 <span
+
+class="math inline">\(H(X)=-\sum p_i\log p_i\)</span> .</p>
+
+<p>信源熵具有以下性质：</p>
+
+<p><strong>性质2.4.1 对称性</strong> 可以表示为：改变 <span
+
+class="math inline">\(p_i\)</span> 的顺序，不改变信源的熵。</p>
+
+<p><strong>性质2.4.2</strong> 非负性 可以表示为 <span
+
+class="math inline">\(H(X)\ge 0\)</span></p>
+
+<p><strong>性质2.4.3</strong> 可加性 若有独立信源 <span
+
+class="math inline">\(X,Y\)</span> ，则 <span
+
+class="math inline">\(H(XY)=H(X)+H(Y)\)</span>
+
+.这很容易从独立性的概率乘法公式证明。</p>
+
+<p>为了推广这个结论，我们不得不引入条件熵 <span
+
+class="math inline">\(H(Y|X)\)</span> （见性质2.5.1）</p>
+
+<p><strong>性质2.4.4</strong> 极值性（掌握证明）</p>
+
+<p><span class="math inline">\(H(p_1,p_2,...,p_q)\le H(\frac1q,\frac
+
+1q,...\frac 1q)=\log q\)</span> 这也被称为 最大离散熵定理。</p>
+
+<p>Proof tips： <span class="math inline">\(E[\log Y]\le
+
+\log(E[Y])\)</span></p>
+
+<p><strong>定义2.5</strong> 条件熵</p>
+
+<p>在信源 <span class="math inline">\(X\)</span>
+
+输出一符号的条件下，信源 <span class="math inline">\(Y\)</span>
+
+再输出一符号所能提供的平均信息量称为条件熵。从定义，</p>
+
+<p>很容易得到定义式： <span
+
+class="math inline">\(H(Y|X)=-\sum_{j}\sum_{i} p(x_j,y_i)\log
+
+p(y_i|x_j)\)</span></p>
+
+<p><strong>性质2.5.1 强可加性</strong>
+
+这是上一条性质的推广。即一般情况下， <span
+
+class="math inline">\(H(XY)=H(X)+H(Y|X)=H(Y)+H(X|Y)\)</span></p>
+
+<p>这个定理直接用定义式证明即可（由于我们还没有严格定义联合熵，证明放在后面进行。见定义2.8）。画图法可以很好地理解它（我们会在后续介绍）。</p>
+
+<p>性质2.5.2 上凸性 对于任意两组概率矢量 <span
+
+class="math inline">\(P\text{，}Q\)</span></p>
+
+<p><span class="math inline">\(H(\alpha P+(1-\alpha )Q)\ge\alpha
+
+H(P)+(1-\alpha)H(Q)\)</span></p>
+
+<p>How to prove it?</p>
+
+<p>Proof：</p>
+
+<p><span class="math display">\[\begin{aligned}
+
+\text{left }= -\sum_1^n[\alpha p(x_i)+(1-\alpha)p(y_i)]\log[\alpha
+
+p(x_i)+(1-\alpha)p(y_i)]\\ \text{right }= -\{\sum_1^n \alpha (p(x_i)\log
+
+p(x_i))+\sum_1^n(1-\alpha)(p(y_i)\log p(y_i))\}\\\text{let }f(t)=t\log
+
+t.t\in[0,1]\\f&#39;&#39;(t)=\frac{-1}{t\ln 2}&lt;0\Rightarrow f[\alpha
+
+t_1+(1-\alpha )t_2)]\ge f(\alpha
+
+t_1)+f[(1-\alpha)t_2]\text{(Jensen&#39;s ineq.)}
+
+\end{aligned}\]</span></p>
+
+<p><strong>性质2.5.2</strong> 唯一性。</p>
+
+<p><strong>定义2.6</strong> 离散无记忆信源及其拓展信源</p>
+
+<p>离散无记忆信源：信源当前输出与过去输入无关的信源（也许我们可以用我们在数电中学习过的“组合逻辑”来类比）。我们曾经说过，一个信源的输出由一个随机过程描述。如果信源是一个无记忆信源，那么它对应的随机过程是严格平稳的，反之则不成立。</p>
+
+<p>扩展信源：一个信源依次发出多个码元，以这些码元可能的组作为新的码，把原信源发送多个码元的过程合成为一个发送“合成码”的过程。</p>
+
+<p>对于离散无记忆信源</p>
+
+<p><strong>性质2.6.1</strong> 离散无记忆信源</p>
+
+<p><span class="math display">\[\begin{bmatrix} X^N\\P(X^N)
+
+\end{bmatrix} = \begin{bmatrix}
+
+a_1,a_2,...,a_i,...a_{q^N}\\p(a_1),p(a_2),...,p(a_i),...,p(a_{q^N})\end{bmatrix}
+
+\text{where }a_i=(a_{i_i},...a_{i_N})\Rightarrow
+
+p(a_i)=\Pi_{j=1}^Np(a_{i_j})\]</span></p>
+
+<p>为什么相乘？对无记忆信源，每一时刻的输出分布和过去无关（即独立，<span
+
+class="math inline">\(X_1X_2\cdots X_{N-1}\perp\!\!\!\perp
+
+X_N\)</span>），可以用数学归纳：</p>
+
+<p>1. <span class="math inline">\(p(a_1)=p(a_1)\)</span>；</p>
+
+<p>2. 若 <span class="math inline">\(p(a_1a_2\cdots
+
+a_{n-1})=p(a_1)p(a_2)\cdots p(a_{n-1})\)</span>，则 <span
+
+class="math display">\[\begin{aligned}
+
+p(a_1a_2\cdots a_n)&amp;=p(a_1a_2\cdots a_{n-1}\cdot a_n)=p(a_1a_2\cdots
+
+a_{n-1})\cdot p(a_n\mid a_1a_2\cdots a_{n-1})\\
+
+&amp;=p(a_1a_2\cdots a_{n-1})p(a_n)=p(a_1)p(a_2)\cdots p(a_{n-1})p(a_n).
+
+\end{aligned}\]</span></p>
+
+<p><strong>性质2.6.2</strong> N次扩展信源的熵</p>
+
+<p>对于一般离散无记忆信源的扩展信源， <span
+
+class="math inline">\(H(X^N)=NH(X)\)</span></p>
+
+<p>单位：bit/symbol</p>
+
+<p>N次离散无记忆扩展信源的熵等于各符号熵之和。（注意使用条件）</p>
+
+<p>Proof：</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig001.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>到这里，我们已经基本理解了<strong>一个</strong>离散信源的刻画。接下来，考虑一个二维离散信源。</p>
+
+<p><strong>定义2.7</strong>
+
+二维离散信源、平稳信源、二维/N维离散平稳信源</p>
+
+<p>设信源的输出是二维平面上的数据点 <span
+
+class="math inline">\((x,y),x\in X_x,y\in Y_y\)</span> 且 <span
+
+class="math inline">\(\sum_j\sum_ip(x_i,y_j) = 1\)</span>
+
+,那么它是一个二维离散信源。</p>
+
+<p>对于平稳信源，我们可能先要复习一下随即数学课程中的平稳随机过程概念，即：<strong>任意时刻信源发出符号的概率分布完全相同</strong>的随机过程（严格平稳）。由此我们当然知道了：</p>
+
+<p>N维离散平稳信源：</p>
+
+<p><span class="math display">\[\begin{aligned}
+
+P(x_i x_{i+1} \dots x_{i+N}) = P(x_j x_{j+1} \dots x_{j+N}) \quad (i
+
+\neq j)\\P(x_i x_{i+1} \dots x_{i+N}) = P(x_i)P(x_{i+1} \mid x_i) \dots
+
+P(x_{i+N} \mid x_i x_{i+1} \dots x_{i+N-1})
+
+\end{aligned}\]</span></p>
+
+<p>对于二维离散信源，定义</p>
+
+<p>定义2.8 联合熵、平均符号熵、条件熵</p>
+
+<p>联合熵</p>
+
+<p><span class="math inline">\(H(XY)=-\sum_i\sum_jP(x_iy_j)\log
+
+P(x_i,y_j)\)</span></p>
+
+<p>平均符号熵</p>
+
+<p><span class="math inline">\(\bar H(XY)=\frac{1}{2}H(XY)\)</span></p>
+
+<p>条件熵（我们已经定义过，让我们简单回顾）</p>
+
+<p><span class="math inline">\(H(Y|X)=\sum_i\sum_j
+
+P(x_iy_j)\log\frac{1}{P(y_j|x_i)}\)</span>
+
+（尽管我们考试一般不这么计算它，但是在写代码的时候呢？）</p>
+
+<p>啊！学到这里，你终于可以证明上面的强可加性了！</p>
+
+<p><span class="math display">\[\begin{aligned} H(X_1X_2) &amp;=
+
+-\sum_{i=1}^q \sum_{j=1}^q P(a_i a_j) \log P(a_i a_j) \\[1.5ex] &amp;=
+
+-\sum_{i=1}^q \sum_{j=1}^q P(a_i a_j) \log[P(a_i)P(a_j \mid a_i)]
+
+\\[1.5ex] &amp;= \underbrace{-\sum_{i=1}^q \sum_{j=1}^q P(a_i a_j) \log
+
+P(a_i)}_{\displaystyle H(X_1)}     \underset{\displaystyle
+
+}{\underbrace{- \sum_{i=1}^q \sum_{j=1}^q P(a_i a_j) \log P(a_j \mid
+
+a_i)}_{\displaystyle H(X_2 \mid X_1)}} \end{aligned}\]</span></p>
+
+<p>除此之外还有以下性质：<strong>二维离散平稳有记忆信源的熵小于等于二维平稳无记忆信源的熵。</strong></p>
+
+<p><span class="math display">\[\begin{aligned} &amp; \qquad H(X_2 \mid
+
+X_1) \le H(X_2) \\[1.5ex] &amp; \textbf{Proof\text{：}} \\[1.5ex] &amp;
+
+\qquad H(X_2 \mid X_1) - H(X_2) = \sum_{x_2} \sum_{x_1} p(x_2, x_1) \log
+
+\frac{p(x_2)}{p(x_2 \mid x_1)} \\ &amp; \overset{\text{Jensen&#39;s
+
+ineq.}} {\le} \log \left( \sum_{x_2} \sum_{x_1} p(x_2, x_1)
+
+\frac{p(x_2)}{p(x_2 \mid x_1)} \right) = 0 \end{aligned}\]</span></p>
+
+<p><strong>信源统计独立时等号成立.</strong></p>
+
+<p><strong>对于一般的平稳离散信源，以下性质成立：</strong></p>
+
+<p><strong>性质2.8.1</strong>条件熵关于N是非递增的。</p>
+
+<p><span class="math display">\[\begin{aligned} &amp; H(X_N \mid X_1X_2
+
+\dots X_{N-1}) \le H(X_{N-1} \mid X_1X_2 \dots X_{N-2}) \\[1.5ex] &amp;
+
+\text{Proof\text{：}} \quad H(AB|C) = H(B|C) + H(A|BC) \\[1ex] &amp;
+
+\qquad\qquad\qquad\qquad \text{(Easy proof by Jensen&#39;s ineq.)} \\
+
+&amp; H(A|BC) = H(AB|C) - H(B|C) \le H(A|C) + H(B|C) - H(B|C) \le H(A|C)
+
+\\[3ex] &amp; \qquad\qquad H(X_N \mid X_1X_2 \dots X_{N-1}) \le H(X_N
+
+\mid X_2 \dots X_{N-1}) \\ &amp; \qquad\qquad = H(X_{N-1} \mid X_1 \dots
+
+X_{N-2}) \quad \text{\text{平稳性}} \end{aligned}\]</span></p>
+
+<p><strong>性质2.8.2</strong> 对于给定N，平均符号熵大于条件熵。</p>
+
+<p>即： <span class="math inline">\(H_N(X)=\bar H(X_1X_2X_3...X_N)&gt;
+
+H(X_N|X_1X_2...X_{N-1})\)</span></p>
+
+<p>Proof:</p>
+
+<p><span class="math display">\[\begin{aligned}
+
+\frac{1}{N}H(X_1X_2\cdots X_N)
+
+&amp;\overset{\text{强可加性}}{=}\frac
+
+1N\bigl[H(X_1)+H(X_2|X_1)+\cdots+H(X_N|X_{N-1}\cdots X_2X_1)\bigr]\\
+
+&amp;\overset{\text{性质2.8.1}}{&gt;}H(X_N|X_1X_2\cdots X_{N-1}).
+
+\end{aligned}\]</span></p>
+
+<p><strong>性质2.8.3</strong> 平均符号熵随N的增加而非递增</p>
+
+<p>即：</p>
+
+<p><span class="math display">\[\begin{aligned} &amp; \qquad \qquad
+
+H_N(X) \le H_{N-1}(X) \\[2ex] &amp; \text{\text{证明}} \quad
+
+\text{\text{由于}} \quad H_N(X) = H(X_1X_2 \dots X_N)/N \\[1ex] &amp;
+
+\qquad \qquad \qquad \quad = [H(X_1X_2 \dots X_{N-1}) + H(X_N | X_1X_2
+
+\dots X_{N-1})]/N \\[1ex] &amp; \qquad \qquad \qquad \quad =
+
+[(N-1)H_{N-1}(X) + H(X_N | X_1X_2 \dots X_{N-1})]/N \\[-0.5ex] &amp;
+
+\qquad \qquad \qquad \quad \text{why?} \\[1ex] &amp; \text{\text{可得}}
+
+\quad H_N(X) \le [(N-1)H_{N-1}(X) + H_N(X)]/N \\[1ex] &amp; \qquad
+
+\qquad H_N(X) \le H_{N-1}(X) \\[2ex] &amp;
+
+\text{\text{考虑的相关性越多，平均不确定性越小}}
+
+\end{aligned}\]</span></p>
+
+<p><strong>性质2.8.4 极限熵</strong></p>
+
+<p>平均符号熵的极限</p>
+
+<p>平均符号熵的极限 <span
+
+class="math inline">\(H_\infty=\lim\limits_{N\to\infty}H_N(X)\)</span>
+
+存在，并且 <span
+
+class="math display">\[H_\infty=\lim_{N\to\infty}H_N(X)=\lim_{N\to\infty}H(X_N\mid
+
+X_1X_2\cdots X_{N-1}).\]</span> 证明：由于 <span
+
+class="math inline">\(H_N(X)\le H_{N-1}(X)\)</span>，有 <span
+
+class="math display">\[0\le H_N(X)\le H_{N-1}(X)\le\cdots\le
+
+H_1(X)&lt;\infty,\]</span> 故极限存在。现另设一正整数 <span
+
+class="math inline">\(k\)</span>，有 <span
+
+class="math display">\[\begin{aligned}
+
+H_{N+k}(X)&amp;=[H(X_1X_2\cdots X_{N-1})+H(X_N\mid X_1X_2\cdots
+
+X_{N-1})\\
+
+&amp;\quad+\cdots+H(X_{N+k}\mid X_1X_2\cdots X_{N+k-1})]/(N+k)\\
+
+&amp;\le[H(X_1X_2\cdots X_{N-1})+(k+1)H(X_N\mid X_1X_2\cdots
+
+X_{N-1})]/(N+k).
+
+\end{aligned}\]</span> 当 <span
+
+class="math inline">\(k\to\infty\)</span>、<span
+
+class="math inline">\(N\)</span> 固定时，有 <span
+
+class="math display">\[H_\infty(X)\le H(X_N\mid X_1X_2\cdots
+
+X_{N-1});\]</span> 再令 <span
+
+class="math inline">\(N\to\infty\)</span>，即证 <span
+
+class="math display">\[H_\infty(X)\le\lim_{N\to\infty}H(X_N\mid
+
+X_1X_2\cdots X_{N-1}).\]</span> 另外，由性质2.8.2知 <span
+
+class="math display">\[\lim_{N\to\infty}H_N(X)\ge\lim_{N\to\infty}H(X_N\mid
+
+X_1X_2\cdots X_{N-1}).\]</span></p>
+
+<p><strong>定义2.9</strong> 马尔可夫信源</p>
+
+<p>若一个信源满足下面两个条件，则称为马尔可夫信源：
+
+（1）某一时刻信源输出的符号的概率只与当前所处的状态有关，而与以前的状态无关；
+
+（2）信源的当前状态由当前输出符号和前一时刻信源状态唯一确定。</p>
+
+<p>m阶马尔可夫离散信源的数学模型可由一组信源符号集和一组条件概率确定：</p>
+
+<p><span class="math display">\[\begin{bmatrix} X \\ P(X_{m+1} \mid X_1
+
+\cdots X_m) \end{bmatrix}
+
+= \left\{ \begin{array}{c} x_1, x_2, \cdots, x_n \\ p(x_{k_{m+1}} \mid
+
+x_{k_1} x_{k_2} \cdots x_{k_m}) \end{array} \right\},\]</span> 并满足
+
+<span class="math display">\[\sum_{k_{m+1}=1}^{n} p(x_{k_{m+1}} \mid
+
+x_{k_1} x_{k_2} \cdots x_{k_m}) = 1,
+
+\qquad k_1, k_2, \cdots, k_{m+1} = 1, 2, \cdots, n.\]</span></p>
+
+<p><strong>定义2.9.1</strong> 状态空间 <span
+
+class="math inline">\(S\)</span></p>
+
+<p>状态空间就是信源所有可能处于的“状态”的集合。</p>
+
+<p>设信源的基本符号集（字母表）为 <span
+
+class="math inline">\(\mathcal{A} = \{a_1, a_2, \dots,
+
+a_q\}\)</span></p>
+
+<p>如果信源是一个 m 阶马尔可夫信源（即当前输出只与前
+
+m个符号有关），那么它的状态定义为长度为 m的符号序列： <span
+
+class="math inline">\(s_i = (x_{n-m}, x_{n-m+1}, \dots,
+
+x_{n-1})\)</span></p>
+
+<p>此时，状态空间就是所有可能的状态（即所有长度为
+
+m的符号组合）构成的集合：</p>
+
+<p><span class="math inline">\(\mathcal{S} = \{s_1, s_2, \dots,
+
+s_J\}\)</span></p>
+
+<p>状态之间的转移概率 <span class="math inline">\(p(s_j|s_i)\)</span>
+
+.</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig002.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p><strong>定义2.9.2</strong> 状态转移矩阵</p>
+
+<p>对图2.9.1-1，</p>
+
+<p><span class="math display">\[\begin{array}{c@{\quad} c}  &amp;
+
+\begin{array}{ccccc} e_1 &amp; e_2 &amp; e_3 &amp; e_4 &amp; e_5
+
+\end{array} \\ \begin{array}{c} e_1 \\ e_2 \\ e_3 \\ e_4 \\ e_5
+
+\end{array} &amp; \begin{bmatrix} \frac{1}{2} &amp; \frac{1}{4} &amp; 0
+
+&amp; \frac{1}{4} &amp; 0 \\[1ex] 0 &amp; \frac{1}{2} &amp; \frac{1}{2}
+
+&amp; 0 &amp; 0 \\[1ex] 0 &amp; \frac{3}{4} &amp; \frac{1}{4} &amp; 0
+
+&amp; 0 \\[1ex] 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \\[1ex] 0 &amp; 0
+
+&amp; 0 &amp; \frac{3}{4} &amp; \frac{1}{4} \end{bmatrix}
+
+\end{array}\]</span></p>
+
+<p>是它的状态转移矩阵。</p>
+
+<p><strong>性质2.9.1</strong> M阶马尔可夫信源的平均信息量</p>
+
+<p><span class="math display">\[\begin{aligned} H_\infty &amp;=
+
+\lim_{N\to\infty} H(X_N \mid X_1, X_2, \dots, X_{N-1}) = H(X_{m+1} \mid
+
+X_1 X_2 \dots X_m) \\ &amp;= H_{m+1} = \sum_{i=1}^{n^m} p(s_i) H(X \mid
+
+s_i) \\ &amp;= -\sum_{i=1}^{n^m} \sum_{j=1}^{n} p(s_i) p(a_j \mid s_i)
+
+\log_2 p(a_j \mid s_i) \\ &amp;= -\sum_{i=1}^{n^m} \sum_{j=1}^{n^m}
+
+p(s_i) p(s_j \mid s_i) \log_2 p(s_j \mid s_i) \end{aligned}\]</span></p>
+
+<p><strong>性质2.9.2</strong> 马尔可夫链的平稳分布</p>
+
+<p>齐次马尔可夫链：下一时刻的状态只与当前状态有关，与当前时间无关。</p>
+
+<p>若齐次马尔可夫链对一切 <span class="math inline">\(i,j\)</span>
+
+存在不依赖于 <span class="math inline">\(i\)</span> 的极限 <span
+
+class="math display">\[\lim_{n\to\infty}p_n(s_j\mid
+
+s_i)=p(s_j),\]</span> 且满足 <span
+
+class="math display">\[p(s_j)&gt;0,\qquad
+
+\sum_{j=1}^{n^m}p(s_j)=1,\]</span> 则称其具有遍历性，<span
+
+class="math inline">\(p(s_j)\)</span> 称为平稳分布，并满足 <span
+
+class="math display">\[p(s_j)=\sum_{i=1}^{n^m}p(s_i)p(s_j\mid
+
+s_i),\qquad j=1,2,\dots,n^m.\]</span></p>
+
+<p>第二章附录:实际信源的近似</p>
+
+<p><strong>信源熵的相对率</strong> <span
+
+class="math inline">\(\eta\)</span>：为了衡量符号间的相互依赖度，定义信源实际的信息熵与同样符号数的最大熵的比值为信源熵的相对率：
+
+<span class="math display">\[\eta=H_\infty/H_0.\]</span>
+
+<strong>信源冗余度</strong> <span
+
+class="math inline">\(\xi\)</span>：<span
+
+class="math inline">\(1\)</span> 减去信源熵的相对率 <span
+
+class="math inline">\(\eta\)</span>，即 <span
+
+class="math display">\[\xi=1-\eta=(H_0-H_\infty)/H_0.\]</span>
+
+<strong>信息结构/信息变差</strong> <span
+
+class="math inline">\(I_{0\infty}\)</span>：<span
+
+class="math inline">\(I_{0\infty}=H_0-H_\infty\)</span>。</p>
+
+<p>信源的实际熵应为 <span class="math inline">\(H_\infty\)</span>，但
+
+<span class="math inline">\(H_\infty\)</span> 很难得到，于是用 <span
+
+class="math inline">\(H_0\)</span> 来表达信源。</p>
+
+<p><strong>离散信源的时间熵</strong>：应用中通常习惯于看单位时间里发出的平均信息量，由此得出时间熵的概念。时间熵就是用单位时间来表示的熵，通常用
+
+<span class="math inline">\(H_t\)</span>
+
+表示。单位时间的主量纲用秒（s）表示，因此 <span
+
+class="math inline">\(H_t\)</span> 的主量纲为比特每秒（b/s 或
+
+bps），也常用 kb/s、Mb/s、Gb/s（或
+
+kbps、Mbps、Gbps）等，分别表示千比特每秒、兆比特每秒和吉比特每秒。</p>
+
+<h1 id="第三章-离散信道及其容量">第三章 离散信道及其容量</h1>
+
+<p><strong>定义3.1</strong> 离散信道的数学模型</p>
+
+<p>离散信道的数学模型是符号集 <span class="math inline">\(X\)</span>
+
+向符号集 <span class="math inline">\(Y\)</span>
+
+的依概率映射，可以表示为</p>
+
+<p><span class="math inline">\(\vec X\overset{P(\vec y |\vec
+
+x)\text{：}}{\rightarrow }\vec Y\)</span></p>
+
+<p>一般我们可以将信道做以下分类：</p>
+
+<p>（1）无干扰信道。 <span class="math inline">\(p(y_i|x_j)=0\text{ or
+
+}1\)</span> 对任意 <span class="math inline">\((i,j)\)</span> 成立</p>
+
+<p>（2）有干扰无记忆信道。充要条件： <span class="math inline">\(p(\vec
+
+y|\vec x)=p(y_1...y_N|x_1...x_N)=\Pi p(y_i|x_i)\)</span></p>
+
+<p>证明见P69.需要复习联合概率分布到边缘概率分布的部分知识。</p>
+
+<p>（3）有干扰有记忆信道。</p>
+
+<p><strong>定义3.2</strong> 信道疑义度</p>
+
+<p>表示输出端收到输出变量Y的符号后，对于输入端的变量X尚存在的平均不确定性。</p>
+
+<p><span class="math inline">\(H(X|Y)\)</span></p>
+
+<p>定义3.3 互信息、平均互信息：</p>
+
+<p>互信息—— <span class="math inline">\(y_j\)</span> <strong>对</strong>
+
+<span class="math inline">\(x_i\)</span>
+
+<strong>的互信息量定义为后验概率与先验概率比值的对数</strong></p>
+
+<p><span class="math display">\[\begin{aligned} I(x_i; y_j) &amp;=
+
+\log_2 \frac{p(x_i/y_j)}{p(x_i)} \qquad (i=1,2,\dots,n; j=1,2,\dots,m)
+
+\\ &amp;= \log_2 \frac{1}{p(x_i)} - \log_2 \frac{1}{p(x_i/y_j)} \\
+
+&amp;= I(x_i) - I(x_i/y_j) \end{aligned}\]</span></p>
+
+<p>平均互信息——互信息按照<strong>联合概率加权的统计平均值</strong></p>
+
+<p><span
+
+class="math inline">\(I(X;Y)=I(Y;X)=H(X)-H(X|Y)\text{（信道疑义度）}=H(Y)-H(Y|X)\text{（噪声熵）}\)</span></p>
+
+<ul>
+
+<li><p>表示接收到输出符号后平均每个符号获得的关于X的信息量。单位：bit/N-symbol比特每信道</p></li>
+
+<li><p>表示以发送端（信源）的熵为参考，在接收端平均每收到一个符号所获得的信息量。</p></li>
+
+<li><p>表示通信前、后整个系统不确定度减少量</p></li>
+
+</ul>
+
+<p>定义式： <span
+
+class="math inline">\(I(X;Y)=\sum_i\sum_jp(x_iy_j)\log\frac{p(y_i/x_i)}{p(y_j)}\)</span></p>
+
+<p><strong>性质3.3.1 非负性</strong>（当X与Y统计独立时，等于0）—Jensen’s
+
+Ineq</p>
+
+<p><strong>性质3.3.2 极值性</strong> <span
+
+class="math inline">\(I(X;Y)\leq H(X)\)</span>
+
+表明接收者通过信道获得的信息量不可能超过信源本身固有的信息量</p>
+
+<p><strong>性质3.3.3 对称性</strong></p>
+
+<p><strong>性质3.3.4 凸性</strong> 从定义式，根据 <span
+
+class="math inline">\(f(t)=t\log t\)</span> 的凸性求证</p>
+
+<p>若固定信道， <span
+
+class="math inline">\(I(X;Y)=f(P(x_i))\)</span></p>
+
+<p>若固定信源， <span
+
+class="math inline">\(I(X;Y)=f[P(y_j|x_i)]\)</span></p>
+
+<p>一般地，则是二者的二元函数。</p>
+
+<p><strong>定理3.1.1</strong> 给定信道转移概率 <span
+
+class="math inline">\(P(y|x)\)</span> , <span class="math inline">\(I
+
+(X;Y)\)</span> 是 <span class="math inline">\(P(x)\)</span>
+
+的上凸函数。</p>
+
+<p><strong>当固定某信道时，选择不同的信源（其概率分布不同）与信道连接，在信道输出端收到每个符号后获得的信息量是不同的。而且对于每一个固定信道，一定存在有一种信源（某一种概率分布P(x)）,使输出端获得的平均信息量为最大。</strong></p>
+
+<p>我们经常要求解这个最值。首先看定理3.1.1的证明吧，这是一个不太容易的证明。</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig003.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p><strong>定理3.1.2</strong> 给定信源分布 <span
+
+class="math inline">\(P(X)\)</span> ,平均互信息 <span
+
+class="math inline">\(I(X;Y)\)</span> 是信道转移概率 <span
+
+class="math inline">\(P(y|x)\)</span> 的下凸函数。</p>
+
+<p><strong>当信源固定后，选择不同的信道来传输同一信源符号，在信道输出端获得关于信源信息量是不同的。对每一种信源都存在一种最差的信道，此信道的干扰最大，而输出端获得的信息量最小。</strong></p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig004.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>这真是两个很难的证明，特别是对我这种工科学生来讲。不过在整本书范围内，这甚至是显而易见的证明了。</p>
+
+<p>下面，我们介绍N次拓展的离散无记忆<strong>信道</strong>模型。请注意，之前我们介绍的是N次拓展的离散无记忆<strong>信源</strong>。</p>
+
+<p><strong>引理3.1</strong> 设信道的输入输出为 <span
+
+class="math inline">\(X^N,Y^N\)</span> ,则</p>
+
+<p>1） <span
+
+class="math inline">\(H(Y^N|X^N)\leq\sum_1^NH(Y_i|X_i)\)</span></p>
+
+<p><strong>仅当信道无记忆时等式成立。</strong></p>
+
+<p><strong>Proof：</strong></p>
+
+<p><span class="math display">\[H(Y^N \mid X^N) = \sum_{i=1}^N H(Y_i
+
+\mid Y_1 \dots Y_{i-1}, X^N).\]</span> 在给定的条件中，<span
+
+class="math inline">\(X^N\)</span> 包含了所有的 <span
+
+class="math inline">\(X_i\)</span>；并且，<span
+
+class="math inline">\(X^N\)</span> 与 <span
+
+class="math inline">\(Y_1\dots Y_{i-1}\)</span> 一起提供的关于 <span
+
+class="math inline">\(Y_i\)</span> 的信息，至少比单独由 <span
+
+class="math inline">\(X_i\)</span> 提供的信息要多（条件越多，熵越小）：
+
+<span class="math display">\[H(Y_i \mid Y_1 \dots Y_{i-1}, X^N) \le
+
+H(Y_i \mid X_i).\]</span> 由于上述不等式对每一个 <span
+
+class="math inline">\(i\)</span> 都成立，对两边同时求和可得： <span
+
+class="math display">\[\sum_{i=1}^N H(Y_i \mid Y_1 \dots Y_{i-1}, X^N)
+
+\le \sum_{i=1}^N H(Y_i \mid X_i).\]</span> 联立第一步的展开式，即证得：
+
+<span class="math display">\[H(Y^N \mid X^N) \le \sum_{i=1}^N H(Y_i \mid
+
+X_i).\]</span> 等号成立的条件：当且仅当对于所有的 <span
+
+class="math inline">\(i\)</span>，有 <span class="math display">\[H(Y_i
+
+\mid Y_1 \dots Y_{i-1}, X^N) = H(Y_i \mid X_i).\]</span> 这意味着在已知
+
+<span class="math inline">\(X_i\)</span> 的情况下，<span
+
+class="math inline">\(Y_i\)</span> 与其他的输入 <span
+
+class="math inline">\(X\)</span> 以及过去的输出 <span
+
+class="math inline">\(Y_1\dots Y_{i-1}\)</span>
+
+相互独立。这正是“无记忆信道（Memoryless
+
+Channel）”的定义：当前输出仅依赖于当前输入。因此，仅当信道无记忆时，等式成立。</p>
+
+<p>2） <span class="math inline">\(\quad H(X^N \mid Y^N) \le
+
+\sum_{i=1}^N H(X_i \mid Y_i)\)</span></p>
+
+<p>证明<strong>（注意补充）</strong></p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig005.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p><strong>定义3.4 离散无记忆信道模型（DMC）及其N次拓展</strong></p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig006.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig007.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p><strong>定理3.4.1</strong> 对于离散无记忆信道，有：</p>
+
+<p><span class="math inline">\(I(X^N;Y^N)\le
+
+\sum_{i=1}^NI(X_i;Y_i)\)</span></p>
+
+<p>证明:P101.</p>
+
+<p>其信道容量 <span class="math inline">\(C^N=\max I(\vec X,\vec
+
+Y)=\max\sum I(X_i,Y_i)=\sum_{i=1}^N  C_i=NC\)</span>
+
+，这也是一般离散信道的拓展信道其信道容量的最大值。</p>
+
+<p><strong>定理3.4.2</strong> 对于无记忆信源： <span
+
+class="math inline">\(I(X^N;Y^N)\ge \sum_{i=1}^NI(X_i;Y_i)\)</span></p>
+
+<p>推论：对于无记忆信道和无记忆信源， <span
+
+class="math inline">\(I(X^N;Y^N)= \sum_{i=1}^NI(X_i;Y_i)\)</span></p>
+
+<p><strong>定义3.5 信道转移矩阵</strong></p>
+
+<p><span class="math display">\[\pi = \begin{bmatrix} \pi_{11} &amp;
+
+\pi_{12} &amp; \dots &amp; \pi_{1s^N} \\ \pi_{21} &amp; \pi_{22} &amp;
+
+\dots &amp; \pi_{2s^N} \\ \cdot &amp; \cdot &amp; \cdot &amp; \cdot \\
+
+\pi_{r^N1} &amp; \pi_{r^N2} &amp; \dots &amp; \pi_{r^Ns^N} \end{bmatrix}
+
+\\ \text{where} \\ \pi_{kh} = P(b_{h_1}b_{h_2}\dots b_{h_N} \mid
+
+a_{k_1}a_{k_2}\dots a_{k_N}) \\ = \prod_{i=1}^{N} P(b_{h_i} \mid
+
+a_{k_i})\]</span></p>
+
+<p>例如BSC（二元对称信道）的二次扩展信道</p>
+
+<p><span class="math display">\[\begin{bmatrix} \bar{p}^2 &amp; \bar{p}p
+
+&amp; p\bar{p} &amp; p^2 \\ \bar{p}p &amp; \bar{p}^2 &amp; p^2 &amp;
+
+p\bar{p} \\ p\bar{p} &amp; p^2 &amp; \bar{p}^2 &amp; \bar{p}p \\ p^2
+
+&amp; p\bar{p} &amp; \bar{p}p &amp; \bar{p}^2 \end{bmatrix}\]</span></p>
+
+<p><strong>定义3.6</strong> 先验概率，后验概率</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig008.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p><strong>定义3.5</strong> 信道容量</p>
+
+<p><span class="math inline">\(C=\max_{p(x_i)}I(X;Y)\)</span></p>
+
+<p>平均互信息I(X;Y)是信源分布p(x)的上凸函数，是信道传递概率p(y|x)的下凸函数。对于一个固定的信道，总存在一种信源，使传输每个符号平均获得的信息量I(X;Y)最大。
+
+信道容量C只与信道的统计特性p(y|x)有关，而与信源的分布p(x)无关。它是信道的特征参数，反应的是信道的最大的信息传输能力。</p>
+
+<p>含义：（1）给定信道时，对应各种信源分布，求取的最大平均互信息；（2）给定信道时，理论上能传输的最大信息量，表征信道传送信息的最大能力；</p>
+
+<p><strong>定义3.6</strong> 典型信道及其容量</p>
+
+<p><strong>3.6.1 二元对称信道</strong> <span
+
+class="math inline">\(C=1-H(q),q=p(y=0|x=0)\)</span></p>
+
+<p><strong>3.6.2 离散无噪声信道</strong> <span
+
+class="math inline">\(X=(x_1,...,x_n),Y=(y_1,...,y_n)\)</span></p>
+
+<ul>
+
+<li><p>一对一信道 $(m=n)$ $C=\{}max H(X)=\{}log n=\{}log m$
+
+（很简单，损失熵和噪声熵都为0）“=”在信源等概率时取到</p></li>
+
+<li><p>一对多信道 $(n&lt;m)$
+
+即信道矩阵每列只有一个非0元素，不全为0、1，同上（损失熵为0，噪声熵&gt;0）
+
+$C=\{}log n$</p></li>
+
+<li><p>确定信道（ $m&lt;n$ ）即信道矩阵每行只有一个元素1，其他均为0, $C
+
+=\{}log m$</p></li>
+
+<li><p>强对称离散信道（均匀信道）即 $n\{}times n$
+
+均匀阵，每个符号正确传输的概率为 $\{}bar p$ ，其余情况均为 $p/(n-1)$
+
+。直白点说吧！ $\{}boldsymbol{P} = \{}begin{bmatrix} \{}bar{p} &amp;
+
+\{}frac{p}{n-1} &amp; \{}dots &amp; \{}frac{p}{n-1} \{}\{}
+
+\{}frac{p}{n-1} &amp; \{}bar{p} &amp; \{}dots &amp; \{}frac{p}{n-1}
+
+\{}\{} \{}vdots &amp; \{}vdots &amp; \{}vdots &amp; \{}vdots \{}\{}
+
+\{}frac{p}{n-1} &amp; \{}frac{p}{n-1} &amp; \{}dots &amp; \{}bar{p}
+
+\{}end{bmatrix}$ ，其信道容量：</p></li>
+
+</ul>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig009.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig010.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>下面介绍一般性地求解离散信道容量的方法。这是很重要的，我相信它是适合考试的，而且也是有一定综合性的算法。</p>
+
+<p>求离散信道容量的问题可以归咎于：</p>
+
+<p><span class="math display">\[\begin{aligned}
+
+\text {find }p(a_i),i=1,2,3,...,n\\ \text{s.t. }\\\sum_{i=1}^np(a_i)=1
+
+\\I=\max I(X;Y)=C
+
+\end{aligned}\]</span></p>
+
+<p>有LaGrange乘子法：</p>
+
+<p><span class="math inline">\(\text{let }\phi =
+
+I(X;Y)-\lambda[\sum_{i=1}^np(a_i)-1]\)</span></p>
+
+<p>(...后续补充，见课本相应处)</p>
+
+<p><strong>数据处理定理：</strong></p>
+
+<p><strong>定义3.7 串联信道</strong></p>
+
+<p><strong>例如，信宿收到数据后再进行数据处理，数据处理系统可看成一种信道，它与前面传输数据的信道构成串联信道。</strong></p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig011.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>定理3.7.1 数据处理定理</p>
+
+<p><strong>当消息经过多级处理后，随着处理器数目的增多，输入消息与输出消息之间的平均互信息量趋于变小。即</strong></p>
+
+<p><span class="math display">\[\begin{aligned}
+
+I(X;Z)\le I(X;Y)\\I(X;Z)\le I(Y;Z)
+
+\end{aligned}\]</span></p>
+
+<p>证明略，见课本</p>
+
+<p>当信源与信道连接时，若信息传输率达到信道容量，则称此信源与信道达到<strong>匹配</strong>，否则，认为信道有剩余。</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig012.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p><strong>定义3.8</strong> 并联信道及其容量（P104，略）</p>
+
+<h1 id="第四章-波形信源及其信道">第四章 波形信源及其信道</h1>
+
+<p><strong>波形信源是一个随机过程，其信道即为波形信道。</strong></p>
+
+<p>我已经花了很大篇幅考虑随机过程用于描述信源的方法。</p>
+
+<p>现在，让我们直奔主题。</p>
+
+<p>定义4.1 连续信源的表示</p>
+
+<p><span class="math display">\[\begin{pmatrix}\mathbb R
+
+\\p(x)\end{pmatrix}\text{ where }\int_{\mathbb R}p(x)\text{d}x=
+
+1\]</span></p>
+
+<p>定义4.2 连续信源的熵</p>
+
+<p><span class="math inline">\(H_c(x)=-\int_R p(x)\log p(x)\text d
+
+x\)</span></p>
+
+<p>连续信源熵并不是实际信源输出的绝对熵；</p>
+
+<p>连续信源的绝对熵还有一项正的无限大量因为连续信源的可能取值数有无限多；连续信源熵已不能代表信源的平均不确定度，也不能代表连续信源输出的信息量。</p>
+
+<p>定义4.3 连续信源的联合熵和条件熵</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig013.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>经典连续信源的熵：</p>
+
+<ol>
+
+<li><p>均匀分布的连续信源的熵</p></li>
+
+<li><p>高斯分布的连续信源的熵</p></li>
+
+<li><p>指数分布的连续信源的熵</p></li>
+
+</ol>
+
+<p>性质4.3.1 可加性 <span
+
+class="math inline">\(H_c(XY)=H_c(X)+H_c(Y|X)\)</span></p>
+
+<p>Proof:从联合熵的定义式中用 <span
+
+class="math inline">\(p(xy)=p(x)p(y|x)\)</span> 可得。</p>
+
+<p>性质4.3.2 上凸性</p>
+
+<p>性质4.3.3 最大连续熵定理</p>
+
+<p>(1) 限峰值功率的最大熵定理 (2) 限平均功率的最大熵定理 (3)
+
+均值受限条件下的最大熵定理</p>
+
+<p>性质4.3.4 坐标变换后的差熵变换</p>
+
+<p>assume <span class="math inline">\(Y_i=f_i(X_1,...X_N)\)</span> ,the
+
+Jacobian determination of <span class="math inline">\(Y/X\)</span>
+
+is</p>
+
+<p><span class="math display">\[J(\frac YX)=\frac{\partial
+
+(Y_1...Y_N)}{\partial (X_1...X_N)}=  \left |\begin{array}{cccc}
+
+\frac{\partial f_1}{\partial X_1} &amp; \cdots &amp; \frac{\partial
+
+f_N}{\partial X_1}\\\vdots &amp;\vdots &amp; \vdots\\\frac{\partial
+
+f_1}{\partial X_N }&amp;\cdots&amp;\frac{\partial f_N}{\partial X_N}
+
+\end{array}\right|\]</span></p>
+
+<p><span class="math inline">\(\Rightarrow H_c(Y)=H_c(x)+E_x[\log \lvert
+
+J(\frac{Y}{X})\rvert]\)</span></p>
+
+<p>特别地，当 <span class="math inline">\(Y=AX\)</span> ,上式化为 <span
+
+class="math inline">\(J=\det(A)\)</span> , <span
+
+class="math inline">\(H_c(Y)=H_c(X)+\log|\det(A)|\)</span></p>
+
+<p>定义4.4 熵功率</p>
+
+<p>假定限定的平均功率为 <span class="math inline">\(P\)</span>
+
+,记某连续信源的熵为 <span class="math inline">\(H(X)\)</span>
+
+,则与它具有相同熵的高斯信源的平均功率 <span
+
+class="math inline">\(\overline{P}=\overline{\sigma_{X}^{2}}=\frac{1}{2\pi
+
+e}e^{2H(X)}\)</span> 称为熵功率； <span class="math inline">\(P \geq
+
+\overline{P}\)</span></p>
+
+<p>两者之间的差距反映了实际熵和最大熵（高斯熵）之间的距离。即信息变差或冗余的程度。</p>
+
+<p>具体表达式为：</p>
+
+<p><span class="math display">\[I_{p,q} = H_c[p(x), X] - H_c[q(x),
+
+X_{\bar{P}}] = \frac{1}{2} \log_2 2\pi e P - \frac{1}{2} \log_2 2\pi e
+
+\bar{P} = \frac{1}{2} \log_2 \frac{P}{\bar{P}}\]</span></p>
+
+<p>你可能感到疑惑，或者你沉迷于公式中以至于忘记疑惑：什么是一个“信息变差的程度”？</p>
+
+<p>在刚才的表达式中，我们用两个信源概率分布下熵的差定义为信息差。信源的概率分布函数转变，其信息量自然改变。<strong>信息变差可理解为在某些限制条件下，确切测定概率密度</strong>
+
+<span class="math inline">\(q(x)\)</span>
+
+<strong>所获得的信息量。</strong></p>
+
+<p><strong>定义4.5</strong> 连续信道的平均互信息</p>
+
+<p><span
+
+class="math inline">\(I(X;Y)=H(X_n)-H(X_n|Y_n)=H(X)-H(X|Y)\text{
+
+(why?)}\)</span></p>
+
+<p>连续信道的信息传输率 <span
+
+class="math inline">\(R=I(X;Y)\)</span></p>
+
+<p>性质4.5.1 平均互信息的非负性</p>
+
+<p>性质4.5.2 信息不增性</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig014.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>定义4.6 连续信道的信道容量</p>
+
+<p>类似离散信道，定义 <span
+
+class="math inline">\(C=\max_{p(x)}\{I(X;Y)\}\)</span></p>
+
+<p>这一般是很难算出来的。我们考虑最简单的加性连续信道，噪声为连续随机变量
+
+<span class="math inline">\(N\)</span> ，与 <span
+
+class="math inline">\(X\)</span> 统计独立，即 <span
+
+class="math inline">\(Y=X+N\)</span></p>
+
+<p>性质4.6.1 连续加性信道的信道容量。此时，</p>
+
+<p><span class="math display">\[\begin{aligned}
+
+p(xy)=p(xn)\vert J(\frac{(x,n)}{(x,y)})\vert=p(xn)\\
+
+p(y|x)=\frac{p(xy)}{p(x)}=\frac{p(xn)}{p(x)}=\frac{p(x)p(n)}{p(x)}=p(n)
+
+\end{aligned}\]</span></p>
+
+<p><span class="math display">\[\begin{aligned}
+
+\text{ } \text{ } \text{ } \text{ } \text{ } \text{ }
+
+H_c(Y|X)\\=-\iint_{XY}p(x)p(y|x)\log p(y|x)\text d x\text
+
+dy\\=-\iint_{XN}p(x)\cdot p(n)\log p(n)dxdn\\=-\int_N p(n)\log
+
+p(n)dn\{\int_Xp(x)dx\}\\=-\int_N p(n)\log p(n)dn=H_c(N)
+
+\end{aligned}\]</span></p>
+
+<p>对于加性连续信道，其容量</p>
+
+<p><span
+
+class="math inline">\(C=\max\{I(X;Y)\}=\max_{p(x)}\{H_c(Y)\}-H_c(N)\)</span></p>
+
+<p>加性连续信道容量取决于噪声N（即信道）的统计特性和输入随机变量X所受的限制条件。</p>
+
+<p>其中，有一种常见信道即</p>
+
+<p><strong>定义4.7 高斯加性连续信道（AWGN）</strong></p>
+
+<p>颤抖吧！你们将在这里见到香农公式最常见的形态。</p>
+
+<p>在加性连续信道的基础上，</p>
+
+<p><span class="math display">\[\text{let
+
+}p(y|x)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp[\frac{-(y-x)^2}{2\sigma^2}]=\frac{1}{\sqrt{2\pi\sigma^2}}\exp[\frac{-n^2}{2\sigma^2}]=p(n)\]</span></p>
+
+<p>又由性质4.6.1，</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig015.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p><strong>定理4.7.1 AWGN香农公式</strong></p>
+
+<p><span class="math inline">\(C=W\log(1+\frac{P_X}{N_0W}) \text{ ,for
+
+Additive White Gaussian Noise}\)</span></p>
+
+<p>上式中， <span class="math inline">\(W\)</span> 带宽， <span
+
+class="math inline">\(P_X\)</span> 发送信号 X 的平均功率， <span
+
+class="math inline">\(N_0\)</span>
+
+噪声的<strong>单边功率谱密度.</strong></p>
+
+<p>推论4.7.1.1 香农限</p>
+
+<p><strong>当需信道频带宽度不受限制时，实现极限信息传输率所需最低的信噪比是-1.6dB（证明略）</strong></p>
+
+<h1 id="第五章-无失真信源编码定理">第五章 无失真信源编码定理</h1>
+
+<p>我们将要讨论信源编码。信源编码的目的是实现无差错的数字编码，以达到无失真传输。</p>
+
+<p>定义5.1
+
+信源编码。信源编码由编码器完成，离散信源输出的信息是由一个个离散符号组成的随机序列
+
+<span
+
+class="math inline">\(X=(X_1X_2...X_L),X_l\in\{x_1,x_2,...,x_n\}\)</span>
+
+,信源编码是将信源输出的随机符号序列变成码序列 <span
+
+class="math inline">\(Y=(Y_1Y_2...Y_K),y_k\in\{y_1,y_2,...,y_m\}\)</span></p>
+
+<p>编码器的输入是信源符号，输出为编码符号，本质上是从心愿符号到码符号的一一映射。</p>
+
+<p>一些其他定义：</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig016.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>性质5.1.1 若等长码是非奇异码，则它的任意有限长N次扩展码一定也
+
+是非奇异码，等长非奇异码是唯一可译码。 性质5.1.2
+
+若对信源S的N次拓展信源进行等长编码，择信源符号集必须满足 <span
+
+class="math inline">\(q^ N\le r^l,\text{q for the number of symbols,l
+
+for code length. }\)</span></p>
+
+<p>或者等价表示为 <span class="math inline">\(\frac{l}{N}\ge\frac{\lg
+
+q}{\lg r}\)</span>例如：英文电报有32个符号（26个英文字母加上6个字符），
+
+即q=32。若r=2,N=1（即对信源S的逐个符号进行二元 编码），可得： <span
+
+class="math inline">\(l\ge N\frac{\lg q}{\lg r}=\lg 32
+
+=5\)</span><strong>定理5.1.1 等长编码定理。</strong></p>
+
+<p>设离散无记忆信源的信源熵 <span class="math inline">\(H(S)\)</span>
+
+，对长度 <span class="math inline">\(N\)</span>
+
+的信源符号序列进行等长编码，设码字从 <span
+
+class="math inline">\(r\)</span> 个符号的符号集合中选取 <span
+
+class="math inline">\(l\)</span> 个码元组成。 <span
+
+class="math inline">\(\forall \epsilon&gt; 0\)</span>
+
+，译码误差可以任意小的条件为 <span
+
+class="math inline">\(\frac{l}{N}\ge\frac{H(S)+\epsilon}{\log_2
+
+r}\)</span></p>
+
+<p>这个式子怎么理解呢？实际上我们已经知道熵具有极值： <span
+
+class="math inline">\(H(S)\le \log q\)</span>
+
+,所以我们知道性质5.1.2的要求更强，儿定理5.1.1的结论更强。</p>
+
+<p>物理意义：只要码字传输的信息量大于信源携带的信息量
+
+，总可实现几乎无失真编码</p>
+
+<p>为了引入这个定理的证明，我们定义</p>
+
+<p><strong>定义5.2 典型序列。</strong>令 <span
+
+class="math inline">\(H(S)\)</span> 为一个离散无记忆信源的熵，</p>
+
+<p><span
+
+class="math inline">\(A_\epsilon^{(L)}(S)=\{u^L:|-\frac{1}{L}\log_2
+
+p(s^L)-H(S)|\},\text{where }s^L\in S^L\)</span> 称为信源输出长度为L的
+
+<span class="math inline">\(\epsilon\)</span> 典型列集合。</p>
+
+<p><strong>性质5.2.1渐近等分</strong></p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig017.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>下面对等长信源编码定理给出证明：对典型序列 <span
+
+class="math inline">\(-\frac{1}{n}\log_2 p(x_1,x_2,...x_n)\approx
+
+H(X)\)</span> 其数量约为 <span class="math inline">\(2^{NH(S)}\)</span>
+
+个，仅对于典型序列编码，可以证明误码率 <span
+
+class="math inline">\(P_E\)</span>
+
+满足渐进等分性质：（你可以理解为一种类似中心极限定理的存在：即<strong>当序列长度
+
+n 足够大时，一个随机序列“不是典型序列”的概率的上界会趋近于
+
+0。</strong>）</p>
+
+<p><span class="math display">\[P_E\le\text{P}\{\text{not
+
+typical}\}=\text{P}\{|\frac{1}{n}I(x_1,...,x_n)|&gt;\epsilon\}=\text{P}\{|I-nH(X)|^2&gt;
+
+n^2\epsilon^2\}\]</span></p>
+
+<p>对于非负随机变量 <span
+
+class="math inline">\(Y\text{，}P(Y&gt;a)\le\frac{E(Y)}{a},\text{ here
+
+let }Y=|I-nH(X)|^2,a=n^2\epsilon^2(\text{ Markov&#39;s
+
+ineq.}),\)</span></p>
+
+<p><span class="math inline">\(\text{right}\le\frac{\mathbb
+
+E[|I(x_1,x_2,...,x_n)-nH(X)|^2]}{n^2\epsilon^2}\)</span>序列的自信息量是各个变量自信息量的和：
+
+<span class="math inline">\(I(x_1,x_2,...,x_n)=\sum_{i=1}^n
+
+I(x_i)\)</span></p>
+
+<p>同时 <span class="math inline">\(nH(X)=\sum_{i=1}^n H(X)\)</span></p>
+
+<p>对于独立同分布， <span class="math inline">\(|I(x_i)-H(X)|\)</span>
+
+彼此相互独立，均值为0.在求平方的期望时，交叉项的期望为0，只剩下各项的方差/平方期望的和，共n项，故上式
+
+<span class="math inline">\(\text{...}=\frac{\mathbb
+
+E[|I(x_1)-H(X)|^2]n}{n^2\epsilon^2}\)</span></p>
+
+<p>仅对典型序列编码， <span
+
+class="math inline">\(P_E\le\frac{D[I(S)]}{N\epsilon
+
+^2},D[I(S)]\text{为平均自信息的方差。}\)</span></p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig018.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig019.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>定义5.3 编码效率 <span class="math inline">\(\eta =
+
+\frac{H(S)}{\frac{l}{N}\log_2 r}\le 1\)</span>
+
+最佳编码为：编码时对无限长的信源符号进行统一编码（ <span
+
+class="math inline">\(N\to \infty\)</span> ），此时 <span
+
+class="math inline">\(1-\eta\)</span> 可以任意小</p>
+
+<p><strong>推广：</strong>定长编码定理是在平稳无记忆离散信源的条
+
+件下论证的，但它同样适用于平稳有记忆信源，只
+
+是要求有记忆信源的极限熵和极限方差存在即可。
+
+对于平稳有记忆信源，定理中的熵应改为极限熵。</p>
+
+<p>推论5.1.1.1平稳有记忆信源，若极限熵和极限方差存在，则应当满足 <span
+
+class="math inline">\(\frac{l}{N} \ge\frac{H_\infty (S)+\epsilon}{\log
+
+r}\)</span> <strong>一道计算题：</strong></p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig020.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>下面讨论变长编码。</p>
+
+<p>不等长编码的优越性是总体上减少码字的长度。 不等长编码的特殊问题
+
+：</p>
+
+<p><strong>唯一可译性，或者叫做可识别性。</strong>对于一个码，如果存在一种译码方法，使任意若干个码字所组成的字母串只能
+
+唯一地被翻译成这几个码字所对应的事件序列。这个码就被称为是唯一可译的</p>
+
+<p><strong>平均码字长度。</strong>设信源随机变量 <span
+
+class="math inline">\(U\)</span> 的概率分布 为 <span
+
+class="math inline">\(\{a_k,p(a_k),k=1,...,K\}\)</span> 事件 <span
+
+class="math inline">\(a_k\)</span> 对应的码字长度 为 <span
+
+class="math inline">\(n_k\)</span> ，则平均码字长度为 <span
+
+class="math inline">\(\bar n =\sum n_k p(a_k)\)</span>
+
+希望越小越好。</p>
+
+<p><strong>实时译码和（码字资源）容量限制。</strong></p>
+
+<p>定义5.4 逗点码和异字头码。</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig021.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig022.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>这里我花了一些时间理解。实际上，什么样的码是唯一可译码的呢？</p>
+
+<p>定义5.5
+
+唯一可译码。如果任意两个不同的信源符号序列，编码后拼接得到的码流都<strong>不相同</strong>；或者说，任意一个合法的码流只有<strong>唯一一种</strong>切分方式还原成信源序列，这种编码就叫<strong>唯一可译码</strong>。</p>
+
+<p>简单的排查方式：1.首先看是否为逗点或异字头码（充分，用于判定）2.其次排查Kraft-McMillan
+
+不等式。3.使用Sardinas-Patterson算法严格判定。我们会在后续进行详细讲解。</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig023.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>为了引入Kraft’s
+
+Ineq.，我们首先得理解树状数据结构。（此处不做赘述，在数据结构课程已经被折磨过。）</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig024.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig025.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>下面引入</p>
+
+<p><strong>定理5.5.1 Kraft’s Ineq.</strong></p>
+
+<p><span class="math inline">\(m\)</span> 元码元长度为 <span
+
+class="math inline">\(k_i\)</span> 的异前置码存在，当且仅当 <span
+
+class="math inline">\(\sum_{i=1}^n m^{-k_i}\le 1.\)</span></p>
+
+<p><strong>证明（<span class="math inline">\(m\)</span>
+
+叉树展开法）：</strong></p>
+
+<p><strong>必要性（<span
+
+class="math inline">\(\Longrightarrow\)</span>）：</strong>设存在码长为
+
+<span class="math inline">\(k_1,\dots,k_n\)</span> 的 <span
+
+class="math inline">\(m\)</span> 元异前置码，令 <span
+
+class="math inline">\(K=\max_i k_i\)</span>。构造深度为 <span
+
+class="math inline">\(K\)</span> 的满 <span
+
+class="math inline">\(m\)</span> 叉树，叶子总数为 <span
+
+class="math inline">\(m^K\)</span>。由于是异前置码，各码字互不为前缀，对应节点互不为祖先与后代，因此向下展开到深度
+
+<span class="math inline">\(K\)</span> 的叶子集合两两不交。长度为 <span
+
+class="math inline">\(k_i\)</span> 的码字占据 <span
+
+class="math inline">\(m^{K-k_i}\)</span> 个叶子，故 <span
+
+class="math display">\[\sum_{i=1}^{n} m^{K-k_i}\le m^K.\]</span>
+
+两边同除以 <span class="math inline">\(m^K\)</span>，得 <span
+
+class="math display">\[\sum_{i=1}^{n} m^{-k_i}\le 1.\]</span></p>
+
+<p><strong>充分性（<span
+
+class="math inline">\(\Longleftarrow\)</span>）：</strong>设 <span
+
+class="math inline">\(\sum_{i=1}^{n} m^{-k_i}\le
+
+1\)</span>，并将码长排序为 <span class="math inline">\(k_1\le
+
+k_2\le\dots\le k_n\)</span>。在满 <span class="math inline">\(m\)</span>
+
+叉树中依次选节点：对第 <span class="math inline">\(i\)</span> 个码字，前
+
+<span class="math inline">\(i-1\)</span> 个码字在深度 <span
+
+class="math inline">\(k_i\)</span> 处共占 <span
+
+class="math inline">\(\sum_{j=1}^{i-1}m^{k_i-k_j}\)</span> 个节点。深度
+
+<span class="math inline">\(k_i\)</span> 的剩余可用节点数为 <span
+
+class="math display">\[m^{k_i}-\sum_{j=1}^{i-1}m^{k_i-k_j}=m^{k_i}\left(1-\sum_{j=1}^{i-1}m^{-k_j}\right).\]</span>
+
+由条件及 <span class="math inline">\(m^{-k_i}&gt;0\)</span>，有 <span
+
+class="math inline">\(1-\sum_{j=1}^{i-1}m^{-k_j}\ge
+
+m^{-k_i}\)</span>，从而剩余节点数 <span class="math inline">\(\ge
+
+m^{k_i}\cdot m^{-k_i}=1\)</span>。故深度 <span
+
+class="math inline">\(k_i\)</span> 处至少存在一个可用节点，选作第 <span
+
+class="math inline">\(i\)</span> 个码字并删去其后代。依次构造至 <span
+
+class="math inline">\(i=n\)</span>，即得异前置码。</p>
+
+<p>满足克拉夫特不等式，不一定唯一可译。</p>
+
+<p>例题：</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig026.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig027.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig028.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p><strong>定理5.6 变长编码定理。</strong></p>
+
+<p>对离散无记忆信源 <span class="math inline">\(S\)</span>
+
+，设平均符号熵 <span class="math inline">\(H(S)\)</span> .有 <span
+
+class="math inline">\(r\)</span>
+
+个码元的码符号集，一定存在一种无失真编码方法，其码字的平均长度满足</p>
+
+<p><span class="math inline">\(\frac{H(S)}{\log_2 r} \le \overline{L}
+
+&lt; 1 + \frac{H(S)}{\log_2 r}\)</span>证明方法：</p>
+
+<p>下界——</p>
+
+<p><span class="math display">\[\begin{aligned}
+
+H(S)-\bar L\log r =-\sum_{i=1}^q P(s_i)\log P(s_i)-\log r\sum_{i=1}^q
+
+P(s_i)l_i\\=\sum_{i=1}^q P(s_i)\log
+
+\frac{r^{-l_i}}{P(s_i)}\le\log(\sum_{i=1}^qP(s_i)\frac{r^{-l_i}}{P(s_i)})=\log(\sum_{i=1}^qr^{-l_i})\le\log
+
+1=0
+
+\end{aligned}\]</span></p>
+
+<p>上界——</p>
+
+<p>构造一个唯一可译码：</p>
+
+<p><span class="math display">\[\begin{aligned} &amp;\text{\text{令} }
+
+l_i = \left\lceil \log_r \frac{1}{P(s_i)} \right\rceil
+
+\text{\text{，则}} \\ &amp;\quad \sum_{i} r^{-l_i} \le \sum_{i}
+
+r^{-\log_r \frac{1}{P(s_i)}} = 1 \\ &amp;\text{\text{因} } \{l_i\}
+
+\text{ \text{满足克拉夫特不等式，故存在码长为} } \{l_i\} \text{
+
+\text{的唯一可译码。对于该唯一可译码，显然有}} \\ &amp;\quad
+
+\overline{L} = \sum_{i} P(s_i)l_i \le \sum_{i} P(s_i)\left(\log_r
+
+\frac{1}{P(s_i)} + 1\right) = \frac{H(S)}{\log r} + 1
+
+\end{aligned}\]</span></p>
+
+<p>推论5.6.1 多符号情况</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig029.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig030.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig031.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>定理5.7 Shannon’s 1st Theorom.</p>
+
+<p>设 <span class="math inline">\(S^N\)</span> 为 <span
+
+class="math inline">\(q\)</span> 元离散无记忆信源 <span
+
+class="math inline">\(S\)</span> 的 <span
+
+class="math inline">\(N\)</span> 次拓展信源。若 <span
+
+class="math inline">\(X=\{x_1,...,x_r\}\)</span>
+
+是对扩展信源进行编码的码符号集，则总可以找到一种编码方法构成唯一可译码，使得信源
+
+<span class="math inline">\(S\)</span>
+
+中的每一个符号所需的平均编码长度满足 <span
+
+class="math inline">\(\frac{H(S)}{\log_2 r}+\frac{1}{N}&gt;\frac{\bar
+
+L_N}{N}\ge\frac{H(S)}{\log_2 r}\)</span></p>
+
+<h1 id="第六章-有噪声信道编码定理">第六章 有噪声信道编码定理</h1>
+
+<p>上一章节的主要内容有两条：</p>
+
+<p>等长信源编码定理：离散无记忆信源，当 <span
+
+class="math inline">\(\frac{l}{N}\ge\frac{H(X)+\epsilon}{\log
+
+r}\)</span> , <span class="math inline">\(N\)</span>
+
+足够大时，可以使得译码差错任意小</p>
+
+<p>变长信源编码定理：离散无记忆信源，一定存在一种无失真编码，其平均码长
+
+<span class="math inline">\(1+\frac{H(S)}{\log_2 r}&gt;\bar
+
+L\ge\frac{H(S)}{\log_2 r}\)</span></p>
+
+<p>我们最后给出了Shannon的第一定理。这一章，我们讨论的问题是：一般信道存在噪声和干扰，那么在有噪信道中进行无错
+
+传输可以达到的最大信息传输率是多少呢？这个问题的答案被称为香农第二定理。</p>
+
+<p>定义6.1 译码准则。</p>
+
+<p>译码准则就是一个输出符号集到输入符号集的函数。即 <span
+
+class="math inline">\(F(b_j)=a_i\)</span></p>
+
+<p>译码准则设计的自然依据就是：使得平均错误概率最小。为了设计这样的译码准则，我们首先介绍</p>
+
+<p>定义6.2 错误概率——误码率</p>
+
+<p><span class="math inline">\(P(e|b_j)=1-P(F(b_j)|b_j)\)</span></p>
+
+<p>平均误码率 <span
+
+class="math inline">\(P_e=\sum_{j=1}^sp(b_j)(1-P(F(b_j)|b_j))\)</span></p>
+
+<p>为了让误码率最小，先让要在收到一个符号以后译成具有最大后验概率的
+
+那个输入符号。这种译码准则称为“最大后验概率准则”
+
+或“最小错误概率准则”。此时译码函数 <span
+
+class="math inline">\(F(b_j)=a_j^*\)</span> 满足 <span
+
+class="math inline">\(P(a^*_j|b_j)\ge P(a_i|b_j),a_i\ne a_j^*\)</span>
+
+根绝Bayers定律，上式可以写作 <span class="math inline">\(\frac{P(b_j
+
+\mid a_j^*)P(a_j^*)}{P(b_j)} \ge \frac{P(b_j \mid
+
+a_i)P(a_i)}{P(b_j)}\)</span>当信源等概率分布，上式写为 <span
+
+class="math inline">\(P(b_j \mid a_j^*)\ge P(b_j \mid a_i)\)</span>
+
+这称为最大似然译码准则，方法是收到一个 <span
+
+class="math inline">\(b_j\)</span>后，在信道矩阵的第j列，选择最大的值所对应的输入符号作为
+
+译码输出</p>
+
+<p>平均错误译码概率为：</p>
+
+<p><span class="math display">\[\begin{aligned} P_E &amp;= \sum_j
+
+P(b_j)P(e \mid b_j) = \sum_j \left[1 - P(F(b_j) \mid b_j)\right]P(b_j)
+
+\\ &amp;= 1 - \sum_j P(F(b_j), b_j) = \sum_{i,j} P(a_i, b_j) - \sum_j
+
+P(F(b_j), b_j) \\ &amp;= \sum_{i,j} P(a_i, b_j) - \sum_j P(a_j^*, b_j) =
+
+\sum_{j, i: a_i \neq a_j^*} P(a_i, b_j) \end{aligned}\]</span></p>
+
+<p>例题：</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig032.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>由上述讨论可以知道，平均错误概率和译码规则有关。我们给出费诺不等式：</p>
+
+<p><strong>定理6.1.1
+
+费诺不等式：信道疑义度与平均错误概率的关系。</strong> <span
+
+class="math inline">\(H(X\mid Y)\le H(P_E)+P_E\log(r-1)\)</span></p>
+
+<p>Proof:</p>
+
+<p><span class="math display">\[\begin{aligned} \quad &amp; H(P_E) +
+
+P_E\log(r-1) = P_E\log\frac{1}{P_E} + (1-P_E)\log\frac{1}{1-P_E} +
+
+P_E\log(r-1) \\ &amp;= \sum_{j,i: a_i \neq a_j^*} p(a_i,
+
+b_j)\log\frac{r-1}{P_E} + \sum_j p(a_j^*, b_j)\log\frac{1-P_E}{P_E}
+
+\\[1ex] \text{\text{条件熵}}\quad &amp; H(X \mid Y) = \sum_{i,j} p(a_i,
+
+b_j)\log\frac{1}{p(a_i \mid b_j)} \\ &amp;= \sum_{j,i: a_i \neq a_j^*}
+
+p(a_i, b_j)\log\frac{1}{p(a_i \mid b_j)} + \sum_j p(a_j^*,
+
+b_j)\log\frac{1}{p(a_j^* \mid b_j)} \\[1ex] \text{\text{故有}}\quad
+
+&amp; H(X \mid Y) - H(P_E) - P_E\log(r-1) \\ &amp;= \sum_{j,i: a_i \neq
+
+a_j^*} p(a_i, b_j)\log\frac{P_E}{(r-1)p(a_i \mid b_j)} + \sum_j p(a_j^*,
+
+b_j)\log\frac{1-P_E}{p(a_j^* \mid b_j)} \\[1ex]
+
+\text{\text{应用不等式}}\quad &amp; \log x \le x - 1 \quad
+
+\text{\text{得}} \\ &amp; H(X \mid Y) - H(P_E) - P_E\log(r-1) \\
+
+&amp;\le \sum_{j,i: a_i \neq a_j^*} p(a_i,
+
+b_j)\left[\frac{P_E}{(r-1)p(a_i \mid b_j)} - 1\right] + \sum_j p(a_j^*,
+
+b_j)\left[\frac{1-P_E}{p(a_j^* \mid b_j)} - 1\right] \\ &amp;=
+
+\frac{P_E}{r-1}\sum_{j,i: a_i \neq a_j^*} p(b_j) - \sum_{j,i: a_i \neq
+
+a_j^*} p(a_i, b_j) + (1-P_E)\sum_j p(b_j) - \sum_j p(a_j^*, b_j) \\
+
+&amp;= P_E - P_E + (1-P_E) - (1-P_E) = 0 \quad
+
+\text{\text{移项证得费诺不等式}} \end{aligned}\]</span></p>
+
+<p>这个证明看了半天懵懵懂懂的。。。</p>
+
+<p>我们直接从结论出发，看看费诺不等式的物理意义。收到Y后产生的对X的平均不确定性分为两个部分。</p>
+
+<p>（1）是否产生 <span class="math inline">\(P_E\)</span> 错误的不确定性
+
+<span class="math inline">\(H(P_E)\)</span></p>
+
+<p>（2）输入符号发送而产生的最大不确定性 <span
+
+class="math inline">\(P_E\log(r-1)\)</span></p>
+
+<p><span class="math display">\[\begin{aligned} H(X \mid Y) &amp;\le
+
+H(X, E \mid Y) = H(E \mid Y) + H(X \mid E, Y) \\ &amp;= H(E \mid Y) +
+
+P_E H(X \mid E=1, Y) + (1-P_E)H(X \mid E=0, Y) \\ &amp;\le H(E) + P_E
+
+\log(|X|-1) + (1-P_E)\cdot 0 \end{aligned}\]</span></p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig033.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>下面讨论如何通过编码方法来降低错误概率。不妨考虑一个二元对称信道
+
+<span class="math inline">\(\{0,1\}\to\{0,1\},p=0.01,\bar p
+
+=0.99\)</span></p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig034.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>设输入等概率。如何提高信道传输的正确率呢？可以尝试用下面的方法</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig035.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>此时译码端采用择多译码，即根据接受序列中0和1谁多进行判断。这种编码可以纠正码字中的一位码元出错。</p>
+
+<p>重复的次数 <span class="math inline">\(n\)</span> 很大时，可以使得
+
+<span class="math inline">\(P_E\)</span>
+
+很小，但信息传输率却很低。。利用简单重复编码来减少平均错误概率是以降低信
+
+39 息传输率R作为代价的,即“牺牲有效性，换取可靠性” 。信息传输率 <span
+
+class="math inline">\(R={\log M\over n}\)</span>
+
+.这其实就像通信原理里面学的纠错码，例如7，4-汉明码或循环码这些。</p>
+
+<p>还存在另外一个问题，M=4时，有70种选取方法，而选取方法不同，错误率也不同。我们比较下面两种选取方法：</p>
+
+<p>第一种： 000 011 101 110</p>
+
+<p>第二种： 000 001 010 100</p>
+
+<p>可以计算得第一种方法的错误率为 <span class="math inline">\(2\times
+
+10^{-2}\)</span></p>
+
+<p>第二种方法的错误率为 <span class="math inline">\(2.28\times
+
+10^{-2}\)</span></p>
+
+<p>第一种方法好：在第一种方法中，如果000有一位出错，就可以判定出错了；而在第二种方法中，如果000中任何一位出错，就变成了其他的合法的码字，无法判断是否出错。原因是，第二种方法中，码字之间太“象”了，或者说太“近”了。</p>
+
+<p>我们再讨论一个例子。</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig036.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>（所谓最大似然译码准则，就是：比较接收码和可用码组的各个码的Hamming
+
+distance（定义6.2），选择相同位数最多的可用码作为译码结果。）</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig037.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>我们当然可以用通信原理刚刚考完（是笔者刚刚考完）的知识看看这里。对于输入序列，其信息位为
+
+<span class="math inline">\((a_1,a_2)\)</span>
+
+，显然它是一个（5，2）线性分组码。容易写出其监督矩阵</p>
+
+<p><span class="math display">\[H=\begin{bmatrix} 1 &amp; 1 &amp; 1
+
+&amp; 0 &amp; 0\\ 1 &amp; 0 &amp; 0 &amp; 1 &amp; 0\\ 1 &amp; 1 &amp; 0
+
+&amp; 0 &amp; 1 \end{bmatrix}\]</span></p>
+
+<p>，生成矩阵</p>
+
+<p><span class="math display">\[G=\begin{bmatrix} 1 &amp; 0 &amp; 1
+
+&amp; 1 &amp; 1\\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1
+
+\end{bmatrix}\]</span></p>
+
+<p>根据汉明距离和纠错检错的关系<span class="math inline">\(d_{min}\ge
+
+e+1,d_{min}\ge 2t+1,d_{min}\ge e+t+1.\)</span> 当然它可以纠错2位。</p>
+
+<p>然而在这份笔记中我还没有介绍</p>
+
+<p>定义6.2 Hamming Distance。</p>
+
+<p>对于一个CodeBook中任意两个码字 <span
+
+class="math inline">\(\alpha,\beta\)</span> ，定义 <span
+
+class="math inline">\(D(\alpha,\beta)=\sum_{k=1}^n \alpha_k
+
++\beta_k\)</span>
+
+,其中下标k标识第k位。注意这个加法是在伽罗瓦域内定义的，对于n元码，其对应在
+
+<span class="math inline">\(\text{GF}(q)\)</span> 上。对于二元码， <span
+
+class="math inline">\(\text{GF}(2)\)</span>
+
+上的加法为异或（模2加），上式化为 <span
+
+class="math inline">\(D(\alpha,\beta)=\sum_{k=1}^n \alpha_k
+
+\oplus\beta_k\)</span></p>
+
+<p>显然 <span class="math inline">\(d_{min}\uparrow
+
+,P_E\downarrow\)</span></p>
+
+<p>关于Galois Fields，(13 封私信) 信道编码系列(三)：伽罗华域(Galois
+
+Fields) - 知乎这篇文字讲的比较详细。</p>
+
+<p>定义6.3 最小距离译码准则。它等价于最大似然译码准则，
+
+也就是收到一个码字后，把它译成与它汉明距离最近的输入码字，这样可以使平均错误率最小。</p>
+
+<p>定理6.4 Shannon’s 2nd Theorom.有噪信道编码定理。</p>
+
+<p>表述：设有离散无记忆信道其信道容量 <span
+
+class="math inline">\(C\)</span> .当信息传输率 <span
+
+class="math inline">\(R={\log_2 M\over
+
+n}(M:\text{消息数量，}n\text{：码长})\)</span> 满足 <span
+
+class="math inline">\(R&lt; C\)</span> ，只要码长 <span
+
+class="math inline">\(n\)</span> 足够长，总可以在输入 <span
+
+class="math inline">\(X^n\)</span> 符号集中找到 <span
+
+class="math inline">\(M=2^{nR}\)</span>个码字组成的一组码和对应的译码准则，使得输出端的平均译码错误概率
+
+<span class="math inline">\(P_E\to0\)</span> ，可以任意小。</p>
+
+<p>Proof：略。</p>
+
+<p>逆定理：</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig038.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig039.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>定理6.5 对于AWGN带限信号，设噪声功率为 <span
+
+class="math inline">\(P_n\)</span> ，带宽为 <span
+
+class="math inline">\(W\)</span> ，信号平均功率受限为 <span
+
+class="math inline">\(P_s\)</span> ，则：</p>
+
+<p>（1）当 <span class="math inline">\(R\le
+
+C=W\log_2(1+\frac{P_s}{P_n})\)</span>
+
+，总可以找到一种信道编码在信道中以信息传输率 <span
+
+class="math inline">\(R\)</span> 传输信息，使得平均错误概率任意小。</p>
+
+<p>（2）当 <span class="math inline">\(R&gt; C\)</span>
+
+找不到任何信道编码可以在信道中以 <span class="math inline">\(R\)</span>
+
+传输信息，而使平均错误概率任意小。</p>
+
+<p>对于离散无记忆信道， <span class="math inline">\(P_E\)</span>
+
+趋于零的速度是与码长n成指数关系，即当 <span class="math inline">\(R&lt;
+
+C\)</span> 时，平均错误概率为 <span class="math inline">\(P_E\le
+
+\text{exp}[-nE_r(R)]\)</span> ,其中 <span
+
+class="math inline">\(E_r(R)\)</span> 为随机编码函数。</p>
+
+<div class="minipage">
+
+<p><img src="../assets/notes/information-theory/fig040.jpg" style="width:82.0%;height:50.0%"
+
+alt="image" /></p>
+
+</div>
+
+<p>定理6.6 联合信源信道编码定理。</p>
+
+<p><strong>（信源—信道编码定理）</strong> 若 <span
+
+class="math inline">\(S^n = (S_1, S_2, \cdots, S_n)\)</span>
+
+是有限符号集的随机序列并满足渐进分割性（APE），且 信源S极限熵 <span
+
+class="math inline">\(H_\infty &lt; C\)</span> ，则存在信源-信道编码，其
+
+<span class="math inline">\(P_E \to 0\)</span> 。
+
+反之，对于任意平稳随机序列，若极限熵 <span
+
+class="math inline">\(H_\infty &gt; C\)</span>，
+
+则错误概率远离零，即不可能在信道中以任意小的错误概率发送这随机序列。</p>
+
+<h1 id="第七章-保真度准则下的信源编码">第七章
+
+保真度准则下的信源编码</h1>
+
+<p>定义7.1 失真度的测量：失真度。</p>
+
+<p>设信源变量 <span class="math inline">\(U_r\)</span> 其概率分布为
+
+<span class="math inline">\(P(u_i)\)</span> ，接收端变量为 <span
+
+class="math inline">\(V\)</span> 。对于一对 <span
+
+class="math inline">\((u_i,v_j)\)</span> ,我们定义非负的 <span
+
+class="math inline">\(d(u_i,v_j)\)</span>
+
+为单个符号的失真度，用来表征信源发出一个符号 <span
+
+class="math inline">\(u_i\)</span> 而在接收端再现成 <span
+
+class="math inline">\(v_j\)</span> 所引起的误差或失真。可以将
+
+所有失真函数排列成</p>
+
+<p><span class="math display">\[D = \begin{bmatrix} d(u_1, v_1) &amp;
+
+d(u_1, v_2) &amp; \dots &amp; d(u_1, v_s) \\ d(u_2, v_1) &amp; d(u_2,
+
+v_2) &amp; \dots &amp; d(u_2, v_s) \\ \dots \\ d(u_r, v_1) &amp; d(u_r,
+
+v_2) &amp; \dots &amp; d(u_r, v_s) \end{bmatrix}\]</span></p>
+
+<p>，称为失真矩阵。</p>
+
+<p>失真函数是失真度的单调增函数。特别地，对离散信源 <span
+
+class="math inline">\((r=s)\)</span> 定义汉明失真为</p>
+
+<p><span
+
+class="math display">\[d(u_i,v_j)=\begin{cases}0,u_i=v_j\\1,u_i\ne
+
+v_j\end{cases}.\]</span></p>
+
+<p>失真矩阵为</p>
+
+<p><span class="math display">\[D = \begin{bmatrix} 0 &amp; 1 &amp;
+
+\dots &amp; 1 \\ 1 &amp; 0 &amp; \dots &amp; 1 \\ \dots \\ 1 &amp; 1
+
+&amp; \dots &amp; 0 \end{bmatrix}\]</span></p>
+
+<p>对删除信源，接收变量大于信源变量的情况，定义单个符号失真函数为</p>
+
+<p><span class="math display">\[d(u_i,v_j)=\begin{cases}1,i\ne
+
+j(\text{except }j = s\text{ cases})\\0,i=j\\1/2,j=s(\text{for all
+
+}i)\end{cases}\]</span></p>
+
+<p>对对称信源 <span class="math inline">\(r=s\)</span>，定义 <span
+
+class="math inline">\(d=(v_j-u_i)^2\)</span> ...</p>
+
+<p><strong>定义7.2 平均失真度</strong> <span
+
+class="math display">\[\bar{D}=\sum_{U,V}P(u,v)d(u,v)=\sum_{i=1}^{r}\sum_{j=1}^{s}P(u_i)P(v_j\mid
+
+u_i)d(u_i,v_j)=E[d(u_i,v_j)].\]</span></p>
+
+<p><strong>定义7.3 保真度准则</strong> 给定 <span
+
+class="math inline">\(D\)</span>，要求 <span class="math inline">\(\bar
+
+D\le D\)</span>。对 <span class="math inline">\(N\)</span>
+
+维信源序列，要求 <span class="math inline">\(\bar D(N)\le
+
+ND\)</span>。</p>
+
+<p>凡满足保真度准则的这些试验信道称为D失真许可的试
+
+验信道。把所有D失真许可的试验信道组成一个集合，用符号 <span
+
+class="math inline">\(B_D\)</span> 表示。</p>
+
+<p>当信源和失真函数给定后，我们总希望在满足保真度准
+
+则下寻找再现信源消息所必须获得的最低平均信息量，即寻
+
+找平均互信息的最小值。</p>
+
+<p>定义7.4 信息率失真函数。</p>
+
+<p><span class="math inline">\(I(U;V)\)</span> 是 <span
+
+class="math inline">\(P(v_j|u_i)\)</span> 的U型凸函数。故总可以在 <span
+
+class="math inline">\(B_D\)</span> 中找到某试验信道，使得 <span
+
+class="math inline">\(R=I(U;V)\)</span>
+
+达到最小值。这个最小值为率失真函数 <span
+
+class="math inline">\(R_D=\min_{B_D}\{I(U;V)\}\)</span> 。其物理意义是在
+
+<span class="math inline">\(\bar D\le D\)</span>
+
+的前提下，信宿必须获得的平均信息量的最小值，是信源必须输出的最小信息率。引入R(D)，是为了解决在允许失真度D条件下，信源编码
+
+到底能压缩到什么程度的问题，它给出了保真度条件下信源
+
+信息率可被压缩的最低限度。</p>
+
+<p><strong>信息率失真函数的性质</strong></p>
+
+<p><strong>性质7.4.1（有界性）</strong> <span
+
+class="math inline">\(R(D)\)</span> 的定义域为 <span
+
+class="math inline">\([D_{\min},D_{\max}]\)</span>，其中 <span
+
+class="math display">\[D_{\min}=\min_{u_i,v_j}d(u_i,v_j),\qquad
+
+D_{\max}=\min_{v_j}\sum_{i=1}^{r}P(u_i)d(u_i,v_j).\]</span>
+
+当失真矩阵每行至少有一个零元素时 <span
+
+class="math inline">\(D_{\min}=0\)</span>。且 <span
+
+class="math display">\[R(D_{\min})=H(U),\qquad R(D_{\max})=0,\]</span>
+
+当 <span class="math inline">\(D\ge D_{\max}\)</span> 时 <span
+
+class="math inline">\(R(D)=0\)</span>。</p>
+
+<p><strong>性质7.4.2（单调性与连续性）</strong> <span
+
+class="math inline">\(R(D)\)</span> 是 <span
+
+class="math inline">\(D\)</span> 的单调递减连续函数。</p>
+
+<p><strong>性质7.4.3（凸性）</strong> <span
+
+class="math inline">\(R(D)\)</span> 是 <span
+
+class="math inline">\(D\)</span> 的下凸函数（U 型凸函数）。</p>
+
+<p><strong>二元信源与连续信源的 <span
+
+class="math inline">\(R(D)\)</span></strong></p>
+
+<p><strong>二元对称信源（汉明失真）</strong> 设 <span
+
+class="math inline">\(P(0)=P(1)=1/2\)</span>，则 <span
+
+class="math display">\[R(D)=\begin{cases}
+
+1-H(D), &amp; 0\le D\le \dfrac12,\\[4pt]
+
+0, &amp; D&gt;\dfrac12.
+
+\end{cases}\]</span> 其中 <span
+
+class="math inline">\(H(D)=-D\log_2D-(1-D)\log_2(1-D)\)</span>。</p>
+
+<p><strong>一般二元信源</strong> 设 <span
+
+class="math inline">\(P(0)=p\)</span>，汉明失真，则 <span
+
+class="math display">\[R(D)=H(p)-H(D),\qquad 0\le D\le
+
+\min\{p,1-p\}.\]</span></p>
+
+<p><strong>连续高斯信源</strong> 限平均功率 <span
+
+class="math inline">\(P\)</span>，失真函数 <span
+
+class="math inline">\(d(u,v)=(u-v)^2\)</span>，则 <span
+
+class="math display">\[R(D)=\frac12\log_2\frac{P}{D},\qquad 0&lt;D\le
+
+P.\]</span></p>
+
+<p><strong>保真度准则下的信源编码定理（香农第三定理）</strong></p>
+
+<p><strong>定理（正定理）</strong> 设 <span
+
+class="math inline">\(R(D)\)</span>
+
+为离散无记忆信源的信息率失真函数，失真测度有界。对任意允许失真 <span
+
+class="math inline">\(D\)</span> 及任意 <span
+
+class="math inline">\(\varepsilon&gt;0\)</span>，当码长 <span
+
+class="math inline">\(n\)</span> 足够长时，一定存在一种信源编码 <span
+
+class="math inline">\(C\)</span>，其码字个数 <span
+
+class="math inline">\(M\le
+
+2^{n[R(D)+\varepsilon]}\)</span>，使编码后的平均失真度 <span
+
+class="math inline">\(\bar D\le D\)</span>（即使信息传输率 <span
+
+class="math inline">\(R&#39;=\frac{\log_2 M}{n}\)</span> 任意接近 <span
+
+class="math inline">\(R(D)\)</span>）。</p>
+
+<p><strong>定理（逆定理）</strong> 不存在平均失真度不超过 <span
+
+class="math inline">\(D\)</span>、而信息传输率 <span
+
+class="math inline">\(R&#39;&lt;R(D)\)</span> 的信源编码。即若 <span
+
+class="math inline">\(R&#39;&lt;R(D)\)</span>，任何编码的平均失真必大于
+
+<span class="math inline">\(D\)</span>。</p>
+
+<p><strong>意义</strong> <span class="math inline">\(R(D)\)</span>
+
+是保真度准则下信源信息率可压缩的最低限度：允许失真 <span
+
+class="math inline">\(D\)</span>
+
+越大，所需信息率越小；无失真信源编码的极限 <span
+
+class="math inline">\(H(X)\)</span> 只是 <span
+
+class="math inline">\(D=0\)</span> 时的特例。</p>
+
+<p><strong>联合有失真信源信道编码定理</strong></p>
+
+<p><strong>定理（信息—传输定理）</strong> 离散无记忆信源 <span
+
+class="math inline">\(S\)</span> 的信息率失真函数为 <span
+
+class="math inline">\(R(D)\)</span>，离散无记忆信道的信道容量为 <span
+
+class="math inline">\(C\)</span>。若 <span class="math display">\[C\ge
+
+R(D),\]</span> 则信源序列可以在该信道输出端以失真不大于 <span
+
+class="math inline">\(D\)</span> 重现。若考虑时间，设信源每秒输出 <span
+
+class="math inline">\(1/T_s\)</span> 个符号、信道每秒传输 <span
+
+class="math inline">\(1/T_c\)</span> 个符号，则条件为 <span
+
+class="math display">\[\frac{C}{T_c}\ge\frac{R(D)}{T_s}.\]</span>
+
+反之，若 <span
+
+class="math inline">\(C&lt;R(D)\)</span>，则不可能以失真不大于 <span
+
+class="math inline">\(D\)</span> 重现信源序列。</p>
+
+<p>因此，在 <span class="math inline">\(C\ge R&#39;\ge R(D)\)</span>
+
+时，可分别进行信源编码与信道编码：信源编码把信息率由 <span
+
+class="math inline">\(H(X)\)</span> 压缩到 <span
+
+class="math inline">\(R&#39;\ge R(D)\)</span>，平均失真不超过 <span
+
+class="math inline">\(D\)</span>；信道编码再使错误概率任意小，从而使接收端总失真不超过
+
+<span class="math inline">\(D\)</span>，实现有效性与可靠性的兼顾。</p>
+
+<p><strong>有失真信源编码定理的实用意义</strong></p>
+
+<p><strong>例</strong> 二元等概无记忆信源，<span
+
+class="math inline">\(H(X)=1\)</span> bit/符号，无失真编码每个符号需 1
+
+bit。若允许汉明失真，对 <span class="math inline">\(N=3\)</span>
+
+次扩展信源（8 个等概序列）压缩为 <span
+
+class="math inline">\(M=2\)</span> 个码字：把 000、001、010、100 译为
+
+0，把 111、110、101、011 译为 1。此时信息传输率 <span
+
+class="math display">\[R&#39;=\frac{\log_2 2}{3}=\frac13\
+
+\text{bit/符号},\]</span> 平均失真 <span
+
+class="math inline">\(D&#39;=\dfrac{3\times1+3\times1}{8\times3}=\dfrac14\)</span>。可见
+
+<span class="math inline">\(R&#39;=\frac13\)</span> 已大于 <span
+
+class="math inline">\(R(\frac14)=1-H(\frac14)\approx0.189\)</span>，在允许失真
+
+<span class="math inline">\(D&#39;=\frac14\)</span> 下信源信息率由 1
+
+降到了 <span class="math inline">\(\frac13\)</span>。</p>
+
+<p><strong>局限</strong>
+
+香农第三定理只是存在定理：（1）实际信源统计特性难以精确描述、失真测度带主观性，<span
+
+class="math inline">\(R(D)\)</span> 计算困难；（2）即使求出 <span
+
+class="math inline">\(R(D)\)</span>，如何构造达到极限的编码方法仍需研究。实际中常用矢量量化、变换编码等逼近该极限。</p>
+
+<h1 id="第八章-无失真的信源编码">第八章 无失真的信源编码</h1>
+
+<p><strong>定义8.1 码的分类与性能指标</strong></p>
+
+<p>设信源有 <span class="math inline">\(q\)</span> 个符号，用 <span
+
+class="math inline">\(m\)</span> 元码符号集对其编码，第 <span
+
+class="math inline">\(i\)</span> 个符号的码字为 <span
+
+class="math inline">\(c_i\)</span>，码长为 <span
+
+class="math inline">\(l_i\)</span>。若所有码字互不相同，称为<strong>非奇异码</strong>；若任意信源符号序列编码后得到的码流都能唯一地切分还原，称为<strong>唯一可译码</strong>；若任何一个码字都不是另一个码字的前缀，称为<strong>异字头码</strong>（即时码）。异字头码一定是唯一可译码，反之不一定。定义<strong>平均码长</strong>
+
+<span class="math display">\[\bar L=\sum_{i=1}^{q}p_i l_i,\]</span>
+
+<strong>编码效率</strong> <span
+
+class="math display">\[\eta=\frac{H(S)}{\bar L\log_2
+
+m}\quad(\text{二元码 }m=2\text{ 时 }\eta=\frac{H(S)}{\bar L}),\]</span>
+
+以及<strong>冗余度</strong> <span
+
+class="math inline">\(\gamma=1-\eta\)</span>。由变长编码定理（定理5.6）有
+
+<span class="math display">\[\frac{H(S)}{\log_2 m}\le \bar
+
+L&lt;\frac{H(S)}{\log_2 m}+1,\]</span> 故 <span
+
+class="math inline">\(\eta\le 1\)</span>，且 <span
+
+class="math inline">\(\bar L\)</span> 越接近下界，编码效率越高。</p>
+
+<p><strong>一、香农编码</strong></p>
+
+<p><strong>定义8.2 香农编码</strong> 二进制香农编码的步骤如下：</p>
+
+<ol>
+
+<li><p>将信源符号按概率从大到小排列：<span
+
+class="math inline">\(p(x_1)\ge p(x_2)\ge\cdots\ge
+
+p(x_n)\)</span>；</p></li>
+
+<li><p>计算累加概率 <span
+
+class="math display">\[p_a(x_i)=\sum_{k=1}^{i-1}p(x_k),\qquad
+
+p_a(x_1)=0;\]</span></p></li>
+
+<li><p>确定码长 <span class="math inline">\(l_i\)</span>，使其满足 <span
+
+class="math display">\[-\log_2 p(x_i)\le l_i&lt;-\log_2
+
+p(x_i)+1,\]</span> 即 <span class="math inline">\(l_i=\left\lceil-\log_2
+
+p(x_i)\right\rceil\)</span>；</p></li>
+
+<li><p>将累加概率 <span class="math inline">\(p_a(x_i)\)</span>
+
+写成二进制小数（乘 2 取整），取小数点后 <span
+
+class="math inline">\(l_i\)</span> 位作为 <span
+
+class="math inline">\(x_i\)</span> 的码字。</p></li>
+
+</ol>
+
+<p>按上述步骤得到的码是异字头码，因而一定是唯一可译码。这是因为对 <span
+
+class="math inline">\(i&lt;j\)</span> 有 <span
+
+class="math display">\[p_a(x_j)-p_a(x_i)\ge p(x_i)\ge 2^{-l_i},\]</span>
+
+故二者二进制展开的前 <span class="math inline">\(l_i\)</span>
+
+位必不相同，任意两个码字都不存在前缀关系。香农码的编码方法系统、唯一，但码长按
+
+<span class="math inline">\(-\log_2p_i\)</span>
+
+向上取整，一般效率不高。</p>
+
+<p><strong>例8.1</strong> 设信源 <span
+
+class="math display">\[\begin{bmatrix}X\\P(X)\end{bmatrix}=
+
+\begin{bmatrix}x_1&amp;x_2&amp;x_3&amp;x_4&amp;x_5&amp;x_6&amp;x_7\\
+
+0.20&amp;0.19&amp;0.18&amp;0.17&amp;0.15&amp;0.10&amp;0.01\end{bmatrix}.\]</span>
+
+求其二元香农码、平均码长和编码效率。</p>
+
+<p>各符号的码长、累加概率及码字如下表（累加概率的二进制展开取小数点后
+
+<span class="math inline">\(l_i\)</span> 位）：</p>
+
+<div class="center">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th style="text-align: center;">符号</th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(p_i\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(-\log_2p_i\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(l_i\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(p_a(x_i)\)</span></th>
+
+<th style="text-align: center;">码字</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td style="text-align: center;"><span
+
+class="math inline">\(x_1\)</span></td>
+
+<td style="text-align: center;">0.20</td>
+
+<td style="text-align: center;">2.322</td>
+
+<td style="text-align: center;">3</td>
+
+<td style="text-align: center;">0.00</td>
+
+<td style="text-align: center;">000</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;"><span
+
+class="math inline">\(x_2\)</span></td>
+
+<td style="text-align: center;">0.19</td>
+
+<td style="text-align: center;">2.396</td>
+
+<td style="text-align: center;">3</td>
+
+<td style="text-align: center;">0.20</td>
+
+<td style="text-align: center;">001</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;"><span
+
+class="math inline">\(x_3\)</span></td>
+
+<td style="text-align: center;">0.18</td>
+
+<td style="text-align: center;">2.474</td>
+
+<td style="text-align: center;">3</td>
+
+<td style="text-align: center;">0.39</td>
+
+<td style="text-align: center;">011</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;"><span
+
+class="math inline">\(x_4\)</span></td>
+
+<td style="text-align: center;">0.17</td>
+
+<td style="text-align: center;">2.556</td>
+
+<td style="text-align: center;">3</td>
+
+<td style="text-align: center;">0.57</td>
+
+<td style="text-align: center;">100</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;"><span
+
+class="math inline">\(x_5\)</span></td>
+
+<td style="text-align: center;">0.15</td>
+
+<td style="text-align: center;">2.737</td>
+
+<td style="text-align: center;">3</td>
+
+<td style="text-align: center;">0.74</td>
+
+<td style="text-align: center;">101</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;"><span
+
+class="math inline">\(x_6\)</span></td>
+
+<td style="text-align: center;">0.10</td>
+
+<td style="text-align: center;">3.322</td>
+
+<td style="text-align: center;">4</td>
+
+<td style="text-align: center;">0.89</td>
+
+<td style="text-align: center;">1110</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;"><span
+
+class="math inline">\(x_7\)</span></td>
+
+<td style="text-align: center;">0.01</td>
+
+<td style="text-align: center;">6.644</td>
+
+<td style="text-align: center;">7</td>
+
+<td style="text-align: center;">0.99</td>
+
+<td style="text-align: center;">1111110</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p>例如 <span
+
+class="math inline">\(p_a(x_3)=0.39=(0.011000\cdots)_2\)</span>，取前 3
+
+位得 <span class="math inline">\(011\)</span>；<span
+
+class="math inline">\(p_a(x_7)=0.99=(0.1111110\cdots)_2\)</span>，取前 7
+
+位得 <span class="math inline">\(1111110\)</span>。</p>
+
+<p>信源熵为 <span
+
+class="math display">\[H(X)=-\sum_{i=1}^{7}p_i\log_2p_i\approx 2.6087\
+
+\text{bit/symbol},\]</span> 平均码长 <span class="math display">\[\bar
+
+L=3(0.20+0.19+0.18+0.17+0.15)+4\times0.10+7\times0.01
+
+=2.67+0.40+0.07=3.14,\]</span> 编码效率 <span
+
+class="math display">\[\eta=\frac{H(X)}{\bar
+
+L}=\frac{2.6087}{3.14}\approx 0.8308=83.08\%.\]</span></p>
+
+<p><strong>二、费诺编码</strong></p>
+
+<p><strong>定义8.3 费诺编码</strong> 二进制费诺编码的步骤如下：</p>
+
+<ol>
+
+<li><p>将信源符号按概率从大到小排列；</p></li>
+
+<li><p>把序列分成两大组，使两组概率之和尽可能接近相等（<span
+
+class="math inline">\(m\)</span> 元码分成 <span
+
+class="math inline">\(m\)</span>
+
+组，使各组概率之和尽可能接近）；</p></li>
+
+<li><p>给第一组分配码元 0，第二组分配码元 1（<span
+
+class="math inline">\(m\)</span> 元码依次分配 <span
+
+class="math inline">\(0,1,\dots,m-1\)</span>）；</p></li>
+
+<li><p>对每一组重复步骤
+
+2、3，直至每组只含一个符号；从第一级到最后一级依次读出各符号的码字。</p></li>
+
+</ol>
+
+<p>费诺码也是异字头码，因而唯一可译。当每次分组都能使两组概率接近相等时，费诺码效率很高；但分组方式不唯一（尤其当存在多种“最接近”分法时），不同分法得到的平均码长可能略有不同。</p>
+
+<p><strong>例8.2</strong> 对例8.1
+
+的信源作二元费诺编码，求平均码长和编码效率。</p>
+
+<p>第一次分组：<span class="math inline">\(\{x_1,x_2,x_3\}\)</span>
+
+的概率和为 <span class="math inline">\(0.57\)</span>，<span
+
+class="math inline">\(\{x_4,x_5,x_6,x_7\}\)</span> 的概率和为 <span
+
+class="math inline">\(0.43\)</span>，二者之差 <span
+
+class="math inline">\(0.14\)</span> 最小，故分为 <span
+
+class="math inline">\(0\)</span> 组和 <span
+
+class="math inline">\(1\)</span> 组。继续分组： <span
+
+class="math display">\[\begin{aligned}
+
+&amp;\{x_1,x_2,x_3\}\ (0.57)\to \{x_1\}\ (0.20)\ \text{与}\ \{x_2,x_3\}\
+
+(0.37),\\
+
+&amp;\{x_2,x_3\}\to \{x_2\}\ (0.19)\ \text{与}\ \{x_3\}\ (0.18),\\
+
+&amp;\{x_4,x_5,x_6,x_7\}\ (0.43)\to \{x_4\}\ (0.17)\ \text{与}\
+
+\{x_5,x_6,x_7\}\ (0.26),\\
+
+&amp;\{x_5,x_6,x_7\}\ (0.26)\to \{x_5\}\ (0.15)\ \text{与}\ \{x_6,x_7\}\
+
+(0.11),\\
+
+&amp;\{x_6,x_7\}\to \{x_6\}\ (0.10)\ \text{与}\ \{x_7\}\ (0.01).
+
+\end{aligned}\]</span> 于是得费诺码：</p>
+
+<div class="center">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th style="text-align: center;">符号</th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_1\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_2\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_3\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_4\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_5\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_6\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_7\)</span></th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td style="text-align: center;">码字</td>
+
+<td style="text-align: center;">00</td>
+
+<td style="text-align: center;">010</td>
+
+<td style="text-align: center;">011</td>
+
+<td style="text-align: center;">10</td>
+
+<td style="text-align: center;">110</td>
+
+<td style="text-align: center;">1110</td>
+
+<td style="text-align: center;">1111</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;">码长</td>
+
+<td style="text-align: center;">2</td>
+
+<td style="text-align: center;">3</td>
+
+<td style="text-align: center;">3</td>
+
+<td style="text-align: center;">2</td>
+
+<td style="text-align: center;">3</td>
+
+<td style="text-align: center;">4</td>
+
+<td style="text-align: center;">4</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p>平均码长 <span class="math display">\[\bar
+
+L=2(0.20+0.17)+3(0.19+0.18+0.15)+4(0.10+0.01)
+
+=0.74+1.56+0.44=2.74,\]</span> 编码效率 <span
+
+class="math display">\[\eta=\frac{2.6087}{2.74}\approx
+
+0.9521=95.21\%.\]</span> 与例8.1
+
+相比，费诺码的平均码长更短、效率更高。</p>
+
+<p><strong>三、霍夫曼编码</strong></p>
+
+<p><strong>定义8.4 二元霍夫曼编码</strong>
+
+二元霍夫曼编码的步骤如下：</p>
+
+<ol>
+
+<li><p>将信源符号按概率从大到小排列；</p></li>
+
+<li><p>给概率最小的两个符号分别分配码元 0 和
+
+1，并将二者合并成一个新符号，其概率为二者概率之和；</p></li>
+
+<li><p>将合并后的缩减信源重新按概率从大到小排列，重复步骤
+
+2，直至缩减信源只剩一个概率为 1 的符号；</p></li>
+
+<li><p>从最后一级缩减信源开始，沿合并路径反向读出各符号的码字。</p></li>
+
+</ol>
+
+<p>由于每次合并都是把两个概率最小的符号放在同一父节点下，概率大的符号处于树的较上层、码长较短，概率小的符号处于较下层、码长较长，故霍夫曼码能使平均码长最短。</p>
+
+<p><strong>例8.3</strong> 对例8.1
+
+的信源作二元霍夫曼编码，求平均码长、编码效率和码长方差。</p>
+
+<p>编码时的逐次合并过程为： <span class="math display">\[\begin{aligned}
+
+&amp;(0.20,0.19,0.18,0.17,0.15,0.10,0.01)\\
+
+&amp;\xrightarrow{0.10+0.01=0.11}(0.20,0.19,0.18,0.17,0.15,0.11)\\
+
+&amp;\xrightarrow{0.15+0.11=0.26}(0.26,0.20,0.19,0.18,0.17)\\
+
+&amp;\xrightarrow{0.18+0.17=0.35}(0.35,0.26,0.20,0.19)\\
+
+&amp;\xrightarrow{0.20+0.19=0.39}(0.39,0.35,0.26)\\
+
+&amp;\xrightarrow{0.35+0.26=0.61}(0.61,0.39)
+
+\xrightarrow{0.61+0.39=1}(1).
+
+\end{aligned}\]</span> 按“概率较小的分支取 0、较大的分支取
+
+1”的约定，可得一种霍夫曼码：</p>
+
+<div class="center">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th style="text-align: center;">符号</th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_1\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_2\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_3\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_4\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_5\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_6\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_7\)</span></th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td style="text-align: center;">概率</td>
+
+<td style="text-align: center;">0.20</td>
+
+<td style="text-align: center;">0.19</td>
+
+<td style="text-align: center;">0.18</td>
+
+<td style="text-align: center;">0.17</td>
+
+<td style="text-align: center;">0.15</td>
+
+<td style="text-align: center;">0.10</td>
+
+<td style="text-align: center;">0.01</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;">码字</td>
+
+<td style="text-align: center;">01</td>
+
+<td style="text-align: center;">00</td>
+
+<td style="text-align: center;">111</td>
+
+<td style="text-align: center;">110</td>
+
+<td style="text-align: center;">101</td>
+
+<td style="text-align: center;">1001</td>
+
+<td style="text-align: center;">1000</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;">码长</td>
+
+<td style="text-align: center;">2</td>
+
+<td style="text-align: center;">2</td>
+
+<td style="text-align: center;">3</td>
+
+<td style="text-align: center;">3</td>
+
+<td style="text-align: center;">3</td>
+
+<td style="text-align: center;">4</td>
+
+<td style="text-align: center;">4</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p>平均码长 <span class="math display">\[\bar
+
+L=2(0.20+0.19)+3(0.18+0.17+0.15)+4(0.10+0.01)
+
+=0.78+1.50+0.44=2.72,\]</span> 编码效率 <span
+
+class="math display">\[\eta=\frac{H(X)}{\bar
+
+L}=\frac{2.6087}{2.72}\approx 0.9591=95.91\%.\]</span> 码长方差为 <span
+
+class="math display">\[\sigma^2=\sum_{i=1}^{7}p_i(l_i-\bar L)^2
+
+=0.39(2-2.72)^2+0.50(3-2.72)^2+0.11(4-2.72)^2
+
+\approx 0.4216,\]</span> 标准差 <span
+
+class="math inline">\(\sigma\approx 0.649\)</span>。</p>
+
+<p><strong>性质8.4.1 霍夫曼码的最优性</strong>
+
+对给定的离散无记忆信源和码符号集，在所有异字头码中，霍夫曼码的平均码长最短，因而编码效率最高，且满足
+
+<span class="math display">\[\bar L&lt;\frac{H(S)}{\log_2 m}+1.\]</span>
+
+证明思路：在最优的二元异字头码中，概率最小的两个符号必具有相同的最大码长，且它们的码字只在最后一位不同；否则可通过交换或缩短码字得到更短的平均码长。因此可将这两个最小概率符号合并为一个概率等于二者之和的新符号，得到缩减信源；原信源的最优码与缩减信源的最优码一一对应，二者平均码长相差
+
+<span
+
+class="math inline">\(p_{n-1}+p_n\)</span>。反复合并即得到霍夫曼编码过程，故霍夫曼码最优。<span
+
+class="math inline">\(m\)</span> 元情形同理。</p>
+
+<p><strong>定义8.5 <span class="math inline">\(m\)</span>
+
+进制霍夫曼编码</strong> 对 <span class="math inline">\(m\)</span>
+
+元码，每次将概率最小的 <span class="math inline">\(m\)</span>
+
+个符号合并为一个新符号（分配码元 <span
+
+class="math inline">\(0,1,\dots,m-1\)</span>）。为使最后一步恰好合并
+
+<span class="math inline">\(m\)</span> 个符号，信源符号数 <span
+
+class="math inline">\(n\)</span> 应满足 <span
+
+class="math display">\[n\equiv 1\pmod{m-1}.\]</span> 若不满足，需补充
+
+<span class="math inline">\(s\)</span> 个概率为 0 的虚拟符号，使 <span
+
+class="math display">\[n+s\equiv 1\pmod{m-1},\]</span>
+
+第一次合并时让虚拟符号参与合并，合并后删去虚拟符号对应的码字，以后每次仍取概率最小的
+
+<span class="math inline">\(m\)</span> 个符号合并。</p>
+
+<p><strong>例8.4</strong> 信源 <span
+
+class="math inline">\(\left[\begin{smallmatrix}X\\P\end{smallmatrix}\right]=\left[\begin{smallmatrix}x_1&amp;x_2&amp;x_3&amp;x_4\\0.4&amp;0.3&amp;0.2&amp;0.1\end{smallmatrix}\right]\)</span>，作三进制霍夫曼编码，求平均码长和编码效率。</p>
+
+<p>这里 <span class="math inline">\(n=4\)</span>，<span
+
+class="math inline">\(m=3\)</span>，<span
+
+class="math inline">\(n-1=3\)</span> 不能被 <span
+
+class="math inline">\(m-1=2\)</span> 整除，故补 1 个概率为 0
+
+的虚拟符号，共 5 个符号。第一次合并最小的 3 个：<span
+
+class="math inline">\(0+0.1+0.2=0.3\)</span>；剩下 <span
+
+class="math inline">\(0.4,0.3,0.3\)</span>，第二次将三者合并为
+
+1。分配码元后得</p>
+
+<div class="center">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th style="text-align: center;">符号</th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_1\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_2\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_3\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(x_4\)</span></th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td style="text-align: center;">概率</td>
+
+<td style="text-align: center;">0.4</td>
+
+<td style="text-align: center;">0.3</td>
+
+<td style="text-align: center;">0.2</td>
+
+<td style="text-align: center;">0.1</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;">码字</td>
+
+<td style="text-align: center;">0</td>
+
+<td style="text-align: center;">1</td>
+
+<td style="text-align: center;">20</td>
+
+<td style="text-align: center;">21</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;">码长</td>
+
+<td style="text-align: center;">1</td>
+
+<td style="text-align: center;">1</td>
+
+<td style="text-align: center;">2</td>
+
+<td style="text-align: center;">2</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p>平均码长（以三进制码元计） <span class="math display">\[\bar
+
+L=1(0.4+0.3)+2(0.2+0.1)=1.3\ \text{三进制码元/符号}.\]</span> 信源熵
+
+<span class="math display">\[H_2(X)=-\sum p_i\log_2p_i\approx 1.8464\
+
+\text{bit/symbol},
+
+\qquad
+
+H_3(X)=\frac{H_2(X)}{\log_2 3}\approx 1.1650\
+
+\text{trit/symbol},\]</span> 编码效率 <span
+
+class="math display">\[\eta=\frac{H_3(X)}{\bar
+
+L}=\frac{1.1650}{1.3}\approx 0.8961=89.61\%.\]</span></p>
+
+<p><strong>性质8.4.2 码长方差与编码实现</strong>
+
+霍夫曼码不唯一：概率相同的符号排序可以不同，0、1
+
+码元的分配也可以互换，但这些变化不改变平均码长；不同的合并次序可能得到码长分布不同、码长方差不同的码。在平均码长相同的情况下，应使合并后的新符号尽可能排在其他同概率符号之前（即放在缩减信源中靠前的位置），这样短码得到更充分利用，码长方差减小，译码缓冲器容量需求和实现复杂度也随之降低。</p>
+
+<p><strong>四、游程编码</strong></p>
+
+<p><strong>定义8.6 游程与游程长度</strong>
+
+二元序列中连续出现相同符号的一段称为<strong>游程</strong>。连续“0”的一段称为
+
+0 游程，其长度记为 <span
+
+class="math inline">\(L(0)\)</span>；连续“1”的一段称为 1
+
+游程，其长度记为 <span class="math inline">\(L(1)\)</span>。0 游程和 1
+
+游程总是交替出现。</p>
+
+<p><strong>定义8.7 游程变换</strong> 用交替出现的 0 游程长度和 1
+
+游程长度表示二元序列，称为游程变换。例如 <span
+
+class="math display">\[000101110010001\cdots
+
+\quad\longleftrightarrow\quad
+
+31132131\cdots\]</span> 其中 <span
+
+class="math inline">\(000|1|0|111|00|1|000|1\)</span>
+
+对应的游程长度依次为 <span
+
+class="math inline">\(3,1,1,3,2,1,3,1\)</span>。只要约定起始符号（通常约定第一个游程为
+
+0
+
+游程），游程变换就是一一对应的可逆变换，变换前后信息量不变。它把二元序列变换为多元的游程长度序列，削弱了原序列符号之间的相关性，便于对游程长度再作霍夫曼编码或算术编码。</p>
+
+<p><strong>性质8.7.1 游程长度的概率分布</strong> 设二元独立序列中 <span
+
+class="math inline">\(P(0)=p_0\)</span>，<span
+
+class="math inline">\(P(1)=p_1=1-p_0\)</span>，则 0 游程长度 <span
+
+class="math inline">\(L(0)\)</span> 和 1 游程长度 <span
+
+class="math inline">\(L(1)\)</span> 均服从几何分布： <span
+
+class="math display">\[P[L(0)=l]=p_0^{l-1}p_1,\qquad
+
+P[L(1)=l]=p_1^{l-1}p_0,\qquad l=1,2,\dots\]</span> 由此可得均值与熵：
+
+<span class="math display">\[E[L(0)]=\frac{1}{p_1},\qquad
+
+E[L(1)]=\frac{1}{p_0},\]</span> <span
+
+class="math display">\[H[L(0)]=\frac{H_2(p_0)}{p_1},\qquad
+
+H[L(1)]=\frac{H_2(p_0)}{p_0},\]</span> 其中 <span
+
+class="math inline">\(H_2(p_0)=-p_0\log_2p_0-p_1\log_2p_1\)</span>。由于游程变换可逆，按游程平均符号数归一后得到的熵率仍为
+
+<span class="math inline">\(H_2(p_0)\)</span>，没有信息损失。</p>
+
+<p>实际中，游程长度序列是多元序列，通常对 0 游程和 1
+
+游程分别作霍夫曼编码（或统一作算术编码）。短游程出现概率大、分配短码，长游程概率小、分配长码，从而压缩数据；若限定最大游程长度，则将超长游程分段表示。游程编码广泛用于传真、二值图像等压缩标准中，本身常作为预处理与熵编码结合使用。</p>
+
+<p><strong>五、算术编码</strong></p>
+
+<p><strong>定义8.8 算术编码</strong>
+
+算术编码是一种非分组（非块）编码。它从整个信源序列出发，利用符号的累积概率，把信源序列映射为区间
+
+<span class="math inline">\([0,1)\)</span>
+
+内的一个子区间，再用该子区间内的一个二进制小数作为序列的码字。</p>
+
+<p>设信源符号为 <span
+
+class="math inline">\(a_1,a_2,\dots,a_m\)</span>，概率为 <span
+
+class="math inline">\(p(a_j)\)</span>，定义累积分布 <span
+
+class="math display">\[F(a_j)=\sum_{k=1}^{j-1}p(a_k),\qquad
+
+F(a_1)=0.\]</span> 对已输入的序列 <span
+
+class="math inline">\(s\)</span>，记其对应区间为 <span
+
+class="math display">\[[F(s),\,F(s)+A(s)),\]</span> 其中区间宽度 <span
+
+class="math inline">\(A(s)=P(s)\)</span> 等于序列 <span
+
+class="math inline">\(s\)</span> 的概率。再输入一个符号 <span
+
+class="math inline">\(a_j\)</span> 时，区间按 <span
+
+class="math display">\[F(sa_j)=F(s)+A(s)F(a_j),\qquad
+
+A(sa_j)=A(s)p(a_j)\]</span> 递推。对二元信源 <span
+
+class="math inline">\(P(0)=p_0\)</span>、<span
+
+class="math inline">\(P(1)=p_1\)</span>，上式具体为 <span
+
+class="math display">\[F(s0)=F(s),\quad A(s0)=A(s)p_0;\qquad
+
+F(s1)=F(s)+A(s)p_0,\quad A(s1)=A(s)p_1.\]</span></p>
+
+<p><strong>编码方法</strong>：从初始区间 <span
+
+class="math inline">\(F(\varepsilon)=0\)</span>、<span
+
+class="math inline">\(A(\varepsilon)=1\)</span>
+
+出发，按输入序列逐符号递推，得到最终区间 <span
+
+class="math inline">\([F(s),F(s)+A(s))\)</span>；选择码长 <span
+
+class="math inline">\(l\)</span> 使 <span
+
+class="math display">\[2^{-l}\le A(s)&lt;2^{-(l-1)},\]</span>
+
+取区间内一个 <span class="math inline">\(l\)</span> 位二进制小数（常取
+
+<span class="math inline">\(\lceil F(s)2^l\rceil/2^l\)</span>）作为序列
+
+<span class="math inline">\(s\)</span> 的码字。</p>
+
+<p><strong>译码方法</strong>：把收到的码字看作 <span
+
+class="math inline">\([0,1)\)</span> 内的小数 <span
+
+class="math inline">\(x\)</span>，从初始区间开始，判断 <span
+
+class="math inline">\(x\)</span>
+
+落在哪个符号的子区间中，输出该符号并把当前区间缩小为该子区间；重复此过程，直到译出预定长度的序列或区间宽度小于规定值。</p>
+
+<p><strong>例8.5</strong> 二元无记忆信源 <span
+
+class="math inline">\(P(0)=0.6\)</span>、<span
+
+class="math inline">\(P(1)=0.4\)</span>，对序列 <span
+
+class="math inline">\(s=010\)</span>
+
+进行算术编码和译码，并求编码效率。</p>
+
+<p>按递推式计算：</p>
+
+<div class="center">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th style="text-align: center;">已输入序列</th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(F(s)\)</span></th>
+
+<th style="text-align: center;"><span
+
+class="math inline">\(A(s)\)</span></th>
+
+<th style="text-align: center;">对应区间</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td style="text-align: center;">空串 <span
+
+class="math inline">\(\varepsilon\)</span></td>
+
+<td style="text-align: center;">0</td>
+
+<td style="text-align: center;">1</td>
+
+<td style="text-align: center;"><span
+
+class="math inline">\([0,1)\)</span></td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;">0</td>
+
+<td style="text-align: center;">0</td>
+
+<td style="text-align: center;">0.6</td>
+
+<td style="text-align: center;"><span
+
+class="math inline">\([0,0.6)\)</span></td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;">01</td>
+
+<td style="text-align: center;"><span
+
+class="math inline">\(0+0.6\times0.6=0.36\)</span></td>
+
+<td style="text-align: center;"><span
+
+class="math inline">\(0.6\times0.4=0.24\)</span></td>
+
+<td style="text-align: center;"><span
+
+class="math inline">\([0.36,0.60)\)</span></td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: center;">010</td>
+
+<td style="text-align: center;">0.36</td>
+
+<td style="text-align: center;"><span
+
+class="math inline">\(0.24\times0.6=0.144\)</span></td>
+
+<td style="text-align: center;"><span
+
+class="math inline">\([0.36,0.504)\)</span></td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p>序列概率 <span
+
+class="math inline">\(P(010)=0.6\times0.4\times0.6=0.144\)</span>。因为
+
+<span class="math display">\[2^{-3}=0.125\le
+
+0.144&lt;0.25=2^{-2},\]</span> 取 <span
+
+class="math inline">\(l=3\)</span>。计算 <span
+
+class="math display">\[\frac{\lceil0.36\times2^3\rceil}{2^3}=\frac{\lceil2.88\rceil}{8}=\frac{3}{8}=0.375=(0.011)_2,\]</span>
+
+且 <span class="math inline">\(0.375\in[0.36,0.504)\)</span>，故码字为
+
+<span class="math inline">\(011\)</span>。</p>
+
+<p>译码时令 <span class="math inline">\(x=0.375\)</span>：</p>
+
+<ol>
+
+<li><p>初始区间 <span class="math inline">\([0,1)\)</span>，符号 0 对应
+
+<span class="math inline">\([0,0.6)\)</span>，符号 1 对应 <span
+
+class="math inline">\([0.6,1)\)</span>。因 <span
+
+class="math inline">\(0.375&lt;0.6\)</span>，译出 0，区间缩为 <span
+
+class="math inline">\([0,0.6)\)</span>；</p></li>
+
+<li><p>在 <span class="math inline">\([0,0.6)\)</span> 内，0 对应 <span
+
+class="math inline">\([0,0.36)\)</span>，1 对应 <span
+
+class="math inline">\([0.36,0.6)\)</span>。因 <span
+
+class="math inline">\(0.375\ge0.36\)</span>，译出 1，区间缩为 <span
+
+class="math inline">\([0.36,0.6)\)</span>；</p></li>
+
+<li><p>在 <span class="math inline">\([0.36,0.6)\)</span> 内，0 对应
+
+<span class="math inline">\([0.36,0.504)\)</span>，1 对应 <span
+
+class="math inline">\([0.504,0.6)\)</span>。因 <span
+
+class="math inline">\(0.375&lt;0.504\)</span>，译出 0，区间缩为 <span
+
+class="math inline">\([0.36,0.504)\)</span>。</p></li>
+
+</ol>
+
+<p>故译码结果为 <span
+
+class="math inline">\(010\)</span>，与发送序列一致。</p>
+
+<p>该信源熵为 <span class="math display">\[H(0.6,0.4)=-0.6\log_2
+
+0.6-0.4\log_2 0.4\approx 0.97095\ \text{bit/symbol},\]</span> 序列 <span
+
+class="math inline">\(010\)</span> 的熵为 <span
+
+class="math inline">\(3H=2.91285\)</span> bit，码长 <span
+
+class="math inline">\(l=3\)</span> bit，故编码效率 <span
+
+class="math display">\[\eta=\frac{3H}{l}=\frac{2.91285}{3}\approx
+
+0.97095=97.10\%.\]</span></p>
+
+<p><strong>性质8.8.1 算术编码的特点</strong></p>
+
+<ol>
+
+<li><p>算术编码是非分组编码，不需要把信源符号逐个映射为整数长度的码字；当序列足够长时，平均每个信源符号的码长可以任意接近信源熵
+
+<span class="math inline">\(H(S)\)</span>，突破分组码 <span
+
+class="math inline">\(\bar L&lt;H(S)+1\)</span> 中“<span
+
+class="math inline">\(+1\)</span>”的限制。</p></li>
+
+<li><p>对概率分布很不均匀的信源尤其有效，因为概率大的符号对应区间宽，占用码字位数少。</p></li>
+
+<li><p>译码端必须知道序列长度或结束标志，否则无法确定何时停止；实际中还需处理有限精度运算、区间下溢和进位问题，常用重归一化（区间扩展）和整数运算实现。</p></li>
+
+<li><p>算术编码广泛用于图像、视频压缩标准（如 JPEG2000、H.264/HEVC 中的
+
+CABAC 等）。</p></li>
+
+</ol>
+
+<p><strong>六、小结</strong></p>
+
+<p>上述几种编码方法的比较如下表：</p>
+
+<div class="center">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th style="text-align: left;">方法</th>
+
+<th style="text-align: left;">类型</th>
+
+<th style="text-align: left;">平均码长与效率</th>
+
+<th style="text-align: left;">主要特点</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td style="text-align: left;">香农编码</td>
+
+<td style="text-align: left;">分组变长码</td>
+
+<td style="text-align: left;">码长 <span
+
+class="math inline">\(l_i=\lceil-\log_2p_i\rceil\)</span>，效率一般</td>
+
+<td
+
+style="text-align: left;">方法系统、唯一，需将累加概率写成二进制；效率通常低于费诺码和霍夫曼码</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: left;">费诺编码</td>
+
+<td style="text-align: left;">分组变长码</td>
+
+<td style="text-align: left;">分组均衡时效率高</td>
+
+<td style="text-align: left;">按概率和尽量相等分组，分组方式不唯一</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: left;">霍夫曼编码</td>
+
+<td style="text-align: left;">分组变长码</td>
+
+<td style="text-align: left;">给定信源下平均码长最短、效率最高</td>
+
+<td style="text-align: left;">自底向上合并最小概率，有二元和 <span
+
+class="math inline">\(m\)</span> 元形式；码不唯一，但平均码长不变</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: left;">游程编码</td>
+
+<td style="text-align: left;">预处理/非分组</td>
+
+<td style="text-align: left;">与其他熵编码结合后效率高</td>
+
+<td
+
+style="text-align: left;">用游程长度表示连续相同符号，减弱相关性，常用于二值图像、传真</td>
+
+</tr>
+
+<tr>
+
+<td style="text-align: left;">算术编码</td>
+
+<td style="text-align: left;">非分组码</td>
+
+<td style="text-align: left;">长序列时每符号码长可任意接近 <span
+
+class="math inline">\(H(S)\)</span></td>
+
+<td
+
+style="text-align: left;">用累积概率缩小区间，计算较复杂，适合概率不均匀的长序列</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p>这些方法的共同思想是：利用信源的统计特性，使大概率符号对应短码字、小概率符号对应长码字，从而缩短平均码长、实现无失真压缩。香农第一定理（变长无失真信源编码定理）指出，无失真信源编码的平均码长下界为
+
+<span
+
+class="math inline">\(H(S)/\log_2m\)</span>；霍夫曼码是分组变长码中达到该下界附近的最优实用编码，算术编码则通过非分组方式进一步逼近该极限。变长码的代价是译码需要缓冲、码流对误码和失步敏感，因此在实际系统中要求信道质量较好，或需配合同步与差错控制措施。</p>
+
 
 </div>
     </article>
   </main>
+  <script src="../assets/app.js" defer></script>
 </body>
 </html>
