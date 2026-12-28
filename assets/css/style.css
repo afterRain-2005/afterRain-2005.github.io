@@ -759,7 +759,7 @@ a:hover {
 }
 .cv-body { min-width: 0; }
 
-.cv-entry { margin: 0 0 1.4rem; }
+.cv-entry { margin: 0 0 1.4rem; clear: both; }
 .cv-entry:last-child { margin-bottom: 0; }
 .entry-head {
   display: flex;
@@ -858,11 +858,10 @@ a:hover {
   opacity: 1;
 }
 .entry-sub { margin: 0.15rem 0 0; }
-.intro::first-letter {
-  font-size: 3.3em;
-  line-height: 0.85;
-  float: left;
-  padding-right: 0.08em;
+.sub-right {
+  text-align: right;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 .intro::first-letter {
   font-size: 3.3em;
@@ -870,21 +869,26 @@ a:hover {
   float: left;
   padding-right: 0.08em;
 }
-.dcase-cols {
-  display: flex;
-  gap: 0.6rem;
-  align-items: center;
-  margin-top: 0.6rem;
+.intro::first-letter {
+  font-size: 3.3em;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.08em;
 }
-.dcase-cols > * {
-  min-width: 0;
-  margin: 0;
+/* Abstract 图左浮动，正文半包围 */
+.entry-img.abstract-float {
+  float: left;
+  width: 40%;
+  max-width: 300px;
+  margin: 0.7rem 1.2rem 0.4rem 0;
 }
-.dcase-cols .dcase-left {
-  flex: 6;
+.entry-img.abstract-float + ul {
+  margin-top: 0.7rem;
 }
-.dcase-cols ul {
-  flex: 4;
+@media (max-width: 600px) {
+  .entry-img.abstract-float {
+    width: 52%;
+  }
 }
 .cv-entry .entry-img {
   max-width: 100%;
@@ -924,7 +928,7 @@ a:hover {
   .cv-section { grid-template-columns: 1fr; column-gap: 0; }
   .cv-title { margin-bottom: 0.5rem; }
   .entry-head { flex-direction: column; align-items: flex-start; gap: 0; }
-  .entry-loc, .entry-date { text-align: left; white-space: normal; }
+  .entry-loc, .entry-date, .sub-right { text-align: left; white-space: normal; }
   .entry-date-col { align-items: flex-start; text-align: left; }
 }
 

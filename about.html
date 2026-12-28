@@ -70,60 +70,6 @@
       </div>
 
       <div class="cv-section">
-        <div class="cv-title">Research</div>
-        <div class="cv-body">
-
-          <details class="entry cv-entry">
-            <summary>
-              <div class="entry-head">
-                <span class="entry-org">ICASSP XACLE Challenge 2026</span>
-                <span class="entry-date">Sep 2026 &ndash; Dec 2026</span>
-              </div>
-              <div class="entry-head">
-                <span class="entry-role">Text-to-Audio Alignment &middot; Member</span>
-                <span class="entry-loc">Result pending</span>
-              </div>
-            </summary>
-            <p>Advisor: Prof. Gongping Huang</p>
-            <p>Project: MOS regression for the speech&ndash;text alignment of generated speech.</p>
-            <ul>
-              <li>Independently reproduced the Expert4 component of the MoESCORE architecture (Rank 1 of XACLE 2025) and introduced R-Drop to improve training (single-model val SRCC 0.5808 &rarr; 0.5947).</li>
-              <li>Improved and tuned Expert3 with teammates; participated in introducing and implementing AuroLA, which orthogonalizes the base-encoder outputs of the MoE experts to improve ensemble performance (single-model test SRCC 0.6257 &rarr; 0.6597).</li>
-              <li>Independently completed the MLLM prompt improvement (single-model SRCC 0.6597 &rarr; 0.7033).</li>
-              <li>Completed the MoE gated fusion with teammates; the final test SRCC reached 0.7416, a significant improvement over the selected baseline (MoESCORE, val 0.6680). The work achieved a global ranking in the ICASSP XACLE Challenge 2026.</li>
-            </ul>
-          </details>
-
-          <details class="entry cv-entry">
-            <summary>
-              <div class="entry-head">
-                <span class="entry-org">IEEE DCASE Challenge 2026, Task 6 <a href="https://dcase.community/documents/challenge2026/technical_reports/DCASE2026_Huang_79_t6.pdf" class="cert-link" title="Technical report"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a> <a href="https://github.com/HYZ-0514/dcase2026-quality-boundary-aware-lamr" class="gh-link" title="GitHub"><svg class="octicon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></span>
-                <span class="entry-date">Apr 2026 &ndash; Jun 2026</span>
-              </div>
-              <div class="entry-head">
-                <span class="entry-role">Audio Moment Retrieval &middot; Member</span>
-                <span class="entry-loc">Rank 13</span>
-              </div>
-            </summary>
-            <p>Advisor: Prof. Gongping Huang</p>
-            <img src="assets/img/dcase.png" alt="DCASE 2026 Task 6 architecture figure" class="entry-img">
-            <div class="dcase-cols">
-              <div class="dcase-left">
-                <img src="assets/img/dcase2.png" alt="DCASE 2026 Task 6 abstract and results figure" class="entry-img">
-              </div>
-              <ul>
-                <li>Participated in data augmentation of the raw data.</li>
-                <li>Independently produced the Clotho-Moment-Long dataset.</li>
-                <li>Introduced the BMRW module with a bidirectional random-walk training strategy.</li>
-              </ul>
-            </div>
-            <p>Technical report: <a href="https://dcase.community/documents/challenge2026/technical_reports/DCASE2026_Huang_79_t6.pdf">Quality-and Boundary-Aware Cross-Modal Refinement for Long-Audio Moment Retrieval</a>.</p>
-          </details>
-
-        </div>
-      </div>
-
-      <div class="cv-section">
         <div class="cv-title">Competitions</div>
         <div class="cv-body">
 
@@ -199,6 +145,57 @@
             </summary>
             <p>Project: <em>Epitaxial layer thickness calculation based on infrared interferometry</em>.</p>
             <p>Used MATLAB for data visualization, FFT spectral analysis, and genetic-algorithm optimization. Modeled with the Sellmeier dispersion equation and the Drude&ndash;Lorentz model, applied Savitzky&ndash;Golay filtering for fitting analysis, and finally obtained a numerical solution for the epitaxial layer thickness from the given interference data via the genetic algorithm.</p>
+          </details>
+
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-title">Research</div>
+        <div class="cv-body">
+
+          <details class="entry cv-entry">
+            <summary>
+              <div class="entry-head">
+                <span class="entry-org">Feature-Space Mixture of AuroLA and FineLAP Experts for Audio-Text Alignment Scoring <a href="https://xacle.org/2027/docs/paper/Lyu_WHU_Lyu_WHU.pdf" class="cert-link" title="Technical report"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a></span>
+                <span class="entry-date">Sep 2026 &ndash; Dec 2026</span>
+              </div>
+              <div class="entry-head">
+                <span class="entry-sub">ICASSP XACLE Challenge 2027 <a href="https://xacle.org/2027/" class="arrow-link" title="XACLE Challenge" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 L18 6 M13.8 7.6 L18 6 L16.4 10.2"/></svg></a></span>
+                <span class="sub-right">Text-to-Audio Alignment<br>Member</span>
+              </div>
+            </summary>
+            <p>Advisor: Prof. Gongping Huang</p>
+            <img src="assets/img/xacle.png" alt="XACLE 2027 scoring model architecture figure" class="entry-img">
+            <img src="assets/img/xacle2.png" alt="XACLE 2027 abstract figure" class="entry-img abstract-float">
+            <ul>
+                <li>Independently reproduced the Expert4 component of the MoESCORE architecture (Rank 1 of XACLE 2025) and introduced R-Drop to improve training (single-model val SRCC 0.5808 &rarr; 0.5947).</li>
+                <li>Improved and tuned Expert3 with teammates; participated in introducing and implementing AuroLA, which orthogonalizes the base-encoder outputs of the MoE experts to improve ensemble performance (single-model test SRCC 0.6257 &rarr; 0.6597).</li>
+                <li>Independently completed the MLLM prompt improvement (single-model SRCC 0.6597 &rarr; 0.7196).</li>
+                <li>Completed the MoE gated fusion with teammates; the final test SRCC reached 0.7416, a significant improvement over the selected baseline (MoESCORE, val 0.6680).</li>
+                <li>Result reached unseen test SRCC 0.7196.</li>
+              </ul>
+          </details>
+
+          <details class="entry cv-entry">
+            <summary>
+              <div class="entry-head">
+                <span class="entry-org">Quality-and Boundary-Aware Cross-Modal Refinement for Long-Audio Moment Retrieval <a href="https://dcase.community/documents/challenge2026/technical_reports/DCASE2026_Huang_79_t6.pdf" class="cert-link" title="Technical report"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a> <a href="https://github.com/HYZ-0514/dcase2026-quality-boundary-aware-lamr" class="gh-link" title="GitHub"><svg class="octicon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></span>
+                <span class="entry-date">Apr 2026 &ndash; Jun 2026</span>
+              </div>
+              <div class="entry-head">
+                <span class="entry-sub">IEEE DCASE Challenge 2026, Task 6 <a href="https://dcase.community/challenge2026" class="arrow-link" title="DCASE Challenge" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 L18 6 M13.8 7.6 L18 6 L16.4 10.2"/></svg></a></span>
+                <span class="sub-right">Audio Moment Retrieval<br>Member</span>
+              </div>
+            </summary>
+            <p>Advisor: Prof. Gongping Huang</p>
+            <img src="assets/img/dcase.png" alt="DCASE 2026 Task 6 architecture figure" class="entry-img">
+            <img src="assets/img/dcase2.png" alt="DCASE 2026 Task 6 abstract and results figure" class="entry-img abstract-float">
+            <ul>
+                <li>Participated in data augmentation of the raw data.</li>
+                <li>Introduced Clotho-Moment-Long for pretraining.</li>
+                <li>Introduced BMRW, a bidirectional random-walk training strategy.</li>
+              </ul>
           </details>
 
         </div>
