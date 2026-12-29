@@ -35,7 +35,7 @@
   function markNav() {
     var here = location.pathname;
     Array.prototype.forEach.call(navs, function (a) {
-      var isBlog = here.indexOf('/notes/') > -1;
+      var isBlog = here.indexOf('/notes/') > -1 || here.indexOf('/rtos/') > -1;
       var target = new URL(abs(a.getAttribute('href')), location.href).pathname;
       var on = isBlog
         ? a.textContent.trim() === 'blog'
