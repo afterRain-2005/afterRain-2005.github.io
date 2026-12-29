@@ -269,7 +269,7 @@ a:hover {
 }
 /* Location line under the intro */
 .rail-loc {
-  margin: auto 0 0;
+  margin: auto 0 -2px;
   padding-top: 22px;
   text-align: center;
   font-family: "Mont", "Segoe UI Light", "Century Gothic", "Avenir Next", system-ui, sans-serif;
