@@ -515,6 +515,19 @@ a:hover {
 .ftree a.file:hover .fn {
   text-decoration: underline;
 }
+/* Project 行的名字 + 链接图标 */
+.ftree li.row {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+.ftree li.row .fn {
+  color: var(--ink);
+}
+.ftree li.row svg {
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+}
 
 /* Note reading page */
 .note-main {
