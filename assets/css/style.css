@@ -149,6 +149,11 @@ a:hover {
   fill: currentColor;
   display: block;
 }
+.layout-frame .topbar-icons .topbar-bgm {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
 .layout-frame .divider {
   position: fixed;
   top: 0;
@@ -258,35 +263,23 @@ a:hover {
   margin-top: 20px;
   color: rgba(255, 255, 255, 0.72);
 }
-/* Personal links pinned to the bottom of the rail */
-.rail-links {
+/* Location line pinned to the bottom of the rail */
+.rail-loc {
   margin: auto 0 0;
   padding-top: 22px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.86);
 }
-.rail-links a {
-  color: #fff;
-  opacity: 0.78;
-  line-height: 0;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-.rail-links a:hover {
-  opacity: 1;
-}
-.rail-links svg {
-  width: 20px;
-  height: 20px;
+.rail-loc svg {
+  width: 15px;
+  height: 15px;
   display: block;
-  fill: currentColor;
-}
-.rail-links .rail-link-img {
-  width: 18px;
-  height: 18px;
-  display: block;
-  border-radius: 3px;
+  flex: none;
 }
 
 /* Nav — horizontal, right-aligned inside the red band */
