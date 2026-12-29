@@ -4,7 +4,7 @@
   src: url("../fonts/Cardo-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 /* Mont — used for the name in the home rail */
 @font-face {
@@ -12,7 +12,7 @@
   src: url("../fonts/Mont-ExtraLightDEMO.otf") format("opentype");
   font-weight: 200;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 :root {
@@ -36,7 +36,7 @@ body {
   color: var(--ink);
   font-family: "Cardo", Georgia, "Times New Roman", serif;
   line-height: 1.72;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.05em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   position: relative;
@@ -233,8 +233,9 @@ a:hover {
   border-radius: 0;
   background: #fff;
   color: var(--ink);
-  font-family: inherit;
+  font-family: "Mont", "Cardo", Georgia, serif;
   font-size: 15px;
+  letter-spacing: 0.05em;
   line-height: normal;
   padding: 0 30px;
   margin: 0;
@@ -252,7 +253,9 @@ a:hover {
 .rail-affiliation,
 .rail-interests {
   margin: 0;
+  font-family: "Mont", "Cardo", Georgia, serif;
   font-size: 14px;
+  letter-spacing: 0.05em;
   line-height: 1.95;
   color: rgba(255, 255, 255, 0.86);
 }
@@ -261,25 +264,24 @@ a:hover {
 }
 .rail-interests {
   margin-top: 20px;
-  color: rgba(255, 255, 255, 0.72);
 }
-/* Location line pinned to the bottom of the rail */
+/* Location line under the intro */
 .rail-loc {
-  margin: auto 0 0;
-  padding-top: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
+  margin: 20px 0 0;
+  text-align: center;
+  font-family: "Mont", "Cardo", Georgia, serif;
   font-size: 14px;
+  letter-spacing: 0.05em;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.86);
 }
 .rail-loc svg {
   width: 15px;
   height: 15px;
-  display: block;
-  flex: none;
+  display: inline-block;
+  vertical-align: -2px;
+  margin-left: -22px;
+  margin-right: 7px;
 }
 
 /* Nav — horizontal, right-aligned inside the red band */
@@ -290,6 +292,7 @@ a:hover {
 }
 .top-nav a {
   color: #fff;
+  font-family: "Mont", "Cardo", Georgia, serif;
   font-size: 15px;
   line-height: 1.4;
   text-decoration: none;

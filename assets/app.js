@@ -2,6 +2,21 @@
 (function () {
   var main = document.querySelector('main');
   if (!main) return;
+
+  /* 返回按钮：红条最左侧的空隙里（放在最前面，后续任何异常都不影响它） */
+  var band = document.querySelector('.navband');
+  if (band && !document.querySelector('.band-back') && !location.pathname.match(/index\.html$|\/$/)) {
+    var back = document.createElement('button');
+    back.className = 'band-back';
+    back.type = 'button';
+    back.innerHTML = '&lt;';
+    back.setAttribute('aria-label', 'Back');
+    back.addEventListener('click', function () {
+      if (history.length > 1) history.back();
+      else location.href = abs('../index.html');
+    });
+    band.appendChild(back);
+  }
   var navs = document.querySelectorAll('.top-nav a');
 
   /* 导航链接先转成绝对地址：局部替换后地址变了，相对路径会解析到错误目录 */
@@ -188,21 +203,6 @@
   window.addEventListener('popstate', function () {
     render(location.href, false);
   });
-
-  /* 返回按钮：红条最左侧的空隙里 */
-  var band = document.querySelector('.navband');
-  if (band && !location.pathname.match(/index\.html$|\/$/)) {
-    var back = document.createElement('button');
-    back.className = 'band-back';
-    back.type = 'button';
-    back.innerHTML = '&lt;';
-    back.setAttribute('aria-label', 'Back');
-    back.addEventListener('click', function () {
-      if (history.length > 1) history.back();
-      else location.href = abs('../index.html');
-    });
-    band.appendChild(back);
-  }
 
   markNav();
   initProgress();
