@@ -30,37 +30,36 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header cv-bar">
     <nav>
       <span class="nav-links">
         <a data-t="home" href="index.html">home</a>
       </span>
     </nav>
   </header>
-  <main>
+  <main class="cv-main">
     <div class="about">
 
-      <div class="cv-header">
-        <div class="cv-name-block">
-          <h1><img src="assets/img/avatar.png" alt="Yiwei Liu" class="avatar">Yiwei Liu<img src="assets/img/logo.png" alt="" class="name-logo"></h1>
-          <a class="contact-email" href="mailto:afterrainnn@outlook.com">afterrainnn@outlook.com</a>
-        </div>
+      <div class="about-grid">
+      <aside class="cv-aside">
+        <img src="assets/img/avatar.png" alt="Yiwei Liu" class="cv-photo">
+        <h1>Yiwei Liu<img src="assets/img/logo.png" alt="" class="name-logo"></h1>
+        <p class="cv-affil">B.Eng. candidate in Telecommunications Engineering<br>Electronic Information School, Wuhan University</p>
+        <p class="cv-interests">Interests: Audio Generation, Embodied AI, Embedded System, ML Sys, Agentic System.</p>
         <p class="contact">
-          <a href="https://www.zhihu.com/people/afterrainnn" class="contact-icon">
-            <svg class="octicon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect width="24" height="24" rx="5.72" fill="#ffffff"/><path fill="#000000" d="M7.685 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></svg>
+          <a href="mailto:afterrainnn@outlook.com" class="contact-icon" title="Email" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5.6" width="18.4" height="12.8" rx="1.6"/><path d="M3.4 6.6 L12 12.6 L20.6 6.6"/></svg>
           </a>
-          <a href="https://www.zhihu.com/people/afterrainnn" class="contact-text">Zhihu</a>
-          <a href="https://github.com/afterRain-2005" class="contact-icon">
-            <svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <a href="https://www.zhihu.com/people/afterrainnn" class="contact-icon" title="Zhihu" aria-label="Zhihu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.72" fill="#ffffff"/><path fill="#000000" d="M7.685 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></svg>
           </a>
-          <a href="https://github.com/afterRain-2005" class="github-link contact-text">
-            <img src="assets/img/cursor-handpointing.svg" alt="" class="cursor-img">
-            GitHub
+          <a href="https://github.com/afterRain-2005" class="contact-icon" title="GitHub" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           </a>
         </p>
-      </div>
+      </aside>
 
-      <p class="intro">As an undergraduate student majoring in Telecommunications Engineering at Wuhan University, I follow frontier fields such as artificial intelligence, and strive to advance technological inclusiveness and a community with a shared future for mankind.<span class="interests-line">Interests: Audio Generation, Embodied AI, Embedded System,<br>ML Sys, Agentic System.</span></p>
+      <div class="cv-content">
 
       <div class="cv-section">
         <div class="cv-title">Education</div>
@@ -99,7 +98,7 @@
           <details class="entry cv-entry">
             <summary>
               <div class="entry-head">
-                <span class="entry-org">National College Student Embedded System and Chip Design Competition <a href="assets/certs/embedded-fpga.jpg" class="cert-link" title="Certificate"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a> <a href="assets/reports/embedded-fpga.pdf" class="cert-link" title="Design report" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a> <a href="https://github.com/Lonelyrockroll/qiansai" class="gh-link" title="GitHub"><svg class="octicon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a> <a href="assets/video/demo.mp4" class="video-link" title="Demo video" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16" fill="currentColor" stroke="none"/></svg></a></span>
+                <span class="entry-org">National College Student Embedded Chip and System Design Competition <a href="assets/certs/embedded-fpga.jpg" class="cert-link" title="Certificate"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a> <a href="assets/reports/embedded-fpga.pdf" class="cert-link" title="Design report" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a> <a href="https://github.com/Lonelyrockroll/qiansai" class="gh-link" title="GitHub"><svg class="octicon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a> <a href="assets/video/demo.mp4" class="video-link" title="Demo video" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16" fill="currentColor" stroke="none"/></svg></a></span>
                 <span class="entry-date">Nov 2026</span>
               </div>
               <div class="entry-head">
@@ -121,7 +120,7 @@
           <details class="entry cv-entry">
             <summary>
               <div class="entry-head">
-                <span class="entry-org">Hubei Provincial College Student Electronic Design Contest, Problem B</span>
+                <span class="entry-org">Hubei Provincial College Student Electronic Design Contest (TI Cup), Problem B</span>
                 <span class="entry-date">Aug 2026</span>
               </div>
               <div class="entry-head">
@@ -144,7 +143,7 @@
           <details class="entry cv-entry">
             <summary>
               <div class="entry-head">
-                <span class="entry-org">National College Student Optoelectronic Design Competition (Creative Track) <a href="assets/certs/sheng2.pdf" class="cert-link" title="Certificate"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a></span>
+                <span class="entry-org">China National University Students' Opt-Sci-Tech Competition (Creative Category) <a href="assets/certs/sheng2.pdf" class="cert-link" title="Certificate"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a></span>
                 <span class="entry-date">May 2026</span>
               </div>
               <div class="entry-head">
@@ -158,7 +157,7 @@
           <details class="entry cv-entry">
             <summary>
               <div class="entry-head">
-                <span class="entry-org">National College Student Mathematical Contest in Modeling <a href="assets/certs/shumo-guosai.jpg" class="cert-link" title="Certificate"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a> <a href="assets/reports/mcm-2025.pdf" class="cert-link" title="Paper" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a></span>
+                <span class="entry-org">Contemporary Undergraduate Mathematical Contest in Modeling (CUMCM) <a href="assets/certs/shumo-guosai.jpg" class="cert-link" title="Certificate"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a> <a href="assets/reports/mcm-2025.pdf" class="cert-link" title="Paper" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a></span>
                 <span class="entry-date">Nov 2025</span>
               </div>
               <div class="entry-head">
@@ -313,7 +312,7 @@
             <span class="entry-date">Oct 2025</span>
           </div>
           <div class="prize-row">
-            <span class="entry-org">Huazhong Cup National College Student Mathematical Modeling Contest, Provincial Third Prize &middot; <a href="assets/certs/huazhongcup.jpg" class="cert-link" title="Certificate"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a></span>
+            <span class="entry-org">&ldquo;Huazhong Cup&rdquo; College Student Mathematical Modeling Challenge, Provincial Third Prize &middot; <a href="assets/certs/huazhongcup.jpg" class="cert-link" title="Certificate"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg></a></span>
             <span class="entry-date">Apr 2025</span>
           </div>
         </div>
@@ -348,6 +347,8 @@
             <span class="entry-org"><a href="https://soyorin.work/" target="_blank">AKlassen's Blog</a> <a href="https://soyorin.work/" class="arrow-link" title="AKlassen's Blog" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 L18 6 M13.8 7.6 L18 6 L16.4 10.2"/></svg></a></span>
           </div>
         </div>
+      </div>
+      </div>
       </div>
 
     </div>

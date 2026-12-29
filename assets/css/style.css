@@ -715,7 +715,7 @@ a:hover {
 }
 .about .interests-line {
   display: block;
-  text-align: right;
+  text-align: left;
   margin: 0;
 }
 .about .interests-label {
@@ -783,54 +783,75 @@ a:hover {
   font-size: 2rem;
   margin: 0;
 }
-.about .cv-header {
+/* CV — 整页左右栏：左栏个人信息，右栏正文；不加任何分割线 */
+main.cv-main {
+  max-width: 62rem;
+}
+/* 顶部 home 与右栏内容右边缘对齐 */
+.site-header.cv-bar nav {
+  max-width: 62rem;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 14.5rem 1fr;
+  column-gap: 2.75rem;
+  align-items: start;
+}
+.cv-aside {
+  min-width: 0;
+}
+.cv-aside .cv-photo {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin-left: 36px;
+}
+.cv-aside h1 {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  padding-right: 30px;
+}
+.cv-aside .cv-affil {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.cv-aside .cv-interests {
+  margin: 0.7rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+/* 左栏底部：邮箱 / 知乎 / GitHub 三个图标并排，左栏内水平居中 */
+.cv-aside .contact {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding-bottom: 0.75rem;
-  margin-bottom: 1.75rem;
-}
-.about .cv-header .contact {
-  display: inline-grid;
-  grid-template-columns: 16px auto;
-  column-gap: 0.4rem;
-  row-gap: 0.25rem;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: end;
-  text-align: right;
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  justify-content: center;
+  gap: 0.85rem;
+  padding-right: 56px;
+  margin: 1rem 0 0;
 }
-.about .cv-header .contact .contact-icon {
+.cv-aside .contact .contact-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
+  line-height: 0;
+  opacity: 0.85;
 }
-.about .cv-header .contact .contact-text {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+.cv-aside .contact .contact-icon:hover {
+  opacity: 1;
 }
-.about .cv-header .cv-name-block .avatar {
-  height: 1.35em;
-  width: 1.35em;
-  object-fit: cover;
-  border-radius: 50%;
-  vertical-align: -0.25em;
-  margin-right: 0.5rem;
-}
-.about .cv-header .cv-name-block h1 {
-  margin: 0;
-}
-.about .cv-header .contact-email {
+.cv-aside .contact svg {
+  width: 17px;
+  height: 17px;
   display: block;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin-top: 0.15rem;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+}
+.cv-content {
+  min-width: 0;
 }
 .github-link {
   display: inline-flex;
@@ -1053,6 +1074,11 @@ a:hover {
   border-radius: 50%;
   object-fit: cover;
   margin-right: 0.4rem;
+}
+
+@media (max-width: 820px) {
+  .about-grid { grid-template-columns: 1fr; row-gap: 1.6rem; }
+  .cv-aside h1 { margin-top: 0.75rem; }
 }
 
 @media (max-width: 600px) {
