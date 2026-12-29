@@ -554,6 +554,61 @@ a:hover {
   background: none;
   padding: 0;
 }
+/* 源站带来的行号列，在高亮方案里不需要 */
+.note-body .line-numbers,
+.note-body .line-number {
+  display: none;
+}
+/* 代码高亮配色：只用黑 / 灰 / 站内红，避免花哨 */
+.note-body .hljs-comment,
+.note-body .hljs-quote {
+  color: #9a9a9a;
+  font-style: italic;
+}
+.note-body .hljs-keyword,
+.note-body .hljs-selector-tag,
+.note-body .hljs-literal,
+.note-body .hljs-doctag,
+.note-body .hljs-meta-keyword {
+  color: #8c1515;
+}
+.note-body .hljs-string,
+.note-body .hljs-regexp,
+.note-body .hljs-addition {
+  color: #4a4a4a;
+}
+.note-body .hljs-number,
+.note-body .hljs-symbol,
+.note-body .hljs-bullet,
+.note-body .hljs-meta {
+  color: #8c1515;
+}
+.note-body .hljs-title,
+.note-body .hljs-section,
+.note-body .hljs-name,
+.note-body .hljs-selector-id,
+.note-body .hljs-selector-class {
+  color: #000;
+  font-weight: 700;
+}
+.note-body .hljs-attr,
+.note-body .hljs-attribute,
+.note-body .hljs-variable,
+.note-body .hljs-template-variable,
+.note-body .hljs-type,
+.note-body .hljs-built_in {
+  color: #333;
+}
+.note-body .hljs-deletion {
+  color: #8c1515;
+  text-decoration: line-through;
+}
+.note-body .hljs-emphasis {
+  font-style: italic;
+}
+.note-body .hljs-strong {
+  font-weight: 700;
+}
 
 /* Note reading page */
 .note-main {

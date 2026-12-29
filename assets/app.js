@@ -20,15 +20,15 @@
     return q || "/";
   }
 
-  function fixLinks(root) {
+  function fixLinks(root, base) {
     Array.prototype.forEach.call(root.querySelectorAll('a[href]'), function (a) {
       var h = a.getAttribute('href');
       if (!h || h.charAt(0) === '#') return;
       if (/^(https?:|mailto:|tel:)/i.test(h)) return;
-      a.setAttribute('href', abs(h));
+      a.setAttribute('href', new URL(h, base || location.href).href);
     });
     Array.prototype.forEach.call(root.querySelectorAll('img[src]'), function (img) {
-      img.setAttribute('src', abs(img.getAttribute('src')));
+      img.setAttribute('src', new URL(img.getAttribute('src'), base || location.href).href);
     });
   }
 
@@ -124,6 +124,15 @@
     paint();
   }
 
+  /* 代码高亮：初次加载与局部替换后都要跑一次 */
+  function paintCode(root) {
+    if (!window.hljs || !root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('pre code'), function (el) {
+      if (el.getAttribute('data-highlighted') === 'yes') return;
+      window.hljs.highlightElement(el);
+    });
+  }
+
   function render(url, push) {
     return fetch(url, { credentials: 'same-origin' }).then(function (r) {
       return r.text();
@@ -131,7 +140,7 @@
       var doc = new DOMParser().parseFromString(text, 'text/html');
       var next = doc.querySelector('main');
       if (!next) { location.href = url; return; }
-      fixLinks(next);
+      fixLinks(next, url);
       /* 内容完全一致就不再重绘，避免任何闪动 */
       if (next.className === main.className && next.innerHTML === main.innerHTML) {
         if (push) history.pushState({ url: url }, '', url);
@@ -146,6 +155,7 @@
       if (push) history.pushState({ url: url }, '', url);
       markNav();
       initProgress();
+      paintCode(main);
       window.scrollTo(0, 0);
       if (window.MathJax && window.MathJax.typesetPromise) {
         window.MathJax.typesetPromise().catch(function () {});
@@ -196,4 +206,5 @@
 
   markNav();
   initProgress();
+  paintCode(main);
 })();
