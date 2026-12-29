@@ -267,7 +267,8 @@ a:hover {
 }
 /* Location line under the intro */
 .rail-loc {
-  margin: 20px 0 0;
+  margin: auto 0 0;
+  padding-top: 22px;
   text-align: center;
   font-family: "Mont", "Cardo", Georgia, serif;
   font-size: 14px;
