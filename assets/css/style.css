@@ -528,6 +528,14 @@ a:hover {
   height: 13px;
   vertical-align: -2px;
 }
+.ftree li.row .link-icon {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 0.1rem;
+}
+.ftree li.row .link-icon:hover {
+  color: var(--ink);
+}
 /* 正文代码：等宽字体 */
 .note-body code,
 .note-body pre,
